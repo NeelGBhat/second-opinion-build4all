@@ -1,0 +1,27 @@
+@tesseract.js-data/eng@1.0.0 — 4.0.0_best_int/eng.traineddata.gz
+Tarball: https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz (sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==)
+Package license field (package.json below): MIT.
+The traineddata itself is Tesseract tessdata (https://github.com/tesseract-ocr/tessdata_best), licensed under
+the Apache License 2.0; full text in tesseract.js-LICENSE.txt in this folder.
+
+--- package/package.json (verbatim) ---
+{
+  "name": "@tesseract.js-data/eng",
+  "version": "1.0.0",
+  "description": "traineddata for tesseract.js",
+  "main": "index.js",
+  "author": "Balearica <admin@scribeocr.com>",
+  "contributors": [{"name": "Balearica"}, {"name": "jeromewu"}],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naptha/tessdata.git"
+  },
+  "bugs": {
+    "url": "https://github.com/naptha/tessdata/issues"
+  },
+  "homepage": "https://github.com/naptha/tessdata"
+}

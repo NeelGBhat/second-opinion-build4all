@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-11T03:30:34.480Z",
+  "git_head": "6c11071",
+  "node": "v26.12.0",
+  "versions": {
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  },
+  "scope": "Field-level exact match of live extraction against synthetic sample specs. Not a general OCR accuracy measure; not engine/rule results.",
+  "samples": [
+    {
+      "id": "A",
+      "fixture": false,
+      "skipped": "missing bill.pdf, bill.png",
+      "runs": []
+    },
+    {
+      "id": "B",
+      "fixture": false,
+      "skipped": "missing bill.pdf, bill.png",
+      "runs": []
+    },
+    {
+      "id": "C",
+      "fixture": false,
+      "skipped": "missing bill.pdf, bill.png",
+      "runs": []
+    },
+    {
+      "id": "_fixture-render",
+      "fixture": true,
+      "skipped": null,
+      "runs": [
+        {
+          "path": "pdf_text:bill.pdf",
+          "method": "pdf_text",
+          "error": null,
+          "total_ms": 399,
+          "ocr_page_ms": [],
+          "ocr_mean_confidence": [],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "3/3",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill.png",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1517,
+          "ocr_page_ms": [
+            1420
+          ],
+          "ocr_mean_confidence": [
+            94.3
+          ],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "3/3",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill-scan.pdf",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1677,
+          "ocr_page_ms": [
+            935,
+            645
+          ],
+          "ocr_mean_confidence": [
+            93.8,
+            94.4
+          ],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 6,
+              "of_expected": 7,
+              "rate": 0.8571428571428571,
+              "nulls": 1
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "3/3",
+          "warnings_by_code": {
+            "no_text_layer": 1
+          },
+          "mismatches": {
+            "qty": [
+              {
+                "page": 1,
+                "row": 4,
+                "expected": "4",
+                "got": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "aggregate": []
+}

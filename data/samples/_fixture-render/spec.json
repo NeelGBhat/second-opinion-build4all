@@ -1,0 +1,19 @@
+{
+  "id": "_fixture-render",
+  "title_en": "Render/extraction test fixture (synthetic)",
+  "facility_label": "Washington Hospital, Fremont CA",
+  "statement_period": { "from": "11/02/2026", "to": "11/03/2026" },
+  "payer_label": "Self-pay",
+  "show_modifiers": true,
+  "rows": [
+    { "date": "11/02/2026", "rev": "0450", "code": "G0380", "mod": "25", "description": "HOSP EMERGENCY DEPT VISIT TYPE B LEVEL 1", "qty": "1", "unit_price": "1,248.00", "amount": "1,248.00" },
+    { "date": "11/02/2026", "rev": "0636", "code": "J1885", "mod": "", "description": "KETOROLAC TROMETHAMINE 15 MG INJ", "qty": "2", "unit_price": "102.33", "amount": "204.66" },
+    { "date": "11/02/2026", "rev": "0636", "code": "J1885", "mod": "", "description": "KETOROLAC TROMETHAMINE 15 MG INJ", "qty": "2", "unit_price": "102.33", "amount": "204.66" },
+    { "date": "11/02/2026", "rev": "0636", "code": "J2405", "mod": "", "description": "ONDANSETRON HCL INJECTION PER 1 MG", "qty": "4", "unit_price": "18.75", "amount": "57.00" },
+    { "date": "11/02/2026", "rev": "0260", "code": "J7050", "mod": "", "description": "NORMAL SALINE SOLUTION INFUS 250 CC", "qty": "1", "unit_price": "96.40", "amount": "96.40" },
+    { "date": "11/03/2026", "rev": "0270", "code": "A4216", "mod": "", "description": "STERILE WATER/SALINE 10 ML", "qty": "3", "unit_price": "12.10", "amount": "36.30" },
+    { "date": "11/03/2026", "rev": "", "code": "", "mod": "", "description": "SELF-PAY DISCOUNT", "qty": "", "unit_price": "", "amount": "-25.00" }
+  ],
+  "totals": { "total_charges": "1,847.02", "adjustments": "-25.00", "payments": null, "balance_due": "1,822.02" },
+  "rows_per_page": 5
+}

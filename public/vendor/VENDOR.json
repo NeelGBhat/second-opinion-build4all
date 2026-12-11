@@ -1,0 +1,148 @@
+{
+  "generated_by": "scripts/vendor/copy-vendor.mjs",
+  "versions": {
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "@tesseract.js-data/eng": "1.0.0"
+  },
+  "notes": [
+    "Served same-origin; no CDN is contacted at runtime.",
+    "eng.traineddata.gz is tessdata 4.0.0_best_int as packaged by @tesseract.js-data/eng (tesseract.js 7 default for LSTM-only). Upstream data license: Apache-2.0 (tesseract-ocr/tessdata)."
+  ],
+  "total_bytes": 16983167,
+  "files": [
+    {
+      "path": "vendor/licenses/pdfjs-dist-LICENSE.txt",
+      "source": "pdfjs-dist@6.5.438/LICENSE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_JBIG2.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_JBIG2",
+      "bytes": 12862,
+      "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_OPENJPEG.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_OPENJPEG",
+      "bytes": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_PDFJS_JBIG2.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_PDFJS_JBIG2",
+      "bytes": 555,
+      "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_PDFJS_OPENJPEG.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_PDFJS_OPENJPEG",
+      "bytes": 1285,
+      "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_PDFJS_QCMS.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_PDFJS_QCMS",
+      "bytes": 1036,
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "path": "vendor/licenses/pdfjs-wasm-LICENSE_QCMS.txt",
+      "source": "pdfjs-dist@6.5.438/wasm/LICENSE_QCMS",
+      "bytes": 1121,
+      "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+    },
+    {
+      "path": "vendor/licenses/tesseract.js-core-LICENSE.txt",
+      "source": "tesseract.js-core@7.0.0/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "path": "vendor/licenses/tesseract.js-data-eng-NOTICE.txt",
+      "source": "generated from @tesseract.js-data/eng@1.0.0/package/package.json",
+      "bytes": 1049,
+      "sha256": "070e8ba8eeecd09a10511e7a75b2f67e0f563749d3e3d89273e1ae3612407278"
+    },
+    {
+      "path": "vendor/licenses/tesseract.js-LICENSE.txt",
+      "source": "tesseract.js@7.0.0/LICENSE.md",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "vendor/licenses/tesseract.js-worker-bundled-LICENSES.txt",
+      "source": "tesseract.js@7.0.0/dist/worker.min.js.LICENSE.txt",
+      "bytes": 466,
+      "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+    },
+    {
+      "path": "vendor/pdfjs/pdf.worker.min.mjs",
+      "source": "pdfjs-dist@6.5.438/build/pdf.worker.min.mjs",
+      "bytes": 1271915,
+      "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+    },
+    {
+      "path": "vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+      "source": "pdfjs-dist@6.5.438/wasm/jbig2_nowasm_fallback.js",
+      "bytes": 132439,
+      "sha256": "70150223396487e1ccfef7eac61fc780074ad7fcc9e843b702a8a3bc23107494"
+    },
+    {
+      "path": "vendor/pdfjs/wasm/jbig2.wasm",
+      "source": "pdfjs-dist@6.5.438/wasm/jbig2.wasm",
+      "bytes": 103671,
+      "sha256": "466f45c2a61a698152fb5400c27e56ff2ceb73dcb71fde3fc366a502308eaab0"
+    },
+    {
+      "path": "vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+      "source": "pdfjs-dist@6.5.438/wasm/openjpeg_nowasm_fallback.js",
+      "bytes": 338458,
+      "sha256": "2855f1590e7fd7abbbf204cd13a5c09d30c92fe2c9313fb72b64aa763fe8b4f3"
+    },
+    {
+      "path": "vendor/pdfjs/wasm/openjpeg.wasm",
+      "source": "pdfjs-dist@6.5.438/wasm/openjpeg.wasm",
+      "bytes": 220817,
+      "sha256": "7ea4b2b04613370ad4e9c1162da750cc88b4b176eac0d0c164b3caff23fc0a46"
+    },
+    {
+      "path": "vendor/pdfjs/wasm/qcms_bg.wasm",
+      "source": "pdfjs-dist@6.5.438/wasm/qcms_bg.wasm",
+      "bytes": 96589,
+      "sha256": "663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e"
+    },
+    {
+      "path": "vendor/tesseract/core/tesseract-core-lstm.wasm.js",
+      "source": "tesseract.js-core@7.0.0/tesseract-core-lstm.wasm.js",
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+    },
+    {
+      "path": "vendor/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "source": "tesseract.js-core@7.0.0/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+    },
+    {
+      "path": "vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js",
+      "source": "tesseract.js-core@7.0.0/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3899472,
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+    },
+    {
+      "path": "vendor/tesseract/lang/eng.traineddata.gz",
+      "source": "@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    },
+    {
+      "path": "vendor/tesseract/worker.min.js",
+      "source": "tesseract.js@7.0.0/dist/worker.min.js",
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+    }
+  ]
+}

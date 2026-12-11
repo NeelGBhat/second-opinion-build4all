@@ -1,0 +1,9 @@
+{
+  "id": "_fixture-render",
+  "spec_sha256": "f379d8c4f77ae820e41bfff24c014088614750e1b9623ea1763f654f9dba3111",
+  "pages": 2,
+  "rows": 7,
+  "renderer": "scripts/samples/render.ts",
+  "chromium": "159.0.8154.6",
+  "png_width": 1700
+}
