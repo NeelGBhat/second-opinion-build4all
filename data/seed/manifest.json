@@ -1,0 +1,77 @@
+{
+  "manifest_id": "seed-ccb7b28bf56d",
+  "snapshot_id": "public-ccb7b28bf56d",
+  "schema": "ReferenceSnapshot@1",
+  "builder": "scripts/build-seed.ts",
+  "hospital_parser": "wthd-v3-tall@1",
+  "allowlist": {
+    "code_classes": [
+      "hcpcs_level2"
+    ],
+    "families": [
+      "HOSPITAL_MRF",
+      "ASP",
+      "NCCI_MUE_OPH"
+    ],
+    "excluded_classes": [
+      "cpt (AMA)",
+      "cdt (ADA)",
+      "other/non-standard"
+    ]
+  },
+  "local_only": [
+    "CPT and CDT rows from every source",
+    "OPPS Addendum B (not downloaded; license gate)",
+    "NCCI hospital PTP (not downloaded; license gate)",
+    "PFS PFREV26D (professional, not used)"
+  ],
+  "sources": [
+    {
+      "id": "wthd-mrf-2026-11-23",
+      "family": "HOSPITAL_MRF",
+      "page_url": "https://apps.para-hcfs.com/HPT/washington-hospital",
+      "download_url": "https://apps.para-hcfs.com/services/api/PriceTransparency/Reports/dbWashingtonHospitalCA/CDMWithoutLabel?format=CSV",
+      "retrieved_utc": "2026-12-11T02:57:10.635Z",
+      "effective_start": "2026-11-23",
+      "effective_end": null,
+      "version": "3.0.0 · last_updated_on 2026-11-23",
+      "sha256": "8309c5daf788f55afd5530c299342684a68551000455d55591ec6ba5f163c623",
+      "license_status": "hospital-published under 45 CFR 180; public export limited to HCPCS Level II rows"
+    },
+    {
+      "id": "asp-2026q4",
+      "family": "ASP",
+      "page_url": "https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files",
+      "download_url": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip",
+      "retrieved_utc": "2026-12-11T03:03:57.575Z",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31",
+      "version": "October 2026 Medicare Part B Payment Limit Files, 09/17/2026, Final file (server filename october_2026_medicare_part_b_payment_limit_file_091626-final_file.zip). The page shows no revision for October 2026; January, April and July 2026 were revised 12/07/2026.",
+      "sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "license_status": "public-export: HCPCS Level II rows only"
+    },
+    {
+      "id": "ncci-mue-oph-2026q4",
+      "family": "NCCI_MUE_OPH",
+      "page_url": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive",
+      "download_url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table.zip",
+      "retrieved_utc": "2026-12-11T02:58:56.781Z",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31",
+      "version": "Facility Outpatient Hospital Services MUE Table, Effective Oct. 1, 2026 (server filename facilityoutpatienthospitalservicesmuetable-effective-10-01-2026.zip; Last-Modified 2026-08-31). No R1/errata listed for this quarter.",
+      "sha256": "a45ee8194cf06a2d733850f4b694d1feca08b1b55a0121b8e86574436440b4a6",
+      "license_status": "public-export: HCPCS Level II rows only"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/seed/reference-snapshot.json",
+      "sha256": "7e3c91304384cc9689673f7378a67e2b82ece423b46e371a9f914b4cf48bead9",
+      "hospital_items": 4029,
+      "mue": 419,
+      "medicare_rates": 266,
+      "ptp": 0
+    }
+  ],
+  "raw_inputs_present": true
+}

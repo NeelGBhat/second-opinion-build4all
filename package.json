@@ -10,7 +10,11 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "data:fetch": "NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=data/certs/gd_tls_root-r1.crt.pem node scripts/ingest/fetch-source.mjs \"https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbWashingtonHospitalCA&type=CDMWithoutLabel&fileType=CSV\" data/raw/washington/standardcharges.csv --expect csv --max-bytes 600000000",
-    "data:ingest:hospital": "node --import tsx scripts/ingest/hospital/ingest.ts"
+    "data:ingest:hospital": "node --import tsx scripts/ingest/hospital/ingest.ts",
+    "data:seed": "node --import tsx scripts/build-seed.ts",
+    "data:ingest": "pnpm data:ingest:hospital && node scripts/ingest/ncci/extract-mue-oph.mjs && node scripts/ingest/medicare/extract-asp-2026q4.mjs && pnpm data:seed",
+    "data:coverage": "node -e \"const c=require('./data/seed/coverage.json');console.log(JSON.stringify({gate:c.gate,codes:c.codes,per_source:c.per_source},null,1));process.exit(c.gate.passed?0:3)\"",
+    "data:verify": "node --import tsx scripts/data-verify.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

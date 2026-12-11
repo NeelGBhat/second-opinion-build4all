@@ -79,7 +79,8 @@ export const MedicareRate = z.object({
   status_indicator: z.string().nullable(),
   /** True only when the reference says the code is paid separately (not packaged). Null = unknown. */
   separately_payable: z.boolean().nullable(),
-  payment_cents: Cents,
+  /** Payment in mills (1/1000 USD) — ASP limits are published to a tenth of a cent. */
+  payment_mills: z.int().nonnegative(),
   /** Billing unit the payment applies to, e.g. "15 MG", "per visit". */
   unit: z.string(),
   component: z.enum(['facility', 'drug']),

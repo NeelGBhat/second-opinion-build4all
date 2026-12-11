@@ -16,3 +16,12 @@ Reason: CPT codes/descriptors are AMA-licensed; public availability ≠ redistri
 
 ## 2026-12-10 · Skills not reinstalled
 `.claude/skills/{frontend-design,webapp-testing}` are byte-identical to anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0.
+
+## 2026-12-10 · Data gate evaluated: PASSED (43 codes) using ASP, not OPPS
+OPPS Addendum B and NCCI hospital PTP require accepting the AMA CPT license (click-through) → not accepted on Neel's behalf.
+Medicare ASP (Oct 2026) and NCCI MUE outpatient hospital (Q4 2026) downloaded directly; Level II rows exported.
+R9 requires "paid separately" → packaging status unknown without Addendum B → R9 abstains; ASP shown as labelled context on unchecked lines.
+R3 runs only against synthetic test fixtures (never shown as real references).
+
+## 2026-12-10 · Medicare amounts stored in mills
+ASP limits are published to $0.001; storing integer mills avoids rounding the reference.

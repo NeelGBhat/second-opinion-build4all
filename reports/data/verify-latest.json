@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "check": "schema",
+      "status": "PASS",
+      "detail": "ReferenceSnapshot parses"
+    },
+    {
+      "check": "licensing: only HCPCS Level II codes",
+      "status": "PASS",
+      "detail": "4714 code references, all Level II"
+    },
+    {
+      "check": "licensing: sources allowlisted, none synthetic",
+      "status": "PASS",
+      "detail": "3 sources"
+    },
+    {
+      "check": "manifest hash",
+      "status": "PASS",
+      "detail": "manifest 7e3c91304384 vs file 7e3c91304384"
+    },
+    {
+      "check": "manifest ids",
+      "status": "PASS",
+      "detail": "seed-ccb7b28bf56d"
+    },
+    {
+      "check": "manifest counts",
+      "status": "PASS",
+      "detail": "4029/419/266"
+    },
+    {
+      "check": "no duplicate hospital item keys",
+      "status": "PASS",
+      "detail": "4029 unique of 4029"
+    },
+    {
+      "check": "one MUE row per code",
+      "status": "PASS",
+      "detail": "419"
+    },
+    {
+      "check": "one ASP row per code",
+      "status": "PASS",
+      "detail": "266"
+    },
+    {
+      "check": "null gross only when inconsistent across payer rows",
+      "status": "PASS",
+      "detail": "0 unexplained nulls"
+    },
+    {
+      "check": "source-row round trip",
+      "status": "PASS",
+      "detail": "40/40 sampled items match their cited raw line"
+    },
+    {
+      "check": "reproducible rebuild",
+      "status": "PASS",
+      "detail": "7e3c91304384 → 7e3c91304384"
+    }
+  ]
+}

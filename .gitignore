@@ -27,3 +27,4 @@ docs/.obsidian/plugins/
 .DS_Store
 *.log
 .pnpm-store/
+data/certs/ca-bundle-plus-gd-r1.pem

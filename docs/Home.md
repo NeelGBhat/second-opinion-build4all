@@ -5,7 +5,7 @@ Open this `docs/` folder as an Obsidian vault (plain Markdown, works without Obs
 - Current state: [[status]] (the only live-state note)
 - Why things are the way they are: [[Decisions]]
 - Where every number comes from: [[Sources]]
-- Current phase: [[phase-1]] — data gate (Thu Dec 10 23:59 PST)
+- Current phase: [[phase-2]] — rules (Fri Dec 11 12:00 PST); data gate passed, see [[sources/coverage]]
 - Phase cards: [[phase-0]] · [[phase-1]] · [[phase-2]] · [[phase-3]] · [[phase-4]] · [[phase-5]] · [[phase-6]] · [[phase-7]]
 - Setup evidence: [[setup/tooling]]
 - Demo kit: `docs/demo/` (filming card in [[demo/HANDOFF]])
