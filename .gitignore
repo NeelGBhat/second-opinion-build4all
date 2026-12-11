@@ -28,3 +28,7 @@ docs/.obsidian/plugins/
 *.log
 .pnpm-store/
 data/certs/ca-bundle-plus-gd-r1.pem
+
+# e2e artifacts
+/reports/e2e/
+/test-results/

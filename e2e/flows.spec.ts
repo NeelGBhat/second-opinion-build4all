@@ -1,0 +1,101 @@
+import { test, expect } from '@playwright/test';
+import path from 'node:path';
+import { guard, openSampleA, acceptUnits, headline } from './helpers';
+
+const sample = (f: string) => path.join(process.cwd(), 'public/samples/A', f);
+
+test('Spanish: whole flow switches language, including html lang and the letter @mobile', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Español' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.getByRole('link', { name: 'Probar con una factura de ejemplo' }).click();
+  await page.getByRole('button', { name: 'Usar el ejemplo A' }).click();
+  await page.getByLabel(/Confirmo que pago/).check();
+  const s = page.getByRole('button', { name: /^Usar .* en la línea \d+$/ });
+  while (await s.count()) await s.first().click();
+  await page.getByRole('button', { name: 'Hacer las revisiones' }).click();
+  await expect(headline(page)).toHaveText('Pregunte por $102.82 en una línea');
+  await page.getByRole('link', { name: 'Escribir la carta' }).click();
+  await expect(page.getByTestId('letter-text')).toHaveValue(/el monto por el que pregunto es \$102\.82/);
+  await expect(page.getByTestId('script-text')).toHaveValue(/^Hola, llamo por la cuenta/);
+  check();
+});
+
+test('your own PDF is read in the browser (no upload) and reaches the same result', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/upload');
+  await page.locator('input[type=file]').setInputFiles(sample('bill.pdf'));
+  await page.waitForURL('**/confirm');
+  await expect(page.getByText(/Read from the text inside bill\.pdf/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lines on the bill (7)' })).toBeVisible();
+  // An uploaded bill has no known context: answer it like a patient would.
+  await page.getByLabel('Washington Hospital, Fremont CA', { exact: false }).check();
+  await page.getByLabel('Outpatient (ER, clinic, same day)').check();
+  await page.getByLabel('The hospital’s (facility) charges').check();
+  await page.getByLabel('Without insurance (self-pay)').check();
+  await page.getByLabel(/I confirm I’m paying/).check();
+  await page.getByLabel('Yes, every page').check();
+  await acceptUnits(page);
+  await page.getByRole('button', { name: 'Run the checks' }).click();
+  await expect(headline(page)).toHaveText('Ask about $102.82 on one line');
+  check();
+});
+
+test('a scanned PDF is read with on-device OCR under the production CSP', async ({ page, baseURL }) => {
+  test.setTimeout(150_000);
+  const check = guard(page, baseURL!);
+  await page.goto('/upload');
+  await page.locator('input[type=file]').setInputFiles(sample('bill-scan.pdf'));
+  await page.waitForURL('**/confirm', { timeout: 120_000 });
+  await expect(page.getByText(/Read from bill-scan\.pdf with text recognition/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Lines on the bill \(\d+\)/ })).toBeVisible();
+  await expect(page.getByTestId('amount-L3')).toHaveValue('308.46');
+  check();
+});
+
+test('unsupported files get a clear error and a way forward', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/upload');
+  await page.locator('input[type=file]').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
+  const alert = page.getByRole('alert').filter({ hasText: 'couldn’t read' });
+  await expect(alert).toContainText('We couldn’t read that file.');
+  await alert.getByRole('button', { name: 'Type the lines in instead' }).click();
+  await page.waitForURL('**/confirm');
+  await expect(page.getByText(/You’re typing the lines in/)).toBeVisible();
+  check();
+});
+
+test('nothing persists: a reload or a direct link shows the empty state', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await openSampleA(page);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Nothing to check yet' })).toBeVisible();
+  await page.goto('/results');
+  await expect(page.getByRole('heading', { name: 'Nothing to check yet' })).toBeVisible();
+  const stored = await page.evaluate(async () => ({ ls: localStorage.length, ss: sessionStorage.length, idb: (await indexedDB.databases?.())?.length ?? 0 }));
+  expect(stored).toEqual({ ls: 0, ss: 0, idb: 0 });
+  expect(page.url()).not.toMatch(/[?#].*(L3|308|J0780)/);
+  check();
+});
+
+test('keyboard: skip link, step nav and visible focus', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
+  expect(outline).not.toBe('none');
+});
+
+test('security headers are served', async ({ request }) => {
+  const r = await request.get('/');
+  const h = r.headers();
+  expect(h['content-security-policy']).toContain("default-src 'self'");
+  expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(h['referrer-policy']).toBe('no-referrer');
+  expect(h['x-powered-by']).toBeUndefined();
+});

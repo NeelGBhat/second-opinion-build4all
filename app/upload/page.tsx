@@ -88,7 +88,7 @@ export default function UploadPage() {
           <li>{t('upload.doc_privacy')}</li>
         </ul>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <label className={`btn btn-secondary ${working ? 'opacity-50 pointer-events-none' : ''}`}>
+          <label className={`btn btn-secondary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pen ${working ? 'opacity-50 pointer-events-none' : ''}`}>
             {t('upload.choose_file')}
             <input ref={fileInput} type="file" className="sr-only" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
               disabled={working} onChange={(e) => onFile(e.target.files?.[0])} />
