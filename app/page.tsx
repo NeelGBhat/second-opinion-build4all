@@ -99,6 +99,7 @@ function SampleSheet() {
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12 items-start">
           <div>
             <h1 id="home-title" className="display text-display max-w-[17ch]">{t('home.title')}</h1>
+            <button type="button" className="btn btn-primary w-full sm:w-auto text-lg mt-6 lg:hidden" onClick={openSample}>{t('home.open_sample')}</button>
             <p className="mt-5 text-lg max-w-[60ch]">{t('home.lede')}</p>
           </div>
           <div className="grid gap-3">
@@ -115,7 +116,7 @@ function SampleSheet() {
               </div>
             ))}
           </dl>
-          <button type="button" className="btn btn-primary w-full text-lg" onClick={openSample}>{t('home.open_sample')}</button>
+          <button type="button" className="btn btn-primary w-full text-lg hidden lg:inline-flex" onClick={openSample}>{t('home.open_sample')}</button>
           </div>
         </div>
 
@@ -123,6 +124,7 @@ function SampleSheet() {
           <li><span className="hl hl-yellow">{t('home.key_ask')}</span></li>
           <li><span className="hl hl-green">{t('home.key_ok')}</span></li>
           <li><span className="hl hl-pink">{t('home.key_unchecked')}</span></li>
+          <li className="sm:ml-auto font-normal text-graphite">{t('home.lines_caption')}</li>
         </ul>
 
         <LineTable bill={bill} result={result} qty={qty} setQty={setQty} />
@@ -152,7 +154,7 @@ function LineTable({ bill, result, qty, setQty }: { bill: Bill; result: Analysis
   const t = useT();
   const { state } = useWorksheet();
   const m = (c: number | null) => (c === null ? '—' : formatMoney(c, state.locale).replace('$', ''));
-  const cols = 'sm:grid-cols-[2.25rem_4.5rem_minmax(0,1fr)_2.5rem_6rem_6.5rem] lg:grid-cols-[2.5rem_5rem_minmax(0,1fr)_3rem_6.5rem_7rem_17rem]';
+  const cols = 'sm:grid-cols-[2.25rem_5.75rem_minmax(0,1fr)_2.5rem_6rem_6.5rem] lg:grid-cols-[2.5rem_6rem_minmax(0,1fr)_3rem_6.5rem_7rem_17rem]';
   return (
     <div className="mt-4">
       <div aria-hidden="true" className={`hidden sm:grid ${cols} gap-x-3 border-b-2 border-ink pb-1.5 text-[0.8rem] font-bold text-graphite`}>
@@ -169,7 +171,7 @@ function LineTable({ bill, result, qty, setQty }: { bill: Bill; result: Analysis
           return (
             <li key={l.id} className={`grid grid-cols-[2rem_minmax(0,1fr)_auto] ${cols} gap-x-3 gap-y-1 py-3 border-b border-rule items-baseline print`}>
               <span className="text-graphite row-span-2 sm:row-span-1">{n}</span>
-              <span className="col-start-2 row-start-2 sm:col-start-auto sm:row-start-auto text-[0.9rem]">
+              <span className="col-start-2 row-start-2 sm:col-start-auto sm:row-start-auto text-[0.9rem] whitespace-nowrap">
                 {mk?.priceUnchecked
                   ? <Highlight hue="pink" delay={250 + i * 70} key={`p-${l.id}`}>{l.code ?? t('home.no_code')}</Highlight>
                   : (l.code ?? '')}

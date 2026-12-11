@@ -1,6 +1,6 @@
 # Engine evaluation — 47 synthetic bills
 
-commit `afe0c56` · engine 1.0.0 · dataset `d1c7af73f74710e9` · public snapshot `public-ccb7b28bf56d`
+commit `c178729` · engine 1.0.0 · dataset `d1c7af73f74710e9` · public snapshot `public-ccb7b28bf56d`
 
 > Synthetic bills authored by the project with predeclared truth. Measures rule logic against its own specification, not real-world accuracy. Fixture cases use a synthetic reference snapshot because the real PTP/OPPS files are not loaded.
 

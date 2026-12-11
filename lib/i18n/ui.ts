@@ -36,7 +36,7 @@ export const uiEn: Record<string, string> = {
   'home.checking': 'Checking the lines…',
   'home.stub_title': 'Check sample bill A yourself, or bring your own bill.',
   'home.stub_note': 'A PDF or a photo of an itemized bill works. You can fix anything it reads wrong before it checks.',
-  'home.back_label': 'How it works and what it won’t do', 'home.open_sample': 'Check sample bill A',
+  'home.back_label': 'How it works and what it won’t do', 'home.open_sample': 'Check sample bill A', 'home.lines_caption': 'Synthetic sample A, not a real bill',
   // upload
   'upload.title': 'Choose a bill to check',
   'upload.lede': 'Every path leads to the same Confirm step, where you check each line before anything is compared.',
@@ -241,7 +241,7 @@ export const uiEs: Record<string, string> = {
   'home.checking': 'Revisando las líneas…',
   'home.stub_title': 'Revise usted la factura de ejemplo A, o traiga la suya.',
   'home.stub_note': 'Sirve un PDF o una foto de una factura detallada. Puede corregir lo que se lea mal antes de la revisión.',
-  'home.back_label': 'Cómo funciona y lo que no hace', 'home.open_sample': 'Revisar la factura de ejemplo A',
+  'home.back_label': 'Cómo funciona y lo que no hace', 'home.open_sample': 'Revisar la factura de ejemplo A', 'home.lines_caption': 'Ejemplo sintético A, no es una factura real',
   'upload.title': 'Elija una factura para revisar',
   'upload.lede': 'Todos los caminos llevan al mismo paso de confirmación, donde usted revisa cada línea antes de comparar nada.',
   'upload.samples_title': 'Facturas de ejemplo',

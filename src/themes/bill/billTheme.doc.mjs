@@ -1,4 +1,6 @@
 /** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */
+// astryx `theme add` requires a static default-exported object literal here.
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   type: 'theme',
   name: 'bill',

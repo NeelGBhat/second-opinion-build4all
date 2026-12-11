@@ -133,3 +133,18 @@ test('reflow: at 320 CSS px (400% zoom of 1280) no page scrolls sideways and eve
   await noSideScroll('letter');
   check();
 });
+
+test('home: sample A is checked live by the engine, and fixing line 3’s quantity clears the amount to ask about', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/');
+  const total = page.locator('p[aria-live]').filter({ hasText: 'Amount to ask about' });
+  await expect(total).toContainText('$102.82');
+  await page.getByRole('button', { name: 'Raise the quantity on line 3' }).click();
+  await expect(total).toContainText('$0.00');
+  await page.getByRole('button', { name: 'Lower the quantity on line 3' }).click();
+  await expect(total).toContainText('$102.82');
+  await page.getByRole('button', { name: 'Check sample bill A' }).click();
+  await page.waitForURL('**/confirm');
+  await expect(page.getByRole('heading', { name: 'Lines on the bill (7)' })).toBeVisible();
+  check();
+});
