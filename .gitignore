@@ -1,0 +1,29 @@
+# deps / build
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# env
+.env
+.env.*
+!.env.example
+# raw downloads (large, re-fetchable via pnpm data:fetch)
+data/raw/
+data/work/
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+# obsidian personal state
+docs/.obsidian/workspace*.json
+docs/.obsidian/cache
+docs/.obsidian/plugins/
+.obsidian/
+# os
+.DS_Store
+*.log
+.pnpm-store/

@@ -1,0 +1,42 @@
+{
+  "name": "second-opinion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "data:fetch": "NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=data/certs/gd_tls_root-r1.crt.pem node scripts/ingest/fetch-source.mjs \"https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbWashingtonHospitalCA&type=CDMWithoutLabel&fileType=CSV\" data/raw/washington/standardcharges.csv --expect csv --max-bytes 600000000",
+    "data:ingest:hospital": "node --import tsx scripts/ingest/hospital/ingest.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "csv-parse": "7.0.3",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@11.28.6",
+  "engines": {
+    "node": ">=24"
+  }
+}
