@@ -1,15 +1,14 @@
 # Status
 
-Updated: 2026-12-10 22:46 PST · branch `redesign/highlighter` (head c6c5551; not merged, not deployed)
-**Production:** still release `55e2198` (old worksheet look). **Redesign** "Highlighter on the bill" is done on the
-branch and verified locally; merging to `main` and redeploying waits for the owner's go-ahead.
+Updated: 2026-12-10 23:40 PST · branch `redesign/clinical` (head 3e78f18; not merged, not deployed)
+**Production:** still release `55e2198` (old worksheet look). **Redesign 2** "clinical" (owner's pasted design language)
+replaces the highlighter branch; verified locally; merging to `main` and redeploying waits for the owner's go-ahead.
 
-## Redesign verified locally (`next start`, 22:40)
-- lint · typecheck · build clean; vitest 174/174; eval 47/47 (unchanged); e2e 14/14 (one new: home live check)
-- demo:check 39/39 · astryx doctor 0 fail (purity warning accepted: Astryx is selective) · impeccable detect: 0
-- impeccable finish review: "fix" → all 8 fixes applied (see Decisions 2026-12-10 · Redesign)
-- EN/ES, print (letter only), 320/390 px no sideways scroll, no console errors
-- Film stills and letters recaptured from 741ab7c; RUN-OF-SHOW/FILMING-CARD/DEVPOST labels updated
+## Redesign 2 verified locally (`next start`, 23:35)
+- lint · typecheck · build clean; vitest 174/174; eval 47/47; e2e 14/14; demo:check 39/39
+- Browser: 1440 / 390 / 320 px, EN + ES full flow, print = letter only, no console errors, no sideways scroll
+- Astryx packages removed (runtime unused); DESIGN.md + .impeccable/design.json re-recorded for the new world
+- Film stills in docs/demo predate this look: recapture with `pnpm demo:capture` after merge
 - After merge + deploy: rerun `E2E_BASE_URL=… pnpm test:e2e` and `pnpm demo:check --url=…`
 
 ## Last verified at release 55e2198 (22:00)

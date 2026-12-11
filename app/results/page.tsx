@@ -113,7 +113,7 @@ function Coverage({ r }: { r: AnalysisResult }) {
   const t = useT();
   const ran = r.checks.filter((c) => c.applicable);
   const na = r.checks.filter((c) => !c.applicable);
-  const cell = (n: number, kind: 'ok' | 'ask' | 'unchecked') => (n > 0 ? <span className="inline-flex items-center justify-end gap-1.5"><StatusIcon kind={kind} className="size-3.5" /><span className="font-semibold">{n}</span></span> : <span className="text-slate/70">0</span>);
+  const cell = (n: number, kind: 'ok' | 'ask' | 'unchecked') => (n > 0 ? <span className="inline-flex items-center justify-end gap-1.5"><StatusIcon kind={kind} className="size-3.5" /><span className="font-semibold">{n}</span></span> : <span className="text-slate">0</span>);
   return (
     <section aria-labelledby="cov-h">
       <SectionTitle id="cov-h" note={t('results.coverage_summary', { lines: r.counts.charge_lines, unchecked: r.counts.unchecked_lines, rules: ran.length })}>{t('results.coverage')}</SectionTitle>

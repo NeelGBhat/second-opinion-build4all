@@ -132,7 +132,7 @@ export default function Home() {
         <div className={`${WRAP} py-20 sm:py-24 grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
           <Reveal className="lg:sticky lg:top-28 self-start">
             <h2 id="checks-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em]">{t('land.checks_title')}</h2>
-            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate max-w-[48ch]">{t('land.checks_body')}</p>
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate-deep max-w-[48ch]">{t('land.checks_body')}</p>
           </Reveal>
           <div className="grid gap-10">
             {CHECK_GROUPS.map((g, gi) => (

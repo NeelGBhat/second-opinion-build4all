@@ -14,7 +14,7 @@ rehearsal `docs/demo/dry-run.webm` (regenerate with `pnpm demo:capture --video`)
 | 0:55–1:05 | Results top | Hold on headline **Ask about $102.82 on one line** and the "What was checked" table | "one oh two eighty-two" | — |
 | 1:05–1:15 | Results, cash-price card for PROCHLORPERAZINE | Click **Show the calculation** | Your bill · Published reference (line 17394, Nov 23, 2026, Open the source) · ($102.82 − $66.84) × 2 = $71.96 | Screenshot `07-receipt-source-crop.png` |
 | 1:15–1:22 | Results, **Lines we couldn’t fully check (4)** | Scroll to it, hold | "4 lines have no billing code" | — |
-| 1:22–1:35 | Results, **Correct a number on the bill (7 lines)** (the marked bill, under What was checked) | Change line 3 quantity **2 → 3** and watch its margin marks redraw. Scroll up: headline becomes **No arithmetic errors, but 3 questions worth asking**; cash card shows **$107.94**. Then set it back to **2** | "I change one number" | Screenshot `09-after-edit-qty3.png` |
+| 1:22–1:35 | Results, **Correct a number on the bill (7 lines)** (the editable bill, right under Start here) | Change line 3 quantity **2 → 3** and watch its status redraw. Scroll up: headline becomes **No arithmetic errors, but 3 questions worth asking**; cash card shows **$107.94**. Then set it back to **2** | "I change one number" | Screenshot `09-after-edit-qty3.png` |
 | 1:35–1:45 | Results → `/letter` | Click **Write the letter**; hold on question 1 (the $102.82 difference) | Letter question with line, math, source | Screenshot `10-letter-en.png` |
 | 1:45–1:51 | Letter | Click **Español**, hold 3 s, click **English** | Spanish letter | `11-letter-es.png` |
 | 1:51–2:00 | Letter | Press ⌘P (print preview), hold, Esc | Only the letter prints | `letter-example-en.pdf` |

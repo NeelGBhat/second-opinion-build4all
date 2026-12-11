@@ -1,292 +1,408 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T06:50:53.682913+00:00",
+  "generatedAt": "2026-12-11T07:37:20+00:00",
   "title": "Design System: Second Opinion",
   "extensions": {
     "colorMeta": {
-      "desk": {
+      "porcelain": {
         "role": "neutral",
-        "displayName": "Desk Grey",
-        "canonical": "oklch(92.3% 0.005 134.9)",
+        "displayName": "Porcelain",
+        "canonical": "#f8f7f4",
+        "oklch": "oklch(97.6% 0.004 91.4)",
+        "purpose": "Page ground and inset receipt panels.",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272625",
+          "#464543",
+          "#676664",
+          "#8a8987",
+          "#aeaeac",
+          "#d1d1cf",
+          "#efeeed"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "purpose": "Cards, fields, bars.",
         "tonalRamp": [
           "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
           "#eeeeee"
         ]
       },
-      "sheet": {
+      "stone": {
         "role": "neutral",
-        "displayName": "Statement Stock",
-        "canonical": "oklch(100.0% 0.000 89.9)",
+        "displayName": "Stone",
+        "canonical": "#eae8e2",
+        "oklch": "oklch(93.1% 0.008 91.5)",
+        "purpose": "Segmented and bar tracks; unchecked tint.",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
-          "#eeeeee"
+          "#0c0b0a",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
         ]
       },
-      "ink": {
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#17211f",
+        "oklch": "oklch(23.7% 0.015 181.4)",
+        "purpose": "Primary text.",
+        "tonalRamp": [
+          "#080c0b",
+          "#222827",
+          "#3f4745",
+          "#5e6966",
+          "#818c89",
+          "#a7b0ae",
+          "#ccd3d1",
+          "#eaf0ef"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#64716e",
+        "oklch": "oklch(53.7% 0.016 180.3)",
+        "purpose": "Secondary text, labels, captions.",
+        "tonalRamp": [
+          "#080c0b",
+          "#222827",
+          "#3e4745",
+          "#5d6966",
+          "#808c89",
+          "#a7b0ae",
+          "#cbd3d1",
+          "#eaf0ee"
+        ]
+      },
+      "teal": {
         "role": "primary",
-        "displayName": "Statement Ink",
-        "canonical": "oklch(19.1% 0.000 89.9)",
+        "displayName": "Consult Teal",
+        "canonical": "#28675d",
+        "oklch": "oklch(47.0% 0.066 181.2)",
+        "purpose": "Action, place, focus, edits.",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
-          "#eeeeee"
+          "#000f0c",
+          "#0c2d28",
+          "#214e47",
+          "#397268",
+          "#60958b",
+          "#8eb8b0",
+          "#b8d9d2",
+          "#dbf5ef"
         ]
       },
-      "graphite": {
-        "role": "neutral",
-        "displayName": "Graphite",
-        "canonical": "oklch(40.8% 0.007 106.7)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
-          "#eeeeee"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Hairline Rule",
-        "canonical": "oklch(88.1% 0.008 98.9)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
-          "#eeeeee"
-        ]
-      },
-      "rule-strong": {
-        "role": "neutral",
-        "displayName": "Strong Rule",
-        "canonical": "oklch(63.6% 0.009 99.0)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
-          "#eeeeee"
-        ]
-      },
-      "pen": {
+      "teal-deep": {
         "role": "primary",
-        "displayName": "Ballpoint Blue",
-        "canonical": "oklch(40.3% 0.181 271.0)",
+        "displayName": "Teal Deep",
+        "canonical": "#1d4f47",
+        "oklch": "oklch(39.1% 0.055 181.1)",
+        "purpose": "Primary hover.",
         "tonalRamp": [
-          "#06003f",
-          "#110d6b",
-          "#242c99",
-          "#3e51b9",
-          "#6279d2",
-          "#8ba0eb",
-          "#b6c8ff",
-          "#dfedff"
+          "#020e0c",
+          "#122c27",
+          "#2a4d46",
+          "#437068",
+          "#68938b",
+          "#94b7af",
+          "#bcd8d2",
+          "#dff4ef"
         ]
       },
-      "pen-soft": {
+      "teal-ink": {
+        "role": "primary",
+        "displayName": "Teal Ink",
+        "canonical": "#123a34",
+        "oklch": "oklch(31.8% 0.046 181.8)",
+        "purpose": "Text on sage; closing CTA panel.",
+        "tonalRamp": [
+          "#030e0c",
+          "#172b27",
+          "#2f4b46",
+          "#4a6e68",
+          "#6e928b",
+          "#98b5af",
+          "#c0d7d2",
+          "#e1f3ef"
+        ]
+      },
+      "sage": {
+        "role": "primary",
+        "displayName": "Sage",
+        "canonical": "#e8f1ed",
+        "oklch": "oklch(95.0% 0.011 167.8)",
+        "purpose": "Teal tint: callout, tertiary hover, selection.",
+        "tonalRamp": [
+          "#090c0b",
+          "#242726",
+          "#414644",
+          "#616865",
+          "#848b88",
+          "#a9afad",
+          "#cdd2d0",
+          "#ecefee"
+        ]
+      },
+      "emerald": {
+        "role": "secondary",
+        "displayName": "Emerald",
+        "canonical": "#237a50",
+        "oklch": "oklch(51.7% 0.106 157.9)",
+        "purpose": "Status: checks out.",
+        "tonalRamp": [
+          "#001005",
+          "#012f1a",
+          "#135234",
+          "#287750",
+          "#549a73",
+          "#85bd9c",
+          "#b2ddc3",
+          "#d7f8e3"
+        ]
+      },
+      "emerald-soft": {
+        "role": "secondary",
+        "displayName": "Emerald Soft",
+        "canonical": "#e5f2ea",
+        "oklch": "oklch(94.9% 0.017 159.1)",
+        "purpose": "Checks-out tint.",
+        "tonalRamp": [
+          "#090c0a",
+          "#222825",
+          "#3f4742",
+          "#5f6963",
+          "#828c86",
+          "#a8b0ab",
+          "#ccd3cf",
+          "#ebf0ed"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "canonical": "#96621a",
+        "oklch": "oklch(54.0% 0.107 69.6)",
+        "purpose": "Status: ask about this; amount to ask about.",
+        "tonalRamp": [
+          "#170700",
+          "#3a2000",
+          "#613c05",
+          "#8b5a18",
+          "#ae7e46",
+          "#cda679",
+          "#ebcba8",
+          "#ffeacf"
+        ]
+      },
+      "amber-soft": {
+        "role": "secondary",
+        "displayName": "Amber Soft",
+        "canonical": "#f7efe1",
+        "oklch": "oklch(95.5% 0.020 81.8)",
+        "purpose": "Ask tint; stale-letter notice.",
+        "tonalRamp": [
+          "#0d0b07",
+          "#292620",
+          "#49443c",
+          "#6c655a",
+          "#8f887d",
+          "#b3ada4",
+          "#d5d0c9",
+          "#f1eee8"
+        ]
+      },
+      "clinical": {
+        "role": "secondary",
+        "displayName": "Clinical Red",
+        "canonical": "#b42318",
+        "oklch": "oklch(50.0% 0.182 29.5)",
+        "purpose": "Errors and destructive actions only.",
+        "tonalRamp": [
+          "#230000",
+          "#4f0201",
+          "#7f180f",
+          "#b32f22",
+          "#d95c4c",
+          "#f58d7d",
+          "#ffb8ab",
+          "#ffdcd1"
+        ]
+      },
+      "clinical-soft": {
+        "role": "secondary",
+        "displayName": "Clinical Soft",
+        "canonical": "#fbeceb",
+        "oklch": "oklch(95.5% 0.016 22.1)",
+        "purpose": "Error tint.",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2b2524",
+          "#4c4242",
+          "#6f6362",
+          "#928685",
+          "#b5abab",
+          "#d7cfce",
+          "#f3edec"
+        ]
+      },
+      "line": {
         "role": "neutral",
-        "displayName": "Pen Wash",
-        "canonical": "oklch(94.0% 0.019 282.8)",
+        "displayName": "Line",
+        "canonical": "#dedfda",
+        "oklch": "oklch(90.1% 0.007 115.7)",
+        "purpose": "Hairline borders and dividers.",
         "tonalRamp": [
-          "#0b0b0c",
-          "#242426",
-          "#3f3f43",
-          "#5d5d62",
-          "#7f7f87",
-          "#a3a4ad",
-          "#c9c9d5",
-          "#ecedfb"
+          "#0b0b0a",
+          "#262724",
+          "#454542",
+          "#666762",
+          "#898a86",
+          "#aeaeab",
+          "#d1d1ce",
+          "#eeefec"
         ]
       },
-      "hl-yellow": {
-        "role": "secondary",
-        "displayName": "Ask Yellow",
-        "canonical": "oklch(94.5% 0.168 104.4)",
-        "tonalRamp": [
-          "#0c0b08",
-          "#262513",
-          "#44411f",
-          "#64602a",
-          "#8a8337",
-          "#b1a843",
-          "#dacf4f",
-          "#fff45e"
-        ]
-      },
-      "hl-green": {
-        "role": "secondary",
-        "displayName": "Checks Green",
-        "canonical": "oklch(87.6% 0.138 150.4)",
-        "tonalRamp": [
-          "#060d07",
-          "#17291b",
-          "#2a4830",
-          "#3e6948",
-          "#559063",
-          "#6eb87f",
-          "#87e39d",
-          "#afffc2"
-        ]
-      },
-      "hl-pink": {
-        "role": "secondary",
-        "displayName": "Uncompared Pink",
-        "canonical": "oklch(82.0% 0.122 348.7)",
-        "tonalRamp": [
-          "#13070d",
-          "#321c27",
-          "#563345",
-          "#7c4c64",
-          "#a86a89",
-          "#d788b0",
-          "#ffaad7",
-          "#ffd3fa"
-        ]
-      },
-      "stub": {
-        "role": "secondary",
-        "displayName": "Stub Yellow",
-        "canonical": "oklch(92.6% 0.169 101.1)",
-        "tonalRamp": [
-          "#0c0b06",
-          "#272510",
-          "#46411b",
-          "#675f25",
-          "#8e8230",
-          "#b6a63b",
-          "#e0cd45",
-          "#fff15e"
-        ]
-      },
-      "alert": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Alert Red",
-        "canonical": "oklch(46.1% 0.173 25.9)",
+        "displayName": "Line Strong",
+        "canonical": "#c9cbc4",
+        "oklch": "oklch(83.9% 0.010 119.6)",
+        "purpose": "Control borders.",
         "tonalRamp": [
-          "#2b0000",
-          "#530000",
-          "#7e000a",
-          "#a82325",
-          "#c85851",
-          "#e6867d",
-          "#ffb3ab",
-          "#ffddd6"
+          "#0b0b09",
+          "#262724",
+          "#444641",
+          "#656761",
+          "#888a84",
+          "#adafaa",
+          "#d0d1ce",
+          "#eeefec"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The one h1 on home and results."
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Landing h1 only."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "The h1 on upload, confirm, letter and about."
+      "page": {
+        "displayName": "Page",
+        "purpose": "h1 of every app page (PageHeader)."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section h2s and finding titles."
+      "chapter": {
+        "displayName": "Chapter",
+        "purpose": "Landing chapter h2s (2.25rem below 640px)."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "App h2s (SectionTitle)."
+      },
+      "card": {
+        "displayName": "Card",
+        "purpose": "Card, step and finding titles."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Amount to ask about; eval score."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Page ledes, slate."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Ledes, explanations, letters."
+        "purpose": "Reading text."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Bill column heads and field labels, graphite."
+        "purpose": "Field labels, column heads, captions."
       },
-      "print": {
-        "displayName": "Print",
-        "purpose": "Machine-printed figures: bill rows, codes, amounts, totals."
-      },
-      "pen": {
-        "displayName": "Pen",
-        "purpose": "The patient's marks and margin arithmetic only."
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Billing codes, bill-line anatomy."
       }
     },
     "shadows": [
       {
-        "name": "sheet",
-        "value": "0 1px 1px rgb(20 20 20 / 0.06), 0 10px 28px -12px rgb(20 20 20 / 0.28)",
-        "purpose": "Every statement sheet on the desk; removed in print."
+        "name": "hairline",
+        "value": "0 1px 2px rgb(23 33 31 / 0.05)",
+        "purpose": ".surface and secondary buttons."
       },
       {
-        "name": "button-primary",
-        "value": "0 6px 14px -8px rgb(20 20 20 / 0.55)",
-        "purpose": "Ink button only."
+        "name": "raised",
+        "value": "0 1px 2px rgb(23 33 31 / 0.05), 0 10px 28px -14px rgb(23 33 31 / 0.18)",
+        "purpose": "Finding cards, summary rail, sample cards, letter paper."
       },
       {
-        "name": "button-primary-hover-bar",
-        "value": "inset 0 -0.45rem 0 #fff25a",
-        "purpose": "Highlighter stroke under the primary button label on hover."
-      },
-      {
-        "name": "stub-notch",
-        "value": "inset 0 1px 2px rgb(20 20 20 / 0.18)",
-        "purpose": "Desk-coloured tear notches at the stub edges."
+        "name": "floating",
+        "value": "0 2px 4px rgb(23 33 31 / 0.04), 0 18px 40px -16px rgb(23 33 31 / 0.24), 0 40px 80px -40px rgb(23 33 31 / 0.22)",
+        "purpose": "Hero panels, sample-card hover, landing letter preview."
       },
       {
         "name": "focus-ring",
-        "value": "outline 3px solid #2a35a8, offset 2px (fields: border #2a35a8 + 0 0 0 3px #2a35a8)",
-        "purpose": "Visible focus everywhere, in pen."
+        "value": "outline 2px solid #28675d, offset 3px; fields: 0 0 0 3px rgb(40 103 93 / 0.18)",
+        "purpose": "Every focusable element."
       }
     ],
     "motion": [
       {
-        "name": "ease-out-expo",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing for marks and button press."
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "The interface easing for buttons, chevrons, entrances and landing reveals."
       },
       {
-        "name": "hl-swipe",
-        "value": "520ms background-size 0% to 100%",
-        "purpose": "Inline highlighter swipe, left to right; staggered by --delay."
+        "name": "press",
+        "value": "transform scale(0.97), 120ms",
+        "purpose": "Buttons and steppers on :active."
       },
       {
-        "name": "hl-grow",
-        "value": "560ms scaleX 0 to 1 from left",
-        "purpose": "Whole-row highlighter swipe."
+        "name": "hover",
+        "value": "background/border/color 150-160ms",
+        "purpose": "Buttons, fields, segmented options, links."
       },
       {
-        "name": "pen-draw",
-        "value": "640ms stroke-dashoffset 1 to 0 (pathLength 1)",
-        "purpose": "Circles, ticks and arrows drawing themselves."
+        "name": "page-in",
+        "value": "300ms opacity 0 + translateY(6px) to rest",
+        "purpose": ".page-enter on route change."
       },
       {
-        "name": "redraw",
-        "value": "React key = line values",
-        "purpose": "An edit remounts the mark so it draws again."
+        "name": "chevron",
+        "value": "rotate(180deg), 200ms",
+        "purpose": "Disclosure open state."
+      },
+      {
+        "name": "value-change",
+        "value": "300ms opacity 0.25 + translateY(4px) to rest",
+        "purpose": "Amounts and line notes re-enter when an edit changes them."
+      },
+      {
+        "name": "rise",
+        "value": "340ms opacity 0 + translateY(12px), staggered 30ms by --i",
+        "purpose": "Sample cards on upload."
+      },
+      {
+        "name": "reveal",
+        "value": "600ms opacity 0 + translateY(16px), once, -12% viewport margin",
+        "purpose": "Landing chapters (motion/react)."
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition none",
-        "purpose": "Finished marks shown immediately."
+        "value": "prefers-reduced-motion: reduce disables all CSS animation/transition; MotionConfig reducedMotion=\"user\"",
+        "purpose": "Required for every animation."
       }
     ],
     "breakpoints": [
@@ -308,7 +424,11 @@
       },
       {
         "name": "content-max",
-        "value": "84rem"
+        "value": "76rem"
+      },
+      {
+        "name": "rail",
+        "value": "19rem"
       }
     ]
   },
@@ -317,116 +437,121 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink button for the one main action; hover adds a highlighter bar under the label.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Check sample bill A</button>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-primary{background:var(--ink);color:#fff;box-shadow:0 6px 14px -8px rgb(20 20 20/.55)}.ds-btn-primary:hover{background:#000;box-shadow:inset 0 -0.45rem 0 var(--hl-yellow),0 6px 14px -8px rgb(20 20 20/.55)}"
+      "description": "Teal, 48px; the one main action per view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Write the letter<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.7rem 1.25rem;border-radius:10px;font:inherit;font-weight:550;font-size:.98rem;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.ds-btn svg{width:1.1rem;height:1.1rem}.ds-btn-primary{background:var(--teal);color:#fff;box-shadow:0 1px 2px rgb(18 58 52/.25),inset 0 1px 0 rgb(255 255 255/.12)}.ds-btn-primary:hover{background:var(--teal-deep)}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "White button with an ink border; floods yellow on hover.",
-      "html": "<button class=\"ds-btn ds-btn-secondary\">Check a document</button>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-secondary{background:#fff;color:var(--ink);border-color:var(--ink)}.ds-btn-secondary:hover{background:var(--hl-yellow)}"
+      "description": "White with a strong line border; border turns charcoal on hover.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Copy letter</button>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.7rem 1.25rem;border-radius:10px;font:inherit;font-weight:550;font-size:.98rem;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.ds-btn svg{width:1.1rem;height:1.1rem}.ds-btn-secondary{background:var(--surface);color:var(--charcoal);border-color:var(--line-strong);box-shadow:var(--shadow-hairline)}.ds-btn-secondary:hover{border-color:var(--charcoal)}"
     },
     {
-      "name": "Quiet Button",
+      "name": "Tertiary Button",
       "kind": "button",
-      "refersTo": "button-quiet",
-      "description": "Underlined pen-blue text action, e.g. Correct line 3.",
-      "html": "<button class=\"ds-btn ds-btn-quiet\">Correct line 3</button>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-quiet{background:transparent;color:var(--pen);padding:0 .4rem;min-height:2.5rem;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-btn-quiet:hover{background:var(--pen-soft)}"
+      "refersTo": "button-tertiary",
+      "description": "Teal text, sage hover; in-card actions such as \"Edit line 3\".",
+      "html": "<button class=\"ds-btn ds-btn-tertiary\">Edit line 3</button>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.7rem 1.25rem;border-radius:10px;font:inherit;font-weight:550;font-size:.98rem;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.ds-btn svg{width:1.1rem;height:1.1rem}.ds-btn-tertiary{background:transparent;color:var(--teal);padding-inline:.75rem}.ds-btn-tertiary:hover{background:var(--sage)}"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Numeric bill field; pen blue once the patient edits it, alert border when invalid.",
-      "html": "<label class=\"ds-label\">Quantity<input class=\"ds-field\" value=\"1\"></label><label class=\"ds-label\">Quantity (edited)<input class=\"ds-field ds-field-edited\" value=\"2\"></label>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-label{display:grid;gap:4px;font-size:.75rem;font-weight:500;color:#4a4a46;margin-bottom:8px}.ds-field{width:8rem;background:#fff;border:1.5px solid var(--rule-strong);border-radius:3px;padding:.45rem .6rem;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:1.0625rem;color:var(--ink);min-height:2.75rem;text-align:right;transition:border-color 120ms ease,box-shadow 120ms ease}.ds-field:hover{border-color:var(--ink)}.ds-field:focus-visible{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px var(--pen)}.ds-field[aria-invalid=true]{border-color:var(--alert);border-width:2px}.ds-field-edited{color:var(--pen);border-color:var(--pen);background:var(--pen-soft)}"
+      "description": "44px input; teal ring on focus; sage when the person changed the value.",
+      "html": "<label class=\"ds-label\" for=\"q\">Quantity</label><input id=\"q\" class=\"ds-field\" value=\"2\"><label class=\"ds-label\" for=\"q2\">Quantity (edited)</label><input id=\"q2\" class=\"ds-field ds-edited\" value=\"1\">",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-label{display:block;font-size:.8rem;font-weight:500;color:var(--slate);margin:.75rem 0 .375rem}.ds-field{width:100%;min-height:2.75rem;padding:.55rem .75rem;border-radius:10px;background:var(--surface);border:1px solid var(--line-strong);color:var(--charcoal);font:inherit;font-variant-numeric:tabular-nums;text-align:right;transition:border-color 150ms,box-shadow 150ms}.ds-field:hover{border-color:var(--slate)}.ds-field:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgb(40 103 93/.18)}.ds-edited{background:var(--sage);border-color:var(--teal);color:var(--teal-ink);font-weight:600}"
     },
     {
-      "name": "Highlight Key",
+      "name": "Segmented Choice",
       "kind": "chip",
-      "refersTo": "hl-yellow",
-      "description": "The three highlighter meanings, each a word with its swipe.",
-      "html": "<span class=\"ds-hl\">Ask about this</span> <span class=\"ds-hl ds-green\">The math checks out</span> <span class=\"ds-hl ds-pink\">Price couldn’t be compared</span>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-hl{--hl:var(--hl-yellow);font-weight:700;background-image:linear-gradient(100deg,transparent .15em,var(--hl) .3em,var(--hl) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;margin-inline:.4em;border-radius:.2em .55em .3em .6em;animation:ds-swipe 520ms var(--ease) both}.ds-green{--hl:var(--hl-green)}.ds-pink{--hl:var(--hl-pink)}@keyframes ds-swipe{from{background-size:0% 78%}}@media (prefers-reduced-motion:reduce){.ds-hl{animation:none}}"
+      "refersTo": "segmented",
+      "description": "Radio group on a stone track; selected option lifts to white.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><label class=\"ds-on\"><input type=\"radio\" name=\"p\" checked>Self-pay</label><label><input type=\"radio\" name=\"p\">Insured</label><label><input type=\"radio\" name=\"p\">Not sure</label></div>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-seg{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:12px;background:var(--stone)}.ds-seg label{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:.45rem 1rem;border-radius:9px;color:var(--slate);font-weight:500;cursor:pointer;transition:background-color 160ms,color 160ms}.ds-seg label:hover{color:var(--charcoal)}.ds-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-seg label:has(input:checked){background:var(--surface);color:var(--charcoal);font-weight:600;box-shadow:0 1px 2px rgb(23 33 31/.08),0 2px 8px -2px rgb(23 33 31/.1)}.ds-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:1px}"
     },
     {
-      "name": "Margin Note",
-      "kind": "custom",
-      "refersTo": "pen",
-      "description": "Pen arithmetic beside a bill line with the amount to ask about circled.",
-      "html": "<div class=\"ds-note\"><span>2 × 102.82 = 205.64</span><span>bill says $308.46</span><span class=\"ds-b\"><span class=\"ds-hl\">ask about</span> <span class=\"ds-circ\">$102.82<svg viewBox=\"0 0 100 42\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9,24 C5,10 36,3 60,4 C86,5 98,13 95,24 C92,35 63,39 41,38 C17,37 3,30 6,19 C8,12 18,8 30,6\"/></svg></span></span></div>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-note{display:grid;gap:2px;justify-items:start;font-family:'Shantell Sans',ui-rounded,cursive;font-variation-settings:'INFM' 70,'BNCE' 25;font-weight:520;color:var(--pen);font-size:1.15rem;line-height:1.25}.ds-b{font-weight:700;margin-top:4px}.ds-hl{background-image:linear-gradient(100deg,transparent .15em,var(--hl-yellow) .3em,var(--hl-yellow) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;border-radius:.2em .55em .3em .6em}.ds-circ{position:relative;display:inline-block;padding:.05em .35em}.ds-circ svg{position:absolute;inset:-.32em -.4em -.3em -.45em;width:calc(100% + .85em);height:calc(100% + .62em);overflow:visible;pointer-events:none}.ds-circ path{stroke:var(--pen);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-draw 640ms var(--ease) 300ms both}@keyframes ds-draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-circ path{animation:none;stroke-dashoffset:0}}"
+      "name": "Status Labels",
+      "kind": "chip",
+      "refersTo": "status-ask",
+      "description": "Word + icon + tint; the only way status is shown.",
+      "html": "<span class=\"ds-status ds-ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Math checks out</span> <span class=\"ds-status ds-ask\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/></svg>Ask about $142.50</span> <span class=\"ds-status ds-unchecked\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M10.1 2.2a10 10 0 0 1 3.8 0M17.6 3.7a10 10 0 0 1 2.7 2.7M21.8 10.1a10 10 0 0 1 0 3.8M20.3 17.6a10 10 0 0 1-2.7 2.7M13.9 21.8a10 10 0 0 1-3.8 0M6.4 20.3a10 10 0 0 1-2.7-2.7M2.2 13.9a10 10 0 0 1 0-3.8M3.7 6.4a10 10 0 0 1 2.7-2.7\"/></svg>Not compared</span> <span class=\"ds-status ds-error\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Enter a number</span>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-status{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem .2rem .45rem;border-radius:999px;font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap}.ds-status svg{width:.95rem;height:.95rem;flex:none}.ds-ok{color:var(--emerald);background:var(--emerald-soft)}.ds-ask{color:var(--amber);background:var(--amber-soft)}.ds-unchecked{color:var(--slate);background:var(--stone)}.ds-error{color:var(--clinical);background:var(--clinical-soft)}"
     },
     {
-      "name": "Bill Row",
-      "kind": "custom",
-      "refersTo": "print",
-      "description": "A printed itemized line in the mono, its amount swiped by engine result.",
-      "html": "<div class=\"ds-row\"><span>3</span><span>J0780</span><span class=\"ds-desc\">PROCHLORPERAZINE INJ UP TO 10 MG</span><span class=\"ds-r\">2</span><span class=\"ds-r\">102.82</span><span class=\"ds-r\"><span class=\"ds-hl\">308.46</span></span></div>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-row{display:grid;grid-template-columns:2.5rem 6rem minmax(0,1fr) 3rem 6.5rem 7rem;gap:0 .75rem;padding:.75rem 0;border-bottom:1px solid #d9d8d2;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;background:#fff}.ds-desc{font-family:'Atkinson Hyperlegible Next',ui-sans-serif,sans-serif;font-weight:700}.ds-r{text-align:right}.ds-hl{background-image:linear-gradient(100deg,transparent .15em,var(--hl-yellow) .3em,var(--hl-yellow) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;margin-inline:-.28em;border-radius:.2em .55em .3em .6em}"
-    },
-    {
-      "name": "Remittance Stub",
+      "name": "Finding Card",
       "kind": "card",
-      "refersTo": "stub",
-      "description": "Yellow tear-off at the foot of the home sheet holding the way in.",
-      "html": "<div class=\"ds-stub\"><div class=\"ds-perf\"></div><div class=\"ds-in\"><h2 class=\"ds-display\">Check sample bill A yourself, or bring your own bill.</h2><button class=\"ds-btn\">Check sample bill A</button></div></div>",
-      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-stub{position:relative;background:var(--stub)}.ds-stub::before,.ds-stub::after{content:'';position:absolute;top:-.7rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--desk);box-shadow:inset 0 1px 2px rgb(20 20 20/.18)}.ds-stub::before{left:-.7rem}.ds-stub::after{right:-.7rem}.ds-perf{height:2px;background-image:linear-gradient(90deg,var(--ink) 55%,transparent 0);background-size:.7rem 2px;background-repeat:repeat-x}.ds-in{padding:2.25rem 2.5rem}.ds-display{margin:0 0 1.5rem;font-family:Archivo,ui-sans-serif,sans-serif;font-weight:820;font-stretch:118%;letter-spacing:-.025em;font-size:2.35rem;line-height:1.02;max-width:24ch}.ds-btn{min-height:3rem;padding:0 1.5rem;border-radius:3px;border:2px solid transparent;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:1.125rem;cursor:pointer}.ds-btn:hover{background:#000;box-shadow:inset 0 -.45rem 0 var(--hl-yellow)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}"
+      "refersTo": "surface",
+      "description": "Signature component: status, amount, title, meta, explanation, sage \"what to ask\" callout.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-row\"><span class=\"ds-status ds-ask\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/></svg>Counts toward the total</span><p class=\"ds-amt\">$142.50</p></div><h3>Line 3 total does not match quantity × unit price</h3><p class=\"ds-meta\">Line arithmetic · Line 3 · Verified on the bill</p><p>2 × $285.00 is $570.00, but the line shows $712.50.</p><div class=\"ds-ask-box\"><p class=\"ds-k\">What to ask</p><blockquote>Can you confirm the quantity billed on line 3?</blockquote></div></article>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-status{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem .2rem .45rem;border-radius:999px;font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap}.ds-status svg{width:.95rem;height:.95rem;flex:none}.ds-ok{color:var(--emerald);background:var(--emerald-soft)}.ds-ask{color:var(--amber);background:var(--amber-soft)}.ds-unchecked{color:var(--slate);background:var(--stone)}.ds-error{color:var(--clinical);background:var(--clinical-soft)}.ds-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-raised);padding:1.75rem;max-width:44rem}.ds-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem}.ds-amt{margin:0;font-size:1.6rem;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}h3{margin:.75rem 0 0;font-size:1.25rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}.ds-meta{margin:.375rem 0 0;font-size:.85rem;color:var(--slate)}.ds-ask-box{margin-top:1.25rem;border-radius:12px;background:rgb(232 241 237/.7);padding:.875rem 1.25rem}.ds-k{margin:0;font-size:.78rem;font-weight:600;color:var(--teal)}blockquote{margin:.25rem 0 0;color:var(--teal-ink);line-height:1.6}"
+    },
+    {
+      "name": "Amount Panel",
+      "kind": "custom",
+      "refersTo": "surface",
+      "description": "The amount to ask about at metric size; amber when above zero, emerald at zero.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-k\">Amount to ask about</p><p class=\"ds-m\">$142.50</p><p class=\"ds-n\">Line arithmetic only. Price comparisons are never added.</p></div>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-raised);padding:1.5rem;max-width:19rem}.ds-k{margin:0;font-size:.85rem;font-weight:500;color:var(--slate)}.ds-m{margin:.25rem 0 0;font-size:3.25rem;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}.ds-n{margin:.5rem 0 0;font-size:.8rem;color:var(--slate)}"
+    },
+    {
+      "name": "Comparison Bars",
+      "kind": "custom",
+      "refersTo": "status-info",
+      "description": "Your price beside the published one; bars plus written amounts.",
+      "html": "<figure class=\"ds-cmp\"><figcaption>Your unit price compared with the published price</figcaption><div class=\"ds-r\"><span>Your price</span><span class=\"ds-t\"><span class=\"ds-f ds-a\" style=\"width:100%\"></span></span><b>$285.00</b></div><div class=\"ds-r\"><span>Hospital gross charge</span><span class=\"ds-t\"><span class=\"ds-f ds-b\" style=\"width:62%\"></span></span><b>$176.40</b></div></figure>",
+      "css": ":host{--porcelain:#f8f7f4;--surface:#fff;--stone:#eae8e2;--charcoal:#17211f;--slate:#64716e;--teal:#28675d;--teal-deep:#1d4f47;--teal-ink:#123a34;--sage:#e8f1ed;--emerald:#237a50;--emerald-soft:#e5f2ea;--amber:#96621a;--amber-soft:#f7efe1;--clinical:#b42318;--clinical-soft:#fbeceb;--line:#dedfda;--line-strong:#c9cbc4;--ease:cubic-bezier(0.25,1,0.5,1);--shadow-hairline:0 1px 2px rgb(23 33 31/.05);--shadow-raised:0 1px 2px rgb(23 33 31/.05),0 10px 28px -14px rgb(23 33 31/.18);font-family:Geist,ui-sans-serif,system-ui,sans-serif;color:var(--charcoal);font-size:16px;line-height:1.6}.ds-cmp{margin:0;display:grid;gap:.75rem;max-width:34rem}figcaption{font-size:.8rem;font-weight:500;color:var(--slate)}.ds-r{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) auto;align-items:center;gap:.75rem;font-size:.88rem}.ds-r>span:first-child{color:var(--slate)}.ds-t{height:.625rem;border-radius:999px;background:var(--stone);overflow:hidden}.ds-f{display:block;height:100%;border-radius:999px}.ds-a{background:rgb(150 98 26/.8)}.ds-b{background:rgb(40 103 93/.75)}b{font-weight:500;font-variant-numeric:tabular-nums}"
     }
   ],
   "narrative": {
-    "northStar": "The Marked-Up Bill",
-    "overview": "Every surface is a sheet of white statement stock lying on a grey desk, printed in black and then worked over by a person with three fluorescent highlighters and a blue ballpoint. The printed layer (letterhead, itemized lines, totals boxes, mono figures) is the hospital's voice; the marks are the reader's. Colour never decorates: a swipe of yellow, green or pink is a finding the engine produced, and a pen stroke is something the patient did or the arithmetic they would write in the margin. The remittance stub at the foot of the home sheet, a full-width yellow field with a perforated edge and torn notches, holds the way in instead of a payment.\n\nThe world refuses the health-tech product page (white, teal, rounded cards, shield icons) and the previous quiet grey worksheet (neutral paper, serif headline, single blue accent, hairline rules). Nothing floats, glows or tilts. Headlines are printed heavy and expanded across the sheet like a statement title; body copy stays plain and hyperlegible because the reader may be stressed, on a phone, or reading Spanish.\n\nMotion is two gestures only: a highlighter swipe left to right and a pen stroke drawing itself. Each mark draws once when it mounts and again when the number under it changes. Nothing else moves.",
+    "northStar": "The Quiet Consult",
+    "overview": "The product reads like a good clinician's follow-up: a warm porcelain room, white sheets of paper laid on it, charcoal type, and one medical teal that marks where to act and where you are. Nothing shouts. Display lines are set in a single-weight serif for warmth and authority; everything that is read, entered or compared is set in a neutral grotesk with tabular figures, so numbers line up and can be checked.\n\nStatus is clinical and constant across every surface: emerald means the arithmetic checks out, amber means there is something to ask about, slate means it was not compared, clinical red means an input you must fix. Each one arrives as a word and an icon on a tint. The interface rejects the alarmist register of billing-dispute products: no red totals, no \"overcharge\", no savings claims.",
     "keyCharacteristics": [
-      "White sheets on a grey desk; black print; one soft paper shadow.",
-      "Three highlighter hues with fixed meanings, each always beside a visible word.",
-      "Blue ballpoint in a marker hand for circles, ticks, arrows, margin arithmetic and edited values only.",
-      "Machine-printed figures in a mono with tabular numerals.",
-      "Expanded heavy grotesk headlines; hyperlegible sans body.",
-      "Square-ish 3px corners; 2px ink borders for boxes and tables."
+      "Porcelain ground, white raised surfaces, hairline borders and soft ambient shadows.",
+      "One action colour (teal); status colours never double as decoration.",
+      "Serif for titles only; Geist for reading; tabular numerals for every figure.",
+      "Motion is brief, eased out, and disappears under reduced motion.",
+      "Print shows only the letter."
     ],
     "rules": [
       {
-        "name": "The Highlighter Means Something Rule",
-        "body": "Yellow is ask about this, green is the math checks, pink is the price was not compared. A highlight is placed only from engine output (`lib/ui/marks.ts`), never by hand for emphasis, and every swipe sits beside or on a visible word that says the same thing (a key, a column head, a margin note, or the highlighted text itself); screen readers get the word in an `sr-only` suffix.",
+        "name": "The Word-Icon-Tint Rule",
+        "body": "A status is always rendered through `Status` or `StatusIcon` beside a visible word: a word, an icon (CircleCheck, CircleHelp, CircleDashed, CircleAlert, Info) and a tint together. Colour alone never carries meaning.",
         "section": "colors"
       },
       {
-        "name": "The Pen Belongs to the Patient Rule",
-        "body": "Ballpoint blue and the marker hand are reserved for the patient's marks, margin arithmetic and values the patient edited. Requests, explanations and other body text are set in the sans in ink, never in pen.",
+        "name": "The One Teal Rule",
+        "body": "Teal marks action, place and the person's own edits. It is never used for status, and amber is never used for action.",
         "section": "colors"
       },
       {
-        "name": "The Multiply Rule",
-        "body": "Highlights blend with `mix-blend-mode: multiply` so the print beneath stays black; never set text colour on a highlight.",
-        "section": "colors"
-      },
-      {
-        "name": "The Two Voices Rule",
-        "body": "Printed figures are mono; the patient's figures are pen. A number never appears in the sans when it is a bill value.",
+        "name": "The Tabular Figures Rule",
+        "body": "Every money, quantity, date and count carries `.num` (tabular, lining) so columns align and edits do not jitter.",
         "section": "typography"
+      },
+      {
+        "name": "The Ambient Shadow Rule",
+        "body": "Shadows are diffuse, negative-spread and charcoal-tinted; never hard offsets, never pure black.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "Do derive every highlight and pen mark from engine output through `marksFor`; give the mark a new React `key` when the value under it changes so it draws again.",
-      "Do pair every highlight colour with a visible word: yellow with \"ask about\", green with \"math checks\", pink with \"price not compared\".",
-      "Do set printed bill values in the mono with tabular numerals, and the patient's figures in the pen hand.",
-      "Do keep motion to the swipe (520ms, row 560ms) and the pen draw (640ms) on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered with `--delay`; under reduced motion show the finished marks.",
-      "Do self-host every face through `next/font`; the CSP permits `font-src 'self'` and no external scripts or CDNs.",
-      "Do ship every string in English and Spanish and check both at 390px and 1440px.",
-      "Do keep print to the letter: `.no-print` on chrome and the editor, `.print-only .print-letter` for the plain 10.5pt letter, no sheet shadow, 0.75in margins."
+      "**Do** pair every status colour with its word and icon through `Status` / `StatusIcon`.",
+      "**Do** keep interactive targets at 44px or more (`min-h-11`, `.btn` 48px, steppers `size-11`).",
+      "**Do** keep motion between 120 and 300ms for interface feedback, eased with cubic-bezier(0.25, 1, 0.5, 1), and gate it behind `prefers-reduced-motion`.",
+      "**Do** show comparisons as horizontal bars with the dollar figures written beside them.",
+      "**Do** ship every string in English and Spanish through `t()`.",
+      "**Do** mark everything except the letter `no-print`; the letter prints plain at 10.5pt."
     ],
     "donts": [
-      "Don't use a highlighter colour for emphasis, decoration or branding where the engine did not produce that finding.",
-      "Don't set body copy, requests or instructions in the pen hand or in ballpoint blue.",
-      "Don't let colour carry meaning alone; no swatch without its word.",
-      "Don't add teal, shields, rounded cards, gradients, glows or a second accent; no serif headlines or hairline-only grey worksheets.",
-      "Don't add a motion beyond the swipe and the pen draw.",
-      "Don't load fonts, icons or scripts from a CDN."
+      "**Don't** call any figure an overcharge, a saving or money owed; it is an \"amount to ask about\".",
+      "**Don't** use clinical red for amounts, findings or totals; it is reserved for errors and destructive actions.",
+      "**Don't** set body copy, numbers or labels in the serif.",
+      "**Don't** add hard offset shadows, glass panels beyond the sticky header, or gradients outside the hero and closing panel.",
+      "**Don't** add raw hex or one-off radii in components; use the theme tokens."
     ]
   }
 }

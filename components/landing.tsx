@@ -16,7 +16,7 @@ export const DEMO_LINE = 'L3';
 export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <motion.div className={className} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1], delay }}>
+      viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1], delay }}>
       {children}
     </motion.div>
   );
@@ -47,7 +47,7 @@ export function HeroScene({ bill, result }: { bill: Bill; result: AnalysisResult
         <div aria-hidden="true" className="absolute inset-[-8%] rounded-[40%] bg-[radial-gradient(closest-side,rgb(255_255_255/0.95),rgb(255_255_255/0)_72%)]" />
         <motion.div style={{ y: billY }} className="absolute left-[8%] top-[4%] w-[66%] [transform-style:preserve-3d]">
           <motion.div initial={{ opacity: 0, rotateX: 18, rotateZ: -6, y: 30 }} animate={{ opacity: 1, rotateX: 10, rotateZ: -3.5, y: 0 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="relative origin-bottom rounded-[6px] bg-white shadow-[0_2px_3px_rgb(23_33_31/0.08),0_30px_50px_-20px_rgb(23_33_31/0.35),0_60px_90px_-50px_rgb(23_33_31/0.3)]">
             <Image src="/samples/A/preview.png" alt={t('upload.preview_alt', { id: 'A' })} width={1020} height={1320} preload
               sizes="(min-width: 1024px) 26rem, 60vw" className="w-full h-auto rounded-[6px]" />
@@ -56,7 +56,7 @@ export function HeroScene({ bill, result }: { bill: Bill; result: AnalysisResult
         </motion.div>
 
         <motion.div style={{ y: nearY }} className="absolute right-0 top-[30%] w-[64%] sm:w-[54%]">
-          <motion.div initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.45, duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
+          <motion.div initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.3, duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
             className="surface-raised !shadow-[var(--shadow-floating)] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[0.8rem] font-medium text-slate">{t('land.panel_line', { n: 3 })}</span>
@@ -69,7 +69,7 @@ export function HeroScene({ bill, result }: { bill: Bill; result: AnalysisResult
         </motion.div>
 
         <motion.div style={{ y: farY }} className="absolute left-0 sm:left-[2%] bottom-[2%] w-[58%] sm:w-[46%]">
-          <motion.div initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.65, duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
+          <motion.div initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.42, duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
             className="surface-raised !shadow-[var(--shadow-floating)] p-4 sm:p-5">
             <p className="text-[0.8rem] font-medium text-slate">{t('home.ask_total')}</p>
             <p key={headline ?? 'x'} className="value-change mt-1 num text-[2rem] sm:text-[2.4rem] font-medium tracking-[-0.03em] leading-none">{headline === null ? '—' : m(headline)}</p>

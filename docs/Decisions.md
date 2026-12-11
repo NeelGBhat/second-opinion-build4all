@@ -80,3 +80,16 @@ layers (an unlayered `.btn` was beating `hidden`, so both hero buttons showed); 
 A" action; results shows the marked, editable bill in place of the collapsed edit panel (`#your-lines`, same
 `rs-*` test ids; the e2e helper now scrolls to it instead of opening a details element); visible "price not
 compared" words on pink rows; finding bylines below headings; requests set in the sans.
+
+## 2026-12-10 · Redesign 2: clinical design language (owner request, supersedes "Highlighter")
+The owner found the highlighter look bland and pasted a full design language to follow exactly ("feel free to stray
+from Astryx"). Shipped on branch `redesign/clinical` (3e78f18): warm porcelain #F8F7F4, white surfaces, medical teal
+#28675D, pale sage info surfaces; emerald/amber/clinical red only as status, always icon + word (ok = CircleCheck
+"Adds up", ask = CircleHelp, unchecked = CircleDashed). Instrument Serif display, Geist UI, Geist tabular numerals,
+all via next/font (CSP unchanged). Motion: `motion/react` with `MotionConfig reducedMotion="user"`, 150–300 ms, press
+scale .97, one hero parallax, section reveals. Landing follows the spec's 8 chapters; imagery is the product's own
+synthetic bill A lit as an object, not stock photos of people (no licensing, no fabrication, no external fetch).
+R3/R9 shown on the landing as "Not available in this version" (AMA licence), never hidden. Receipts add horizontal
+comparison bars for price benchmarks (never colour alone). Astryx runtime removed (theme `bill`, packages); the
+`astryx` CLI notes in CLAUDE.md now describe an unused tool. No e2e selector changed; Spanish "monto para consultar"
+unified to "monto por el que preguntar".

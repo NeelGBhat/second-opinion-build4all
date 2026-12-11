@@ -20,7 +20,7 @@ export function LanguageSwitch() {
     const on = state.locale === l;
     return (
       <button type="button" lang={l} aria-pressed={on} onClick={() => dispatch({ type: 'locale', locale: l })}
-        className={`min-h-11 min-w-11 px-2.5 rounded-[9px] text-[0.9rem] font-medium cursor-pointer transition-colors duration-150 ${on ? 'bg-surface text-charcoal shadow-[0_1px_2px_rgb(23_33_31/0.08)]' : 'text-slate hover:text-charcoal'}`}>
+        className={`min-h-11 min-w-11 px-2.5 rounded-[9px] text-[0.9rem] font-medium cursor-pointer transition-colors duration-150 ${on ? 'bg-surface text-charcoal shadow-[0_1px_2px_rgb(23_33_31/0.08)]' : 'text-slate-deep hover:text-charcoal'}`}>
         <span className="sm:hidden" aria-hidden="true">{short}</span><span className="sr-only sm:not-sr-only">{label}</span>
       </button>
     );
@@ -58,7 +58,7 @@ export function SiteHeader() {
               const done = current > i;
               const enabled = i === 0 || !!state.bill;
               const dot = (
-                <span aria-hidden="true" className={`grid place-items-center size-5 rounded-full text-[0.7rem] font-semibold num transition-colors ${here ? 'bg-teal text-white' : done ? 'bg-sage text-teal' : 'bg-stone text-slate'}`}>
+                <span aria-hidden="true" className={`grid place-items-center size-5 rounded-full text-[0.7rem] font-semibold num transition-colors ${here ? 'bg-teal text-white' : done ? 'bg-sage text-teal' : 'bg-stone text-slate-deep'}`}>
                   {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
                 </span>
               );
