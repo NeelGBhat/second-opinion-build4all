@@ -48,7 +48,8 @@ export function formatParam(name: string, v: Param, locale: Locale): string {
 
 /** Translate a key with params. Missing keys render the key itself (and are caught by tests). */
 export function t(locale: Locale, key: string, params: Record<string, Param> = {}): string {
-  const tpl = catalogs[locale][key] ?? catalogs.en[key] ?? key;
+  const k = params.count === 1 && `${key}.one` in catalogs[locale] ? `${key}.one` : key;
+  const tpl = catalogs[locale][k] ?? catalogs.en[k] ?? key;
   return tpl.replace(/\{(\w+)\}/g, (_, n: string) => (n in params ? formatParam(n, params[n], locale) : `{${n}}`));
 }
 

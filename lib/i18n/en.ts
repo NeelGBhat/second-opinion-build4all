@@ -52,14 +52,14 @@ export const en: Record<string, string> = {
   // ---------- R5
   'r5.title': 'Unit price is above the hospital\'s published charge: {description}',
   'r5.explain': 'Your bill lists {unit_price} per unit; the hospital\'s own published standard charge for this item is {reference}.',
-  'r5.question': '"{description}" is billed at {unit_price} per unit, but your published standard charge for this item is {reference}. Could you explain the difference ({diff} for {qty} units)?',
+  'r5.question': '"{description}" is billed at {unit_price} per unit, but your published standard charge for this item is {reference}. Could you explain the difference ({diff} for a quantity of {qty})?',
   'r5.method': 'We matched the code, setting, modifiers and drug unit to exactly one published item (or identical items) in the hospital\'s machine-readable file and compared unit prices. Above 101% counts.',
   'r5.equation': '({unit_price} − {reference}) × {qty} = {diff}',
   'r5.note.basis': 'Gross (list) charge comparison. Shown separately from arithmetic; not added to the amount to ask about.',
   // ---------- R6
   'r6.title': 'Published discounted cash price is lower: {description}',
   'r6.explain': 'You confirmed you are paying without insurance. The hospital publishes a discounted cash price of {reference} per unit; the bill lists {unit_price}.',
-  'r6.question': 'I am paying without insurance. Your published discounted cash price for "{description}" is {reference} per unit, and my bill lists {unit_price}. Does the cash price apply to my account ({diff} for {qty} units)?',
+  'r6.question': 'I am paying without insurance. Your published discounted cash price for "{description}" is {reference} per unit, and my bill lists {unit_price}. Does the cash price apply to my account ({diff} for a quantity of {qty})?',
   'r6.method': 'We compared the confirmed unit price with the discounted cash price the hospital published for the same item. Discount conditions are not verified, so this is a question.',
   'r6.equation': '({unit_price} − {reference}) × {qty} = {diff}',
   'r6.note.basis': 'A question about whether a discount applies. Not a claim that you were overcharged; not added to the amount to ask about.',

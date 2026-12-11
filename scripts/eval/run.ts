@@ -11,14 +11,14 @@ import { RULE_IDS } from '../../lib/engine/types';
 import { ReferenceSnapshot } from '../../lib/schema/reference';
 import { Bill } from '../../lib/schema/bill';
 import { testSnapshot } from '../../tests/engine/fixtures';
-import { buildCases, GENERATOR_SEED, type EvalCase } from './cases';
+import { buildCases, GENERATOR_SEED } from './cases';
 
 const pub = ReferenceSnapshot.parse(JSON.parse(readFileSync('data/seed/reference-snapshot.json', 'utf8')));
 const fix = testSnapshot();
 const cases = buildCases(pub, fix);
 for (const c of cases) Bill.parse(c.bill); // every eval bill is schema-valid
 
-const key = (rule: string, variant: string | undefined, lines: string[]) => `${rule}|${rule === 'R4' ? (variant ?? '') : ''}|${[...lines].sort().join(',')}`;
+const key = (rule: string, variant: string | null | undefined, lines: string[]) => `${rule}|${rule === 'R4' ? (variant ?? '') : ''}|${[...lines].sort().join(',')}`;
 type Tally = { tp: number; fp: number; fn: number; abstain_expected: number; abstain_hit: number };
 const per: Record<string, Tally> = Object.fromEntries(RULE_IDS.map((r) => [r, { tp: 0, fp: 0, fn: 0, abstain_expected: 0, abstain_hit: 0 }]));
 const rows: Array<Record<string, unknown>> = [];

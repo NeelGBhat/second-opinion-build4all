@@ -10,7 +10,7 @@ import type { AnalysisResult } from '@/lib/engine/types';
 const snap = ReferenceSnapshot.parse(JSON.parse(readFileSync('data/seed/reference-snapshot.json', 'utf8')));
 type F = { rule: string; variant?: string; lines: string[]; amount_cents: number | null; counts_toward_headline?: boolean };
 const expectedOf = (id: string) => JSON.parse(readFileSync(`data/samples/${id}/expected.json`, 'utf8'));
-const k = (f: { rule: string; variant?: string; line_ids?: string[]; lines?: string[] }) => `${f.rule}|${f.rule === 'R4' ? f.variant : ''}|${[...(f.line_ids ?? f.lines ?? [])].sort().join(',')}`;
+const k = (f: { rule: string; variant?: string | null; line_ids?: string[]; lines?: string[] }) => `${f.rule}|${f.rule === 'R4' ? f.variant : ''}|${[...(f.line_ids ?? f.lines ?? [])].sort().join(',')}`;
 
 function compareFindings(r: AnalysisResult, want: F[]) {
   expect(r.findings.map(k).sort()).toEqual(want.map(k).sort());

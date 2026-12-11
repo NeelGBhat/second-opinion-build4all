@@ -25,3 +25,14 @@ export function sampleDraft(id: SampleId): Bill {
   const c = CACHE[id];
   return Bill.parse({ ...emptyBill(), hospital_name: SAMPLE_META[id].hospital_name, statement_type: 'itemized', totals: c.totals, lines: c.lines as BillLine[] });
 }
+
+/**
+ * What each synthetic document itself prints (patient type, payer status, statement period) and what the sample
+ * card tells the patient (C is the first page of a longer statement). Shown on Confirm as "read from the document".
+ * Self-pay is never pre-confirmed: the patient must tick it.
+ */
+export const SAMPLE_CONTEXT: Record<SampleId, { reference_facility_id: string; setting: 'outpatient'; component: 'facility'; payer: 'self_pay' | 'insured' | 'unknown'; completeness: 'complete' | 'partial'; service_from: string; service_to: string }> = {
+  A: { reference_facility_id: 'wthd-fremont', setting: 'outpatient', component: 'facility', payer: 'self_pay', completeness: 'complete', service_from: '2026-11-14', service_to: '2026-11-14' },
+  B: { reference_facility_id: 'wthd-fremont', setting: 'outpatient', component: 'facility', payer: 'insured', completeness: 'complete', service_from: '2026-10-21', service_to: '2026-10-21' },
+  C: { reference_facility_id: 'wthd-fremont', setting: 'outpatient', component: 'facility', payer: 'unknown', completeness: 'partial', service_from: '2026-12-01', service_to: '2026-12-02' },
+};

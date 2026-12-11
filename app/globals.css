@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Second Opinion — a patient's worksheet. Cool paper, graphite ink, one ballpoint blue for the patient's own marks. */
+@theme {
+  --color-paper: #f5f6f4;
+  --color-sheet: #fcfdfc;
+  --color-ink: #1c2321;
+  --color-graphite: #56605c;
+  --color-rule: #d6dbd7;
+  --color-rule-strong: #aeb7b2;
+  --color-pen: #2747b8;
+  --color-pen-soft: #e8ecf8;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --text-display: 2.125rem;
+  --text-display--line-height: 1.15;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-feature-settings: "kern"; text-rendering: optimizeLegibility; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:focus-visible { outline: 3px solid var(--color-pen); outline-offset: 2px; border-radius: 2px; }
+::selection { background: var(--color-pen-soft); }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The patient's pencilled check under a printed line. */
+.ink { color: var(--color-pen); font-variant-numeric: tabular-nums lining-nums; }
+.ink-rule { border-left: 2px solid var(--color-pen); }
+
+/* Inputs share one quiet field style. */
+.field {
+  width: 100%; background: #fff; border: 1px solid var(--color-rule-strong); border-radius: 4px;
+  padding: 0.45rem 0.6rem; font: inherit; color: inherit; min-height: 2.5rem;
+}
+.field:focus-visible { outline: 3px solid var(--color-pen); outline-offset: 0; border-color: var(--color-pen); }
+.field[aria-invalid="true"] { border-color: #8a1c1c; border-width: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem;
+  border-radius: 4px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--color-pen); color: #fff; }
+.btn-primary:hover { background: #1f3a99; }
+.btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.btn-secondary:hover { background: #fff; }
+.btn-quiet { background: transparent; color: var(--color-pen); padding: 0 .4rem; min-height: 2.25rem; text-decoration: underline; text-underline-offset: 3px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+a.link { color: var(--color-pen); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Print: only the letter (or whatever is marked print-only) on plain paper. */
+.print-only { display: none; }
+@media print {
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-letter { font-family: var(--font-serif); font-size: 11.5pt; line-height: 1.45; white-space: pre-wrap; color: #000; }
+  @page { margin: 0.9in; }
 }

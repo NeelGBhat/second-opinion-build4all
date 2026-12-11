@@ -1,69 +1,55 @@
-import Image from "next/image";
+'use client';
+import Link from 'next/link';
+import { useT, useWorksheet } from '@/lib/ui/store';
+import { formatMoney } from '@/lib/i18n';
+
+/** Sample A, line 3, exactly as printed — and the patient's check written under it. */
+function HeroLine() {
+  const t = useT();
+  const { state } = useWorksheet();
+  const m = (c: number) => formatMoney(c, state.locale);
+  return (
+    <figure className="bg-sheet border border-rule rounded-md p-4 sm:p-6" aria-labelledby="hero-cap">
+      <div className="text-xs text-graphite mb-3">{t('home.figure_label')}</div>
+      <div className="grid grid-cols-[1fr_auto_auto_auto] gap-x-4 sm:gap-x-6 items-baseline text-sm sm:text-base border-y border-rule py-2">
+        <span className="font-medium">PROCHLORPERAZINE INJ UP TO 10 MG</span>
+        <span className="num text-right">2</span>
+        <span className="num text-right">102.82</span>
+        <span className="num text-right font-semibold">308.46</span>
+      </div>
+      <p className="ink ink-rule pl-3 mt-3 text-base sm:text-lg">
+        2 × {m(10282)} = {m(20564)} <span className="text-graphite">·</span> {t('home.figure_printed')} {m(30846)}
+      </p>
+      <figcaption id="hero-cap" className="mt-3 text-sm text-graphite">{t('home.figure_caption', { amount: 10282 })}</figcaption>
+    </figure>
+  );
+}
 
 export default function Home() {
+  const t = useT();
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 items-start pt-4 sm:pt-10">
+      <section aria-labelledby="home-title" className="max-w-[60ch]">
+        <h1 id="home-title" className="font-serif text-display font-semibold text-balance">{t('home.title')}</h1>
+        <p className="mt-4 text-lg leading-relaxed">{t('home.lede')}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/upload#samples" className="btn btn-primary">{t('home.cta_sample')}</Link>
+          <Link href="/upload#document" className="btn btn-secondary">{t('home.cta_document')}</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <p className="mt-4 text-sm text-graphite">{t('home.privacy')}</p>
+      </section>
+      <HeroLine />
+      <section aria-labelledby="home-how" className="lg:col-span-2 max-w-[68ch]">
+        <h2 id="home-how" className="font-serif text-2xl font-semibold">{t('home.how_title')}</h2>
+        <ol className="mt-4 grid gap-3 list-decimal pl-5 marker:num marker:text-graphite">
+          <li>{t('home.how_1')}</li><li>{t('home.how_2')}</li><li>{t('home.how_3')}</li><li>{t('home.how_4')}</li>
+        </ol>
+        <h2 className="font-serif text-2xl font-semibold mt-10">{t('home.limits_title')}</h2>
+        <ul className="mt-4 grid gap-2 list-disc pl-5">
+          <li>{t('home.limit_1')}</li><li>{t('home.limit_2')}</li><li>{t('home.limit_3')}</li><li>{t('home.limit_4')}</li>
+        </ul>
+        <p className="mt-6"><Link className="link" href="/about-the-data">{t('home.about_link')}</Link></p>
+      </section>
     </div>
   );
 }
