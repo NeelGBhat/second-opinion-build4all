@@ -1,6 +1,6 @@
 # Engine evaluation — 40 synthetic bills
 
-commit `6939a64` (working tree dirty) · engine 1.0.0 · dataset `aa8274839cc8561a` · public snapshot `public-ccb7b28bf56d`
+commit `6c11071` (working tree dirty) · engine 1.0.0 · dataset `aa8274839cc8561a` · public snapshot `public-ccb7b28bf56d`
 
 > Synthetic bills authored by the project with predeclared truth. Measures rule logic against its own specification, not real-world accuracy. Fixture cases use a synthetic reference snapshot because the real PTP/OPPS files are not loaded.
 

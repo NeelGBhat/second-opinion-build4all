@@ -1,0 +1,247 @@
+{
+  "id": "A",
+  "spec_sha256": "711a37dd792b0a23d1658edb269d6baaa8a25346fa5026019c37c4a59be42520",
+  "produced_from": "bill.pdf",
+  "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
+  "pdfjs_dist": "6.5.438",
+  "modifiers_visible": false,
+  "page_count": 1,
+  "lines": [
+    {
+      "id": "L1",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0450",
+      "code": "99284",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "EMERGENCY DEPT VISIT LEVEL 4",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 285000,
+      "amount_cents": 285000,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 1,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0450",
+          "code": "99284",
+          "description": "EMERGENCY DEPT VISIT LEVEL 4",
+          "qty": "1",
+          "unit_price": "2,850.00",
+          "amount": "2,850.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L2",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0636",
+      "code": "J1200",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 10187,
+      "amount_cents": 10187,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 2,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0636",
+          "code": "J1200",
+          "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+          "qty": "1",
+          "unit_price": "101.87",
+          "amount": "101.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L3",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0636",
+      "code": "J0780",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "PROCHLORPERAZINE INJ UP TO 10 MG",
+      "quantity": "2",
+      "unit": null,
+      "unit_price_cents": 10282,
+      "amount_cents": 30846,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 3,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0636",
+          "code": "J0780",
+          "description": "PROCHLORPERAZINE INJ UP TO 10 MG",
+          "qty": "2",
+          "unit_price": "102.82",
+          "amount": "308.46"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L4",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0636",
+      "code": "J2405",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "ONDANSETRON HCL INJ 4 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 2487,
+      "amount_cents": 2487,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 4,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0636",
+          "code": "J2405",
+          "description": "ONDANSETRON HCL INJ 4 MG",
+          "qty": "1",
+          "unit_price": "24.87",
+          "amount": "24.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L5",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0260",
+      "code": "96374",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "IV PUSH SINGLE OR INITIAL DRUG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 48500,
+      "amount_cents": 48500,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 5,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0260",
+          "code": "96374",
+          "description": "IV PUSH SINGLE OR INITIAL DRUG",
+          "qty": "1",
+          "unit_price": "485.00",
+          "amount": "485.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L6",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0301",
+      "code": "80053",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "COMPREHENSIVE METABOLIC PANEL",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 21200,
+      "amount_cents": 21200,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 6,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0301",
+          "code": "80053",
+          "description": "COMPREHENSIVE METABOLIC PANEL",
+          "qty": "1",
+          "unit_price": "212.00",
+          "amount": "212.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L7",
+      "kind": "charge",
+      "service_date": "2026-11-14",
+      "revenue_code": "0270",
+      "code": null,
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "IV START KIT",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 3800,
+      "amount_cents": 3800,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 7,
+        "original": {
+          "date": "11/14/2026",
+          "rev": "0270",
+          "description": "IV START KIT",
+          "qty": "1",
+          "unit_price": "38.00",
+          "amount": "38.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    }
+  ],
+  "totals": {
+    "total_charges_cents": 402020,
+    "adjustments_cents": 0,
+    "payments_cents": 0,
+    "balance_due_cents": 402020
+  },
+  "printed_totals": {
+    "total_charges": "4,020.20",
+    "adjustments": "0.00",
+    "payments": "0.00",
+    "balance_due": "4,020.20"
+  },
+  "warnings": []
+}

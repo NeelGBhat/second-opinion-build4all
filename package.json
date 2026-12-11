@@ -18,7 +18,7 @@
     "eval": "node --import tsx scripts/eval/run.ts",
     "vendor:copy": "NODE_USE_ENV_PROXY=1 node scripts/vendor/copy-vendor.mjs",
     "samples:render": "node --import tsx scripts/samples/render.ts --all",
-    "samples:cache": "node --import tsx scripts/samples/cache-extract.ts --all",
+    "samples:cache": "node --import tsx scripts/samples/cache-extract.ts --all && node scripts/samples/publish.mjs",
     "eval:extract": "node --import tsx scripts/samples/eval-extract.ts"
   },
   "dependencies": {

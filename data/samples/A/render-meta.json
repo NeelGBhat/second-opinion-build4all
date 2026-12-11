@@ -1,0 +1,9 @@
+{
+  "id": "A",
+  "spec_sha256": "711a37dd792b0a23d1658edb269d6baaa8a25346fa5026019c37c4a59be42520",
+  "pages": 1,
+  "rows": 7,
+  "renderer": "scripts/samples/render.ts",
+  "chromium": "159.0.8154.6",
+  "png_width": 1700
+}

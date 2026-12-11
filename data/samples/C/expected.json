@@ -1,0 +1,24 @@
+{
+  "id": "C",
+  "authored": "By hand from spec.json and the public snapshot values on 2026-12-10, before the engine was run on this sample.",
+  "confirm": {
+    "reference_facility_id": "wthd-fremont", "setting": "outpatient", "component": "facility",
+    "payer": "unknown", "self_pay_confirmed": false, "completeness": "partial",
+    "service_from": "2026-12-01", "service_to": "2026-12-02",
+    "line_units": { "L1": "50 MG", "L2": "4 MG" },
+    "line_kinds": {}
+  },
+  "suggested_units": { "L1": "50 MG", "L2": "4 MG" },
+  "findings": [
+    { "rule": "R2", "lines": ["L1"], "amount_cents": null, "counts_toward_headline": false, "why": "10 units of J1200 on 12/01 vs Medicare outpatient MUE 8 (MAI 3, clinical)" }
+  ],
+  "headline_cents": 0,
+  "why_quiet": "LT/RT x-rays differ by modifier (no R1). Ondansetron and observation each match several published items with different prices, so price checks abstain. No totals are printed on a first page, and the statement is partial, so totals are not checked.",
+  "abstain": [
+    { "rule": "R5", "lines": ["L2"], "reason": "ambiguous_reference" },
+    { "rule": "R5", "lines": ["L6"], "reason": "ambiguous_reference" },
+    { "rule": "R5", "lines": ["L3"], "reason": "no_code" },
+    { "rule": "R5", "lines": ["L4"], "reason": "reference_not_in_public_build" },
+    { "rule": "R4", "lines": [], "reason": "statement_incomplete" }
+  ]
+}

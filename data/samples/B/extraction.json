@@ -1,0 +1,272 @@
+{
+  "id": "B",
+  "spec_sha256": "870b4fa80d56b5bcc294613175a96ee97a12a14e3723620dd77d2399065ae2dd",
+  "produced_from": "bill.pdf",
+  "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
+  "pdfjs_dist": "6.5.438",
+  "modifiers_visible": false,
+  "page_count": 1,
+  "lines": [
+    {
+      "id": "L1",
+      "kind": "charge",
+      "service_date": "2026-10-21",
+      "revenue_code": "0450",
+      "code": "99283",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "EMERGENCY DEPT VISIT LEVEL 3",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 142500,
+      "amount_cents": 142500,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 1,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0450",
+          "code": "99283",
+          "description": "EMERGENCY DEPT VISIT LEVEL 3",
+          "qty": "1",
+          "unit_price": "1,425.00",
+          "amount": "1,425.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L2",
+      "kind": "charge",
+      "service_date": "2026-10-21",
+      "revenue_code": "0636",
+      "code": "J2060",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "LORAZEPAM INJ 2 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 12488,
+      "amount_cents": 12488,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 2,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0636",
+          "code": "J2060",
+          "description": "LORAZEPAM INJ 2 MG",
+          "qty": "1",
+          "unit_price": "124.88",
+          "amount": "124.88"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L3",
+      "kind": "charge",
+      "service_date": "2026-10-21",
+      "revenue_code": "0636",
+      "code": "J1200",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 10187,
+      "amount_cents": 10187,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 3,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0636",
+          "code": "J1200",
+          "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+          "qty": "1",
+          "unit_price": "101.87",
+          "amount": "101.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L4",
+      "kind": "charge",
+      "service_date": "2026-10-21",
+      "revenue_code": "0636",
+      "code": "J1200",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 10187,
+      "amount_cents": 10187,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 4,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0636",
+          "code": "J1200",
+          "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+          "qty": "1",
+          "unit_price": "101.87",
+          "amount": "101.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L5",
+      "kind": "credit",
+      "service_date": "2026-10-21",
+      "revenue_code": "0636",
+      "code": "J1200",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "REVERSAL DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "quantity": "-1",
+      "unit": null,
+      "unit_price_cents": 10187,
+      "amount_cents": -10187,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 5,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0636",
+          "code": "J1200",
+          "description": "REVERSAL DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+          "qty": "-1",
+          "unit_price": "101.87",
+          "amount": "-101.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L6",
+      "kind": "charge",
+      "service_date": "2026-10-21",
+      "revenue_code": "0300",
+      "code": "85025",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "CBC WITH AUTOMATED DIFFERENTIAL",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 14800,
+      "amount_cents": 14800,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 6,
+        "original": {
+          "date": "10/21/2026",
+          "rev": "0300",
+          "code": "85025",
+          "description": "CBC WITH AUTOMATED DIFFERENTIAL",
+          "qty": "1",
+          "unit_price": "148.00",
+          "amount": "148.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L7",
+      "kind": "adjustment",
+      "service_date": "2026-11-18",
+      "revenue_code": null,
+      "code": null,
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "CONTRACTUAL ADJUSTMENT",
+      "quantity": null,
+      "unit": null,
+      "unit_price_cents": null,
+      "amount_cents": -98000,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 7,
+        "original": {
+          "date": "11/18/2026",
+          "description": "CONTRACTUAL ADJUSTMENT",
+          "amount": "-980.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L8",
+      "kind": "payment",
+      "service_date": "2026-11-18",
+      "revenue_code": null,
+      "code": null,
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": false,
+      "description": "INSURANCE PAYMENT",
+      "quantity": null,
+      "unit": null,
+      "unit_price_cents": null,
+      "amount_cents": -52000,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 8,
+        "original": {
+          "date": "11/18/2026",
+          "description": "INSURANCE PAYMENT",
+          "amount": "-520.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    }
+  ],
+  "totals": {
+    "total_charges_cents": 179975,
+    "adjustments_cents": -98000,
+    "payments_cents": -52000,
+    "balance_due_cents": 29975
+  },
+  "printed_totals": {
+    "total_charges": "1,799.75",
+    "adjustments": "-980.00",
+    "payments": "-520.00",
+    "balance_due": "299.75"
+  },
+  "warnings": []
+}

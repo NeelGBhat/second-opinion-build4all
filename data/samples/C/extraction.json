@@ -1,0 +1,221 @@
+{
+  "id": "C",
+  "spec_sha256": "adcd43a9bcc25ebf37bc5c4971febeb787209170ff79a9f02e09c95feebcd805",
+  "produced_from": "bill.pdf",
+  "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
+  "pdfjs_dist": "6.5.438",
+  "modifiers_visible": true,
+  "page_count": 1,
+  "lines": [
+    {
+      "id": "L1",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0636",
+      "code": "J1200",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": true,
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "quantity": "10",
+      "unit": null,
+      "unit_price_cents": 10187,
+      "amount_cents": 101870,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 1,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0636",
+          "code": "J1200",
+          "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+          "qty": "10",
+          "unit_price": "101.87",
+          "amount": "1,018.70"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L2",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0636",
+      "code": "J2405",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": true,
+      "description": "ONDANSETRON HCL INJ 4 MG",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 2487,
+      "amount_cents": 2487,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 2,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0636",
+          "code": "J2405",
+          "description": "ONDANSETRON HCL INJ 4 MG",
+          "qty": "1",
+          "unit_price": "24.87",
+          "amount": "24.87"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L3",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0250",
+      "code": null,
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": true,
+      "description": "PHARMACY MISC",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 5700,
+      "amount_cents": 5700,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 3,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0250",
+          "description": "PHARMACY MISC",
+          "qty": "1",
+          "unit_price": "57.00",
+          "amount": "57.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L4",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0320",
+      "code": "73030",
+      "charge_code": null,
+      "modifiers": [
+        "LT"
+      ],
+      "modifiers_visible": true,
+      "description": "X-RAY SHOULDER 2+ VIEWS",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 31000,
+      "amount_cents": 31000,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 4,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0320",
+          "code": "73030",
+          "mod": "LT",
+          "description": "X-RAY SHOULDER 2+ VIEWS",
+          "qty": "1",
+          "unit_price": "310.00",
+          "amount": "310.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L5",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0320",
+      "code": "73030",
+      "charge_code": null,
+      "modifiers": [
+        "RT"
+      ],
+      "modifiers_visible": true,
+      "description": "X-RAY SHOULDER 2+ VIEWS",
+      "quantity": "1",
+      "unit": null,
+      "unit_price_cents": 31000,
+      "amount_cents": 31000,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 5,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0320",
+          "code": "73030",
+          "mod": "RT",
+          "description": "X-RAY SHOULDER 2+ VIEWS",
+          "qty": "1",
+          "unit_price": "310.00",
+          "amount": "310.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    },
+    {
+      "id": "L6",
+      "kind": "charge",
+      "service_date": "2026-12-01",
+      "revenue_code": "0762",
+      "code": "G0378",
+      "charge_code": null,
+      "modifiers": [],
+      "modifiers_visible": true,
+      "description": "HOSPITAL OBSERVATION PER HOUR",
+      "quantity": "6",
+      "unit": null,
+      "unit_price_cents": 32600,
+      "amount_cents": 195600,
+      "provider_scope": null,
+      "encounter": null,
+      "provenance": {
+        "page": 1,
+        "row": 6,
+        "original": {
+          "date": "12/01/2026",
+          "rev": "0762",
+          "code": "G0378",
+          "description": "HOSPITAL OBSERVATION PER HOUR",
+          "qty": "6",
+          "unit_price": "326.00",
+          "amount": "1,956.00"
+        },
+        "source": "sample_cache",
+        "edited": []
+      }
+    }
+  ],
+  "totals": {
+    "total_charges_cents": null,
+    "adjustments_cents": null,
+    "payments_cents": null,
+    "balance_due_cents": null
+  },
+  "printed_totals": {
+    "total_charges": null,
+    "adjustments": null,
+    "payments": null,
+    "balance_due": null
+  },
+  "warnings": []
+}

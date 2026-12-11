@@ -1,0 +1,18 @@
+{
+  "id": "C",
+  "title_en": "First page of a longer statement, coverage unknown (synthetic)",
+  "facility_label": "Washington Hospital, Fremont CA",
+  "statement_period": { "from": "12/01/2026", "to": "12/02/2026" },
+  "payer_label": "Pending",
+  "show_modifiers": true,
+  "rows": [
+    { "date": "12/01/2026", "rev": "0636", "code": "J1200", "mod": "", "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG", "qty": "10", "unit_price": "101.87", "amount": "1,018.70" },
+    { "date": "12/01/2026", "rev": "0636", "code": "J2405", "mod": "", "description": "ONDANSETRON HCL INJ 4 MG", "qty": "1", "unit_price": "24.87", "amount": "24.87" },
+    { "date": "12/01/2026", "rev": "0250", "code": "", "mod": "", "description": "PHARMACY MISC", "qty": "1", "unit_price": "57.00", "amount": "57.00" },
+    { "date": "12/01/2026", "rev": "0320", "code": "73030", "mod": "LT", "description": "X-RAY SHOULDER 2+ VIEWS", "qty": "1", "unit_price": "310.00", "amount": "310.00" },
+    { "date": "12/01/2026", "rev": "0320", "code": "73030", "mod": "RT", "description": "X-RAY SHOULDER 2+ VIEWS", "qty": "1", "unit_price": "310.00", "amount": "310.00" },
+    { "date": "12/01/2026", "rev": "0762", "code": "G0378", "mod": "", "description": "HOSPITAL OBSERVATION PER HOUR", "qty": "6", "unit_price": "326.00", "amount": "1,956.00" }
+  ],
+  "totals": { "total_charges": null, "adjustments": null, "payments": null, "balance_due": null },
+  "rows_per_page": 18
+}

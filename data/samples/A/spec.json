@@ -1,0 +1,19 @@
+{
+  "id": "A",
+  "title_en": "Emergency visit, paying without insurance (synthetic)",
+  "facility_label": "Washington Hospital, Fremont CA",
+  "statement_period": { "from": "11/14/2026", "to": "11/14/2026" },
+  "payer_label": "Self-pay",
+  "show_modifiers": false,
+  "rows": [
+    { "date": "11/14/2026", "rev": "0450", "code": "99284", "description": "EMERGENCY DEPT VISIT LEVEL 4", "qty": "1", "unit_price": "2,850.00", "amount": "2,850.00" },
+    { "date": "11/14/2026", "rev": "0636", "code": "J1200", "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG", "qty": "1", "unit_price": "101.87", "amount": "101.87" },
+    { "date": "11/14/2026", "rev": "0636", "code": "J0780", "description": "PROCHLORPERAZINE INJ UP TO 10 MG", "qty": "2", "unit_price": "102.82", "amount": "308.46" },
+    { "date": "11/14/2026", "rev": "0636", "code": "J2405", "description": "ONDANSETRON HCL INJ 4 MG", "qty": "1", "unit_price": "24.87", "amount": "24.87" },
+    { "date": "11/14/2026", "rev": "0260", "code": "96374", "description": "IV PUSH SINGLE OR INITIAL DRUG", "qty": "1", "unit_price": "485.00", "amount": "485.00" },
+    { "date": "11/14/2026", "rev": "0301", "code": "80053", "description": "COMPREHENSIVE METABOLIC PANEL", "qty": "1", "unit_price": "212.00", "amount": "212.00" },
+    { "date": "11/14/2026", "rev": "0270", "code": "", "description": "IV START KIT", "qty": "1", "unit_price": "38.00", "amount": "38.00" }
+  ],
+  "totals": { "total_charges": "4,020.20", "adjustments": "0.00", "payments": "0.00", "balance_due": "4,020.20" },
+  "rows_per_page": 18
+}
