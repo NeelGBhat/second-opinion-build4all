@@ -25,10 +25,10 @@
     "demo:local": "node scripts/demo/local.mjs",
     "demo:reset": "node scripts/demo/reset.mjs",
     "db:seed-sql": "node --import tsx scripts/supabase/seed-sql.ts",
-    "db:verify-local": "node --import tsx scripts/supabase/verify-local.ts"
+    "db:verify-local": "node --import tsx scripts/supabase/verify-local.ts",
+    "demo:capture": "node scripts/demo/capture.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.120.0",
     "next": "16.5.1",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",

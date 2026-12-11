@@ -33,3 +33,7 @@ data/certs/ca-bundle-plus-gd-r1.pem
 /reports/e2e/
 /test-results/
 .env*
+
+# film kit: regenerable large video (pnpm demo:capture --video)
+/docs/demo/dry-run.webm
+/docs/demo/.video-tmp/

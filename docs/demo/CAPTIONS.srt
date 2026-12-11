@@ -1,0 +1,174 @@
+1
+00:00:00,300 --> 00:00:06,050
+This is a made-up hospital bill, an
+example.
+
+2
+00:00:06,100 --> 00:00:11,850
+Line 3: two anti-nausea shots at $102.82
+each.
+
+3
+00:00:11,900 --> 00:00:13,300
+That's $205.64.
+
+4
+00:00:13,350 --> 00:00:17,650
+So why does it say $308.46?
+
+5
+00:00:18,300 --> 00:00:21,081
+Hospitals have to publish their prices.
+
+6
+00:00:21,131 --> 00:00:25,799
+Washington Hospital in Fremont posted this
+file, dated November 23.
+
+7
+00:00:25,849 --> 00:00:31,460
+One line lists this exact drug at a cash
+price of $66.84.
+
+8
+00:00:31,510 --> 00:00:34,291
+But the file is 180 megabytes.
+
+9
+00:00:34,341 --> 00:00:36,650
+Nobody checks that by hand.
+
+10
+00:00:37,300 --> 00:00:39,883
+So I built Second Opinion.
+
+11
+00:00:39,933 --> 00:00:41,989
+I load the sample.
+
+12
+00:00:42,039 --> 00:00:47,256
+A real file is read right here in the
+browser,
+
+13
+00:00:47,306 --> 00:00:52,522
+never uploaded, and nothing runs until I
+confirm the lines.
+
+14
+00:00:52,572 --> 00:00:58,314
+The headline counts only arithmetic: 1
+line, $102.82 to ask about.
+
+15
+00:00:58,364 --> 00:01:04,107
+Price comparisons get their own cards and
+are never added in.
+
+16
+00:01:04,157 --> 00:01:06,740
+Show the calculation: my line,
+
+17
+00:01:06,790 --> 00:01:13,586
+the hospital's line with its date and a
+link, and the exact math.
+
+18
+00:01:13,636 --> 00:01:17,272
+It also says what it couldn't check:
+
+19
+00:01:17,322 --> 00:01:22,538
+4 lines have no billing code, so it
+doesn't guess.
+
+20
+00:01:22,588 --> 00:01:26,751
+Now, what if the paper actually said 3?
+
+21
+00:01:26,801 --> 00:01:28,857
+I change one number.
+
+22
+00:01:28,907 --> 00:01:34,650
+The arithmetic question disappears, and
+the cash-price question grows to $107.94.
+
+23
+00:01:35,300 --> 00:01:38,087
+Then it writes the letter.
+
+24
+00:01:38,137 --> 00:01:45,464
+Each question names the line, the math and
+the source, in plain words.
+
+25
+00:01:45,514 --> 00:01:47,734
+I can edit anything.
+
+26
+00:01:47,784 --> 00:01:51,138
+One click turns it into Spanish.
+
+27
+00:01:51,188 --> 00:01:56,245
+Print preview shows just the letter, ready
+to mail.
+
+28
+00:01:56,295 --> 00:01:59,650
+There's a short phone script too.
+
+29
+00:02:00,300 --> 00:02:04,812
+Under the hood: the PDF's text or
+Tesseract OCR,
+
+30
+00:02:04,862 --> 00:02:09,881
+in the browser, then plain TypeScript
+rules in whole cents,
+
+31
+00:02:09,931 --> 00:02:15,964
+against a dated snapshot of the hospital
+file and two Medicare tables.
+
+32
+00:02:16,014 --> 00:02:19,005
+The bill never leaves the page.
+
+33
+00:02:19,055 --> 00:02:25,595
+On 47 synthetic test bills, 47 of 47 pass
+with zero false alarms.
+
+34
+00:02:25,645 --> 00:02:29,650
+They're made up, so that's not real-world
+accuracy.
+
+35
+00:02:30,300 --> 00:02:36,347
+It's for people paying out of pocket for
+an outpatient visit.
+
+36
+00:02:36,397 --> 00:02:40,227
+One limit: it knows one hospital's prices.
+
+37
+00:02:40,277 --> 00:02:41,890
+Next: more hospitals.
+
+38
+00:02:41,940 --> 00:02:45,770
+It doesn't tell you you were overcharged.
+
+39
+00:02:45,820 --> 00:02:49,650
+It helps you ask one good question.

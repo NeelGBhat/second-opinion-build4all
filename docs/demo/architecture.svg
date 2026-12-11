@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Second Opinion architecture</title>
+  <desc id="d">The bill is read, confirmed, checked and turned into a letter inside the browser. Rules compare it with a bundled, dated reference snapshot built from three public files.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2321"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2747b8"/></marker>
+    <style>
+      text { font-family: 'Public Sans', 'Helvetica Neue', Arial, sans-serif; fill: #1c2321; }
+      .h { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; }
+      .t { font-size: 25px; font-weight: 600; }
+      .s { font-size: 19px; fill: #56605c; }
+      .k { font-size: 17px; fill: #56605c; letter-spacing: .02em; }
+      .box { fill: #fcfdfc; stroke: #aeb7b2; stroke-width: 1.5; }
+      .key { fill: #fcfdfc; stroke: #2747b8; stroke-width: 2.5; }
+      .wire { stroke: #1c2321; stroke-width: 2; fill: none; }
+      .pen { stroke: #2747b8; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f5f6f4"/>
+  <text x="64" y="86" class="h" font-size="44">Second Opinion: how a bill becomes a question</text>
+  <text x="64" y="124" class="s">Everything above the line runs in the patient’s browser. The bill is never uploaded or stored.</text>
+
+  <!-- browser zone -->
+  <rect x="48" y="160" width="1504" height="410" rx="10" fill="none" stroke="#d6dbd7" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="72" y="198" class="k" font-weight="600">In the browser</text>
+
+  <g>
+    <rect x="72" y="222" width="250" height="150" rx="8" class="box"/>
+    <text x="94" y="262" class="t">Itemized bill</text>
+    <text x="94" y="294" class="s">PDF, photo or scan,</text>
+    <text x="94" y="320" class="s">or typed in by hand</text>
+    <text x="94" y="346" class="s">Samples are synthetic</text>
+  </g>
+  <path d="M322 297 H366" class="wire" marker-end="url(#a)"/>
+  <g>
+    <rect x="370" y="222" width="270" height="150" rx="8" class="box"/>
+    <text x="392" y="262" class="t">Read</text>
+    <text x="392" y="294" class="s">PDF.js text layer</text>
+    <text x="392" y="320" class="s">Tesseract.js OCR (WASM)</text>
+    <text x="392" y="346" class="s">rows, columns, totals</text>
+  </g>
+  <path d="M640 297 H684" class="wire" marker-end="url(#a)"/>
+  <g>
+    <rect x="688" y="222" width="260" height="150" rx="8" class="key"/>
+    <text x="710" y="262" class="t">Confirm</text>
+    <text x="710" y="294" class="s">patient checks every line,</text>
+    <text x="710" y="320" class="s">payer, setting, dates</text>
+    <text x="710" y="346" class="s">nothing runs before this</text>
+  </g>
+  <path d="M948 297 H992" class="wire" marker-end="url(#a)"/>
+  <g>
+    <rect x="996" y="222" width="250" height="150" rx="8" class="box"/>
+    <text x="1018" y="262" class="t">Rules R1–R10</text>
+    <text x="1018" y="294" class="s">pure, deterministic</text>
+    <text x="1018" y="320" class="s">integer cents</text>
+    <text x="1018" y="346" class="s">abstain when unsure</text>
+  </g>
+  <path d="M1246 297 H1290" class="wire" marker-end="url(#a)"/>
+  <g>
+    <rect x="1294" y="222" width="234" height="150" rx="8" class="box"/>
+    <text x="1316" y="262" class="t">Results</text>
+    <text x="1316" y="294" class="s">receipt per finding</text>
+    <text x="1316" y="320" class="s">“couldn’t check” list</text>
+    <text x="1316" y="346" class="s">arithmetic headline</text>
+  </g>
+
+  <!-- edit loop -->
+  <path d="M1410 372 V430 H818 V376" class="pen" marker-end="url(#ap)"/>
+  <text x="836" y="466" class="s" style="fill:#2747b8">Correct one number:</text>
+  <text x="836" y="492" class="s" style="fill:#2747b8">findings, receipts, amount</text>
+  <text x="836" y="518" class="s" style="fill:#2747b8">and letter all update</text>
+
+  <g>
+    <rect x="1240" y="482" width="288" height="72" rx="8" class="box"/>
+    <text x="1262" y="514" class="t">Letter + call script</text>
+    <text x="1262" y="540" class="s">editable, EN/ES, print</text>
+  </g>
+  <path d="M1500 372 V478" class="wire" marker-end="url(#a)"/>
+
+  <!-- references -->
+  <line x1="48" y1="598" x2="1552" y2="598" stroke="#aeb7b2" stroke-width="1.5"/>
+  <text x="72" y="640" class="k" font-weight="600">Bundled reference snapshot · one manifest, dated, HCPCS Level II rows only · matched to lines by code, unit, setting and date</text>
+  <g>
+    <rect x="72" y="672" width="400" height="120" rx="8" class="box"/>
+    <text x="94" y="710" class="t">Washington Hospital price file</text>
+    <text x="94" y="740" class="s">the hospital’s own file, Nov 23, 2026</text>
+    <text x="94" y="766" class="s">gross charge, cash price</text>
+  </g>
+  <g>
+    <rect x="496" y="672" width="360" height="120" rx="8" class="box"/>
+    <text x="518" y="710" class="t">Medicare drug limits (ASP)</text>
+    <text x="518" y="740" class="s">CMS, Oct–Dec 2026</text>
+    <text x="518" y="766" class="s">context only</text>
+  </g>
+  <g>
+    <rect x="880" y="672" width="360" height="120" rx="8" class="box"/>
+    <text x="902" y="710" class="t">Medicare unit limits (MUE)</text>
+    <text x="902" y="740" class="s">CMS NCCI, outpatient hospital</text>
+    <text x="902" y="766" class="s">Q4 2026</text>
+  </g>
+  <path d="M272 672 V656 H1180 M676 672 V656 M1060 672 V656" class="wire"/>
+  <path d="M1180 656 V440" class="wire"/>
+  <path d="M1180 420 V376" class="wire" marker-end="url(#a)"/>
+
+  <g>
+    <rect x="1264" y="672" width="264" height="120" rx="8" fill="none" stroke="#aeb7b2" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1286" y="710" class="t">Supabase mirror</text>
+    <text x="1286" y="740" class="s">same rows, read-only</text>
+    <text x="1286" y="766" class="s">(verified, not required)</text>
+  </g>
+  <text x="72" y="846" class="s">Not loaded: CPT codes and Medicare OPPS / code-pair files (AMA license). Those checks say “couldn’t check” instead of guessing.</text>
+</svg>
