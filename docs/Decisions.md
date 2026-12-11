@@ -53,3 +53,13 @@ denied writes, CPT rejection and identical findings/receipts from rows read as a
 project: the logged-in account has only unrelated projects (brief: never link them) and a new project may hit plan
 limits — owner's choice. The live adapter (cut order #4) is not built; the deployed app reads only the bundled,
 manifest-versioned seed, so "database unavailable or mismatched" cannot change any result.
+
+## 2026-12-10 · OCR: digits-only re-read of empty quantity cells
+`pnpm eval:extract` on the three synthetic samples showed sparse-text OCR (PSM 11) dropping lone digits in the
+narrow QTY column: 13/21 quantities on PNG, 15/21 on the scan, the rest blank. Whole-column re-reads (PSM 4/6/11)
+didn't help; per-row single-line reads (PSM 7, whitelist `0-9.-()`) matched every printed value in a probe. Now each
+row whose QTY cell is empty after the first pass is re-read as one line (`quantityCells` → `recognizeRegion` →
+`mergeWords`); re-read tokens must look like a quantity, sit inside the cell and touch no first-pass word, so nothing
+already read is replaced. Result: 20/21 on both OCR paths; the one miss is sample B's credit line, read as `1` instead
+of `-1` by the first pass (R4 abstains on the sign mismatch; the confirm step shows it). Cost ≈ +250 ms per page.
+Never inferred from amount ÷ price; that would hide the very arithmetic errors R4 looks for.

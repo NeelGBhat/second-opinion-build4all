@@ -51,6 +51,9 @@ test('a scanned PDF is read with on-device OCR under the production CSP', async 
   await expect(page.getByText(/Read from bill-scan\.pdf with text recognition/)).toBeVisible();
   await expect(page.getByRole('heading', { name: /Lines on the bill \(\d+\)/ })).toBeVisible();
   await expect(page.getByTestId('amount-L3')).toHaveValue('308.46');
+  // The lone quantity digits come from the per-cell re-read (sparse OCR drops them).
+  await expect(page.getByTestId('qty-L3')).toHaveValue('2');
+  await expect(page.getByTestId('qty-L7')).toHaveValue('1');
   check();
 });
 

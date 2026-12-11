@@ -123,6 +123,36 @@ export class OcrSession {
     }
   }
 
+  /**
+   * Re-read one rectangle of the same image as a single text line, digits only (quantity cell pass).
+   * Coordinates are the image's pixels, as returned by recognize(). Restores the page settings after.
+   */
+  async recognizeRegion(image: OcrImage, rect: { x0: number; y0: number; x1: number; y1: number }, page: number, signal?: AbortSignal): Promise<WordBox[]> {
+    if (this.terminated) throw new ExtractionError('ocr_failed', 'The text-recognition engine was already stopped.');
+    throwIfAborted(signal);
+    const left = Math.max(0, Math.floor(rect.x0)), top = Math.max(0, Math.floor(rect.y0));
+    const rectangle = { left, top, width: Math.max(1, Math.ceil(rect.x1) - left), height: Math.max(1, Math.ceil(rect.y1) - top) };
+    try {
+      await this.worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_LINE, tessedit_char_whitelist: '0123456789.-()' });
+      const res = await withAbort(
+        this.worker.recognize(image as Parameters<Worker['recognize']>[0], { rectangle }, { blocks: true, text: false }),
+        signal,
+        () => { void this.terminate(); },
+      );
+      const words: WordBox[] = [];
+      for (const b of (res.data.blocks ?? []) as unknown as TessBlock[]) for (const p of b.paragraphs) for (const l of p.lines) for (const w of l.words) {
+        const text = w.text.trim();
+        if (text) words.push({ text, x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1, page, confidence: w.confidence });
+      }
+      return words;
+    } catch (e) {
+      if (e instanceof ExtractionError) throw e;
+      throw new ExtractionError('ocr_failed', `Text recognition failed on page ${page}.`, { cause: e });
+    } finally {
+      if (!this.terminated) await this.worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT, tessedit_char_whitelist: '' }).catch(() => {});
+    }
+  }
+
   async terminate(): Promise<void> {
     if (this.terminated) return;
     this.terminated = true;

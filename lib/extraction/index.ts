@@ -5,9 +5,9 @@
  */
 import type { BillLine, Totals } from '../schema/bill';
 import { abortErrorFrom, throwIfAborted } from './errors';
-import { extractTable } from './layout';
+import { extractTable, mergeWords, quantityCells } from './layout';
 import { MAX_PAGES, OCR_MAX_SIDE_PX, TIMEOUT_MS, validateUpload } from './limits';
-import { OcrSession, canvasToOcrImage, prepareImageForOcr, type OcrProgress } from './ocr';
+import { OcrSession, canvasToOcrImage, prepareImageForOcr, type OcrImage, type OcrProgress } from './ocr';
 import { closePdf, extractPdfText, openPdf, renderPageForOcr } from './pdf-text';
 import { browserRuntime, type ExtractionRuntime } from './runtime';
 import { tableToBill } from './to-bill';
@@ -129,7 +129,7 @@ export async function extractDocument(input: Blob | ArrayBuffer | Uint8Array, op
             report({ stage: 'rendering_page', progress: 0.15 + 0.8 * (ocrPages.length / toRead.length), page: n, pageCount });
             const rendered = await renderPageForOcr(doc, n, OCR_MAX_SIDE_PX, signal);
             try {
-              const res = await session.recognize(canvasToOcrImage(rendered.canvas), n, signal);
+              const res = await recognizeWithQuantityPass(session, canvasToOcrImage(rendered.canvas), n, signal);
               // Back to PDF points so text and OCR pages share one coordinate system.
               for (const w of res.words) words.push({ ...w, x0: w.x0 / rendered.scale, x1: w.x1 / rendered.scale, y0: w.y0 / rendered.scale, y1: w.y1 / rendered.scale });
               ocrConfidence.push(res.meanConfidence);
@@ -148,7 +148,7 @@ export async function extractDocument(input: Blob | ArrayBuffer | Uint8Array, op
       const { session } = await startOcr(0.05, 0.9, 1);
       const tpage = performance.now();
       const prepared = await prepareImageForOcr(bytes, upload.type);
-      const res = await session.recognize(prepared.image, 1, signal);
+      const res = await recognizeWithQuantityPass(session, prepared.image, 1, signal);
       for (const w of res.words) words.push({ ...w, x0: w.x0 / prepared.scale, x1: w.x1 / prepared.scale, y0: w.y0 / prepared.scale, y1: w.y1 / prepared.scale });
       ocrConfidence.push(res.meanConfidence);
       ocrPages.push(1);
@@ -193,3 +193,17 @@ export async function extractDocument(input: Blob | ArrayBuffer | Uint8Array, op
 /** Re-exported for callers that need to rebuild from already-read words (e.g. tests, evals). */
 export { extractTable } from './layout';
 export { tableToBill, parseUsDate } from './to-bill';
+
+/**
+ * One OCR page plus a digits-only, single-line re-read of each QTY cell the first pass left empty:
+ * sparse-text OCR drops lone digits in narrow columns. Re-read words only fill gaps (see mergeWords);
+ * nothing the first pass read changes.
+ */
+async function recognizeWithQuantityPass(session: OcrSession, image: OcrImage, page: number, signal: AbortSignal) {
+  const res = await session.recognize(image, page, signal);
+  const cells = quantityCells(res.words);
+  if (!cells.length) return res;
+  const extra = [];
+  for (const c of cells) extra.push(...await session.recognizeRegion(image, c, page, signal));
+  return { ...res, words: mergeWords(res.words, extra, cells) };
+}

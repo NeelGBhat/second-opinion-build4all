@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T03:30:34.480Z",
-  "git_head": "6c11071",
+  "generated_at": "2026-12-11T05:16:06.203Z",
+  "git_head": "f088a29",
   "node": "v26.12.0",
   "versions": {
     "pdfjs-dist": "6.5.438",
@@ -11,20 +11,659 @@
     {
       "id": "A",
       "fixture": false,
-      "skipped": "missing bill.pdf, bill.png",
-      "runs": []
+      "skipped": null,
+      "runs": [
+        {
+          "path": "pdf_text:bill.pdf",
+          "method": "pdf_text",
+          "error": null,
+          "total_ms": 433,
+          "ocr_page_ms": [],
+          "ocr_mean_confidence": [],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill.png",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1419,
+          "ocr_page_ms": [
+            1315
+          ],
+          "ocr_mean_confidence": [
+            94.7
+          ],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill-scan.pdf",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1474,
+          "ocr_page_ms": [
+            1355
+          ],
+          "ocr_mean_confidence": [
+            94.6
+          ],
+          "expected_rows": 7,
+          "aligned_rows": 7,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 7,
+              "of_expected": 7,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {
+            "no_text_layer": 1
+          },
+          "mismatches": {}
+        }
+      ]
     },
     {
       "id": "B",
       "fixture": false,
-      "skipped": "missing bill.pdf, bill.png",
-      "runs": []
+      "skipped": null,
+      "runs": [
+        {
+          "path": "pdf_text:bill.pdf",
+          "method": "pdf_text",
+          "error": null,
+          "total_ms": 11,
+          "ocr_page_ms": [],
+          "ocr_mean_confidence": [],
+          "expected_rows": 8,
+          "aligned_rows": 8,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill.png",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1195,
+          "ocr_page_ms": [
+            1095
+          ],
+          "ocr_mean_confidence": [
+            94.3
+          ],
+          "expected_rows": 8,
+          "aligned_rows": 8,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 8,
+              "rate": 0.875,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {
+            "low_ocr_confidence": 1
+          },
+          "mismatches": {
+            "qty": [
+              {
+                "page": 1,
+                "row": 5,
+                "expected": "-1",
+                "got": "1"
+              }
+            ]
+          }
+        },
+        {
+          "path": "ocr:bill-scan.pdf",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1403,
+          "ocr_page_ms": [
+            1288
+          ],
+          "ocr_mean_confidence": [
+            94.1
+          ],
+          "expected_rows": 8,
+          "aligned_rows": 8,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 7,
+              "of_expected": 8,
+              "rate": 0.875,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 8,
+              "of_expected": 8,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "4/4",
+          "warnings_by_code": {
+            "no_text_layer": 1,
+            "low_ocr_confidence": 1
+          },
+          "mismatches": {
+            "qty": [
+              {
+                "page": 1,
+                "row": 5,
+                "expected": "-1",
+                "got": "1"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "C",
       "fixture": false,
-      "skipped": "missing bill.pdf, bill.png",
-      "runs": []
+      "skipped": null,
+      "runs": [
+        {
+          "path": "pdf_text:bill.pdf",
+          "method": "pdf_text",
+          "error": null,
+          "total_ms": 12,
+          "ocr_page_ms": [],
+          "ocr_mean_confidence": [],
+          "expected_rows": 6,
+          "aligned_rows": 6,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "0/0",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill.png",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1202,
+          "ocr_page_ms": [
+            1058
+          ],
+          "ocr_mean_confidence": [
+            94.6
+          ],
+          "expected_rows": 6,
+          "aligned_rows": 6,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "0/0",
+          "warnings_by_code": {},
+          "mismatches": {}
+        },
+        {
+          "path": "ocr:bill-scan.pdf",
+          "method": "ocr",
+          "error": null,
+          "total_ms": 1296,
+          "ocr_page_ms": [
+            1178
+          ],
+          "ocr_mean_confidence": [
+            94.4
+          ],
+          "expected_rows": 6,
+          "aligned_rows": 6,
+          "dropped_rows": [],
+          "extra_rows": [],
+          "fields": {
+            "code": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "date": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "qty": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "unit_price": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "amount": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "rev": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "mod": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            },
+            "description": {
+              "exact": 6,
+              "of_expected": 6,
+              "rate": 1,
+              "nulls": 0
+            }
+          },
+          "totals_exact": "0/0",
+          "warnings_by_code": {
+            "no_text_layer": 1
+          },
+          "mismatches": {}
+        }
+      ]
     },
     {
       "id": "_fixture-render",
@@ -35,7 +674,7 @@
           "path": "pdf_text:bill.pdf",
           "method": "pdf_text",
           "error": null,
-          "total_ms": 399,
+          "total_ms": 12,
           "ocr_page_ms": [],
           "ocr_mean_confidence": [],
           "expected_rows": 7,
@@ -100,9 +739,9 @@
           "path": "ocr:bill.png",
           "method": "ocr",
           "error": null,
-          "total_ms": 1517,
+          "total_ms": 1875,
           "ocr_page_ms": [
-            1420
+            1776
           ],
           "ocr_mean_confidence": [
             94.3
@@ -169,10 +808,10 @@
           "path": "ocr:bill-scan.pdf",
           "method": "ocr",
           "error": null,
-          "total_ms": 1677,
+          "total_ms": 1798,
           "ocr_page_ms": [
-            935,
-            645
+            944,
+            749
           ],
           "ocr_mean_confidence": [
             93.8,
@@ -196,10 +835,10 @@
               "nulls": 0
             },
             "qty": {
-              "exact": 6,
+              "exact": 7,
               "of_expected": 7,
-              "rate": 0.8571428571428571,
-              "nulls": 1
+              "rate": 1,
+              "nulls": 0
             },
             "unit_price": {
               "exact": 7,
@@ -236,19 +875,59 @@
           "warnings_by_code": {
             "no_text_layer": 1
           },
-          "mismatches": {
-            "qty": [
-              {
-                "page": 1,
-                "row": 4,
-                "expected": "4",
-                "got": null
-              }
-            ]
-          }
+          "mismatches": {}
         }
       ]
     }
   ],
-  "aggregate": []
+  "aggregate": [
+    {
+      "path": "pdf_text:bill.pdf",
+      "expected": 21,
+      "aligned": 21,
+      "dropped": 0,
+      "fields": {
+        "code": 21,
+        "date": 21,
+        "qty": 21,
+        "unit_price": 21,
+        "amount": 21,
+        "rev": 21,
+        "mod": 21,
+        "description": 21
+      }
+    },
+    {
+      "path": "ocr:bill.png",
+      "expected": 21,
+      "aligned": 21,
+      "dropped": 0,
+      "fields": {
+        "code": 21,
+        "date": 21,
+        "qty": 20,
+        "unit_price": 21,
+        "amount": 21,
+        "rev": 21,
+        "mod": 21,
+        "description": 21
+      }
+    },
+    {
+      "path": "ocr:bill-scan.pdf",
+      "expected": 21,
+      "aligned": 21,
+      "dropped": 0,
+      "fields": {
+        "code": 21,
+        "date": 21,
+        "qty": 20,
+        "unit_price": 21,
+        "amount": 21,
+        "rev": 21,
+        "mod": 21,
+        "description": 21
+      }
+    }
+  ]
 }

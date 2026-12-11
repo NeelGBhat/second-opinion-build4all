@@ -407,3 +407,79 @@ export function extractTable(words: WordBox[]): ExtractedTable {
     warnings,
   };
 }
+
+/* ------------------------------------------------------------ quantity second pass */
+
+/** A rectangle on one page, in the same coordinates as the words it was derived from. */
+export interface Strip { page: number; x0: number; y0: number; x1: number; y1: number }
+
+/** A short number as printed in a quantity cell: 1, 10, 2.5, -1, (1). */
+const QTY_TOKEN = /^[-(]?\d{1,4}(?:\.\d{1,4})?\)?$/;
+
+/**
+ * Where the QTY column sits on each page that has a table header: from just under the header to
+ * just above the totals block, between the neighbouring columns. Sparse-text OCR tends to drop a
+ * lone digit in a narrow column; the caller re-reads only this band (digits only) and merges it.
+ */
+export function quantityStrips(words: WordBox[]): Strip[] {
+  const lines = groupLines(words);
+  const strips: Strip[] = [];
+  for (const page of new Set(lines.map((l) => l.page))) {
+    const pl = lines.filter((l) => l.page === page);
+    const hi = pl.findIndex((l) => matchHeader(l));
+    if (hi < 0) continue;
+    const cols = matchHeader(pl[hi]) as HeaderColumn[];
+    const qi = cols.findIndex((c) => c.key === 'qty');
+    if (qi < 0) continue;
+    const q = cols[qi], prev = cols[qi - 1], next = cols[qi + 1];
+    const unit = pl[hi].unit;
+    const end = pl.slice(hi + 1).find((l) => matchTotalsLine(l));
+    const x0 = Math.max(q.x0 - 1.5 * unit, prev ? prev.x1 + 0.5 * unit : -Infinity);
+    const x1 = Math.min(q.x1 + 0.5 * unit, next ? next.x0 - 0.1 * unit : Infinity);
+    const y0 = pl[hi].y1 + 0.1 * unit;
+    const y1 = end ? end.y0 - 0.1 * unit : Math.max(...pl.map((l) => l.y1)) + unit;
+    if (x1 > x0 && y1 > y0) strips.push({ page, x0, y0, x1, y1 });
+  }
+  return strips;
+}
+
+/**
+ * Add second-pass words to the first pass: only number-shaped tokens whose centre lies in a strip,
+ * and only where the first pass read nothing. A first-pass word is never replaced.
+ */
+export function mergeWords(base: WordBox[], extra: WordBox[], strips: Strip[]): WordBox[] {
+  const intersects = (a: WordBox, b: WordBox) => a.page === b.page && a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const added = extra.filter((w) => {
+    const text = w.text.trim();
+    if (!QTY_TOKEN.test(text)) return false;
+    const cx = (w.x0 + w.x1) / 2, cyw = (w.y0 + w.y1) / 2;
+    if (!strips.some((s) => s.page === w.page && cx >= s.x0 && cx <= s.x1 && cyw >= s.y0 && cyw <= s.y1)) return false;
+    return !base.some((b) => intersects(b, w));
+  });
+  return [...base, ...added.map((w) => ({ ...w, text: w.text.trim() }))];
+}
+
+/** Most quantity cells re-read per page (each is one small OCR call). */
+export const MAX_QTY_REREADS_PER_PAGE = 60;
+
+/**
+ * One rectangle per table row whose QTY cell the first pass left empty: the QTY band's x-range,
+ * that row's height plus half a word height above and below. A row is a line inside the band's
+ * y-range with a word to the right of the band (unit price or amount), and not a totals line.
+ */
+export function quantityCells(words: WordBox[]): Strip[] {
+  const lines = groupLines(words);
+  const cells: Strip[] = [];
+  for (const s of quantityStrips(words)) {
+    let n = 0;
+    for (const l of lines) {
+      if (l.page !== s.page || l.cy <= s.y0 || l.cy >= s.y1 || matchTotalsLine(l)) continue;
+      if (!l.words.some((w) => w.x0 >= s.x1)) continue;
+      if (l.words.some((w) => w.x0 < s.x1 && w.x1 > s.x0)) continue;
+      if (n++ >= MAX_QTY_REREADS_PER_PAGE) break;
+      const pad = 0.5 * l.unit;
+      cells.push({ page: s.page, x0: s.x0, x1: s.x1, y0: l.y0 - pad, y1: l.y1 + pad });
+    }
+  }
+  return cells;
+}
