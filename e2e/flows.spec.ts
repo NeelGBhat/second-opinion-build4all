@@ -112,3 +112,24 @@ test('read-aloud offers pause/stop and is labelled per editor', async ({ page })
   await expect(script.getByRole('button', { name: 'Read aloud' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Letter' }).getByRole('button', { name: 'Read aloud' })).toBeVisible();
 });
+
+test('reflow: at 320 CSS px (400% zoom of 1280) no page scrolls sideways and every step link shows', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.setViewportSize({ width: 320, height: 720 });
+  const noSideScroll = async (where: string) =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), where).toBeLessThanOrEqual(0);
+  await page.goto('/'); await noSideScroll('home');
+  await expect(page.getByRole('navigation', { name: /steps/i }).getByText('Letter')).toBeInViewport();
+  await page.goto('/about-the-data'); await noSideScroll('about');
+  await openSampleA(page); await noSideScroll('confirm');
+  await page.getByLabel(/I confirm I’m paying/).check();
+  await acceptUnits(page);
+  await page.getByRole('button', { name: 'Run the checks' }).click();
+  await page.waitForURL('**/results');
+  await page.getByText('Show the calculation').first().click();
+  await noSideScroll('results');
+  await page.getByRole('link', { name: 'Write the letter' }).click();
+  await page.waitForURL('**/letter');
+  await noSideScroll('letter');
+  check();
+});

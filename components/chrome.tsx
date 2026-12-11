@@ -37,7 +37,7 @@ export function SiteHeader() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link href="/" className="font-serif text-xl font-semibold tracking-tight mr-auto">Second Opinion</Link>
         <nav aria-label={t('nav.steps')} className="order-3 sm:order-none w-full sm:w-auto">
-          <ol className="flex gap-1 text-sm overflow-x-auto">
+          <ol className="flex flex-wrap gap-x-1 text-sm">
             {STEPS.map((s, i) => {
               const here = path === s.href;
               const enabled = i === 0 || !!state.bill;

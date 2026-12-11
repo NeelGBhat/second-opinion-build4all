@@ -56,6 +56,8 @@ a.link { color: var(--color-pen); text-decoration: underline; text-underline-off
   html, body { background: #fff; }
   .no-print { display: none !important; }
   .print-only { display: block !important; }
-  .print-letter { font-family: var(--font-serif); font-size: 11.5pt; line-height: 1.45; white-space: pre-wrap; color: #000; }
-  @page { margin: 0.9in; }
+  body, body > div { min-height: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .print-letter { font-family: var(--font-serif); font-size: 10.5pt; line-height: 1.38; white-space: pre-wrap; color: #000; }
+  @page { margin: 0.75in; }
 }

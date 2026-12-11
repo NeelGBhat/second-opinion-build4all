@@ -25,13 +25,13 @@ export default function AboutTheData() {
 
       <h2 className="font-serif text-2xl font-semibold mt-10">{t('about.sources_title')}</h2>
       <p className="mt-2 text-graphite">{t('about.sources_note', { manifest: manifest.manifest_id })}</p>
-      <ul className="mt-4 grid gap-5">
+      <ul className="mt-4 grid grid-cols-1 gap-5">
         {manifest.sources.map((s) => (
           <li key={s.id} className="border-l-2 border-ink pl-4">
             <p className="font-semibold">{t(`family.${s.family}`)}</p>
             <p className="text-sm mt-1">{t(`family.${s.family}.what`)}</p>
             <p className="text-sm text-graphite mt-1 num">{t('about.effective', { from: s.effective_start, to: null })} {s.effective_end ? `– ${d(s.effective_end)}` : ''} · {t('about.retrieved', { date: s.retrieved_utc.slice(0, 10) })}</p>
-            <p className="text-sm text-graphite mt-1 break-words">{s.version}</p>
+            <p className="text-sm text-graphite mt-1 [overflow-wrap:anywhere]">{s.version}</p>
             <p className="text-sm mt-1"><a className="link break-all" href={s.page_url} target="_blank" rel="noopener noreferrer">{t('about.source_page')}</a></p>
           </li>
         ))}
