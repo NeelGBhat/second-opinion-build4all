@@ -33,8 +33,9 @@ export function r4(ctx: Ctx): RuleOutput[] {
     });
   }
 
-  // Subtotal: complete statement + printed total charges + every charge line has a printed amount.
-  const ch = charges(bill);
+  // Subtotal: complete statement + printed total charges + every charge/reversal line has a printed amount.
+  // Charge reversals ('credit') belong to total charges; adjustments and payments do not.
+  const ch = bill.lines.filter((l) => l.kind === 'charge' || l.kind === 'credit');
   const total = bill.totals.total_charges_cents;
   if (total === null) unchecked.push(uncheck('R4', [], 'totals_missing', 'subtotal'));
   else if (bill.completeness !== 'complete') unchecked.push(uncheck('R4', [], 'statement_incomplete', 'subtotal'));
@@ -65,7 +66,7 @@ export function r4(ctx: Ctx): RuleOutput[] {
       const ls = bill.lines.filter((l) => kinds.includes(l.kind));
       return ls.length && ls.every((l) => l.amount_cents !== null) ? ls.reduce((s, l) => s + l.amount_cents!, 0) : null;
     };
-    const adj = bill.totals.adjustments_cents ?? sumKind(['adjustment', 'credit']);
+    const adj = bill.totals.adjustments_cents ?? sumKind(['adjustment']);
     const pay = bill.totals.payments_cents ?? sumKind(['payment']);
     if (bill.completeness !== 'complete') unchecked.push(uncheck('R4', [], 'statement_incomplete', 'balance'));
     else if (total === null || adj === null || pay === null) unchecked.push(uncheck('R4', [], 'totals_missing', 'balance'));
@@ -88,8 +89,14 @@ export function r1(ctx: Ctx): RuleOutput {
   const findings: Finding[] = [];
   const unchecked: Unchecked[] = [];
   const ch = charges(ctx.bill);
+  // A reversal credit (same code/date, equal and opposite amount) cancels one matching charge before grouping.
+  const reversed = new Set<string>();
+  for (const c of ctx.bill.lines.filter((l) => l.kind === 'credit' && l.amount_cents !== null)) {
+    const hit = ch.find((l) => !reversed.has(l.id) && l.code === c.code && l.charge_code === c.charge_code && l.service_date === c.service_date && l.amount_cents === -c.amount_cents!);
+    if (hit) reversed.add(hit.id);
+  }
   const groups = new Map<string, typeof ch>();
-  for (const l of ch) {
+  for (const l of ch.filter((x) => !reversed.has(x.id))) {
     const key = JSON.stringify([l.service_date, l.code, l.charge_code, l.description.trim().toUpperCase(), l.quantity, l.unit, l.unit_price_cents, l.amount_cents,
       [...l.modifiers].sort(), l.provider_scope, l.encounter]);
     groups.set(key, [...(groups.get(key) ?? []), l]);

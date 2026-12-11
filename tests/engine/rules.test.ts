@@ -58,6 +58,15 @@ describe('R4 arithmetic', () => {
     expect(r.headline.amount_cents).toBe(0);
   });
 
+  it('includes charge reversals (credits) but not adjustments or payments in the total-charges check', () => {
+    const r = analyze(bill([
+      line({ id: 'L1', amount_cents: 1000 }), line({ id: 'L2', amount_cents: 1000 }),
+      line({ id: 'L3', kind: 'credit', quantity: '-1', unit_price_cents: 1000, amount_cents: -1000 }),
+      line({ id: 'L4', kind: 'adjustment', quantity: null, unit_price_cents: null, amount_cents: -500 }),
+    ], { totals: { total_charges_cents: 1000, adjustments_cents: -500, payments_cents: 0, balance_due_cents: 500 } }), snap);
+    expect(fired(r, 'R4')).toHaveLength(0);
+  });
+
   it('does not check a subtotal on an incomplete statement', () => {
     const r = analyze(bill([line({ id: 'L1', amount_cents: 1000 })], {
       completeness: 'partial', totals: { total_charges_cents: 9999, adjustments_cents: null, payments_cents: null, balance_due_cents: null },
@@ -112,6 +121,13 @@ describe('R1 possible duplicate', () => {
     expect(fired(bil, 'R1')).toHaveLength(0);
     const enc = analyze(bill([line({ id: 'L1', ...dup, encounter: 'A' }), line({ id: 'L2', ...dup, encounter: 'B' })]), snap);
     expect(fired(enc, 'R1')).toHaveLength(0);
+  });
+  it('does not ask about a charge posted twice when a matching reversal credit cancels one of them', () => {
+    const r = analyze(bill([
+      line({ id: 'L1', ...dup }), line({ id: 'L2', ...dup }),
+      line({ id: 'L3', ...dup, kind: 'credit', quantity: '-1', unit_price_cents: 10000, amount_cents: -10000 }),
+    ]), snap);
+    expect(fired(r, 'R1')).toHaveLength(0);
   });
   it('does not treat a charge and its reversal as duplicates', () => {
     const r = analyze(bill([line({ id: 'L1', ...dup }), line({ id: 'L2', ...dup, kind: 'credit', unit_price_cents: -10000, amount_cents: -10000 })]), snap);
