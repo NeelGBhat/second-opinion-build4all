@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useT, useWorksheet } from '@/lib/ui/store';
 import type { Locale } from '@/lib/i18n';
+import { Tick } from './marks';
 
 const STEPS = [
   { href: '/upload', key: 'nav.document' },
@@ -14,16 +15,28 @@ const STEPS = [
 export function LanguageSwitch() {
   const { state, dispatch } = useWorksheet();
   const t = useT();
-  const opt = (l: Locale, label: string) => (
-    <button type="button" lang={l} aria-pressed={state.locale === l} onClick={() => dispatch({ type: 'locale', locale: l })}
-      className={`px-2.5 min-h-9 rounded-[3px] text-sm font-semibold ${state.locale === l ? 'bg-ink text-white' : 'text-ink hover:bg-white'}`}>
-      {label}
-    </button>
-  );
+  const opt = (l: Locale, label: string) => {
+    const on = state.locale === l;
+    return (
+      <button type="button" lang={l} aria-pressed={on} onClick={() => dispatch({ type: 'locale', locale: l })}
+        className={`min-h-10 px-2.5 rounded-[3px] text-[0.95rem] font-bold cursor-pointer ${on ? '' : 'text-graphite hover:text-ink hover:bg-white'}`}>
+        <span className={on ? 'hl hl-yellow' : ''}>{label}</span>
+      </button>
+    );
+  };
   return (
-    <div role="group" aria-label={t('nav.language')} className="flex items-center gap-1 border border-rule-strong rounded p-0.5">
+    <div role="group" aria-label={t('nav.language')} className="flex items-center gap-0.5">
       {opt('en', 'English')}{opt('es', 'Español')}
     </div>
+  );
+}
+
+export function Wordmark() {
+  return (
+    <Link href="/" className="group inline-flex items-end gap-1 mr-auto rounded-[3px]">
+      <span className="display text-[1.45rem] sm:text-[1.6rem] leading-none">Second Opinion</span>
+      <Tick className="size-7 -mb-0.5 -ml-0.5" />
+    </Link>
   );
 }
 
@@ -32,23 +45,28 @@ export function SiteHeader() {
   const path = usePathname();
   const { state } = useWorksheet();
   return (
-    <header className="no-print border-b border-rule bg-paper">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-white">{t('nav.skip')}</a>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <Link href="/" className="font-serif text-xl font-semibold tracking-tight mr-auto">Second Opinion</Link>
-        <nav aria-label={t('nav.steps')} className="order-3 sm:order-none w-full sm:w-auto">
-          <ol className="flex flex-wrap gap-x-1 text-sm">
+    <header className="no-print">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:m-2 focus:p-3 focus:bg-white focus:font-bold">{t('nav.skip')}</a>
+      <div className="mx-auto max-w-[84rem] px-3 sm:px-6 pt-4 pb-2 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Wordmark />
+        <nav aria-label={t('nav.steps')} className="order-3 md:order-none w-full md:w-auto">
+          <ol className="flex flex-wrap items-center gap-x-0.5">
             {STEPS.map((s, i) => {
               const here = path === s.href;
               const enabled = i === 0 || !!state.bill;
-              const label = <><span className="num text-graphite mr-1">{i + 1}</span>{t(s.key)}</>;
+              const label = (
+                <>
+                  <span className="print text-[0.8rem] text-graphite mr-1.5" aria-hidden="true">{i + 1}</span>
+                  <span className={here ? 'hl hl-yellow' : ''}>{t(s.key)}</span>
+                </>
+              );
               return (
                 <li key={s.href}>
                   {enabled ? (
                     <Link href={s.href} aria-current={here ? 'step' : undefined}
-                      className={`inline-flex items-center min-h-9 px-2 rounded-[3px] whitespace-nowrap ${here ? 'bg-white font-semibold border border-rule-strong' : 'hover:bg-white'}`}>{label}</Link>
+                      className={`inline-flex items-center min-h-10 px-2 rounded-[3px] whitespace-nowrap font-bold ${here ? '' : 'hover:bg-white'}`}>{label}</Link>
                   ) : (
-                    <span aria-disabled="true" className="inline-flex items-center min-h-9 px-2 text-graphite/70 whitespace-nowrap">{label}</span>
+                    <span aria-disabled="true" className="inline-flex items-center min-h-10 px-2 whitespace-nowrap text-graphite">{label}</span>
                   )}
                 </li>
               );
@@ -64,9 +82,9 @@ export function SiteHeader() {
 export function SiteFooter() {
   const t = useT();
   return (
-    <footer className="no-print border-t border-rule text-sm text-graphite">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 grid gap-2 sm:grid-cols-[1fr_auto]">
-        <p className="max-w-[68ch]">{t('footer.disclaimer')}</p>
+    <footer className="no-print">
+      <div className="mx-auto max-w-[84rem] px-3 sm:px-6 py-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline text-[0.95rem] text-graphite">
+        <p className="max-w-[72ch]">{t('footer.disclaimer')}</p>
         <Link className="link" href="/about-the-data">{t('footer.about')}</Link>
       </div>
     </footer>

@@ -25,6 +25,7 @@ export function LineEditor({ line, index }: { line: BillLine; index: number }) {
   const n = index + 1;
   const sug = line.code && !line.unit ? suggestUnit(line.description) : null;
   const edited = line.provenance.edited.length > 0;
+  const ed = (k: string) => line.provenance.edited.includes(k);
   const hide = 'lg' as const;
   return (
     <li data-line={line.id} className="border-b border-rule py-3 lg:py-2 px-2">
@@ -35,10 +36,10 @@ export function LineEditor({ line, index }: { line: BillLine; index: number }) {
           <DateInput label={t('field.date')} hideLabelFrom={hide} value={line.service_date} onCommit={(v) => set({ service_date: v })} />
           <TextInput label={t('field.code')} hideLabelFrom={hide} value={line.code} maxLength={8} onCommit={(v) => set({ code: v ? v.toUpperCase().trim() : null })} />
           <TextInput className="col-span-2 lg:col-span-1" label={t('field.description')} hideLabelFrom={hide} value={line.description} onCommit={(v) => set({ description: v ?? '' })} />
-          <QtyInput label={t('field.quantity')} hideLabelFrom={hide} value={line.quantity} invalidText={t('confirm.invalid_qty')} testId={`qty-${line.id}`} onCommit={(v) => set({ quantity: v })} />
+          <QtyInput label={t('field.quantity')} hideLabelFrom={hide} value={line.quantity} invalidText={t('confirm.invalid_qty')} testId={`qty-${line.id}`} edited={ed('quantity')} onCommit={(v) => set({ quantity: v })} />
           <TextInput label={t('confirm.unit_long')} hideLabelFrom={hide} value={line.unit} maxLength={20} testId={`unit-${line.id}`} onCommit={(v) => set({ unit: v ? v.toUpperCase() : null })} />
-          <MoneyInput label={t('field.unit_price')} hideLabelFrom={hide} value={line.unit_price_cents} invalidText={t('confirm.invalid_money')} testId={`price-${line.id}`} onCommit={(v) => set({ unit_price_cents: v })} />
-          <MoneyInput label={t('field.amount')} hideLabelFrom={hide} value={line.amount_cents} invalidText={t('confirm.invalid_money')} testId={`amount-${line.id}`} onCommit={(v) => set({ amount_cents: v })} />
+          <MoneyInput label={t('field.unit_price')} hideLabelFrom={hide} value={line.unit_price_cents} invalidText={t('confirm.invalid_money')} testId={`price-${line.id}`} edited={ed('unit_price_cents')} onCommit={(v) => set({ unit_price_cents: v })} />
+          <MoneyInput label={t('field.amount')} hideLabelFrom={hide} value={line.amount_cents} invalidText={t('confirm.invalid_money')} testId={`amount-${line.id}`} edited={ed('amount_cents')} onCommit={(v) => set({ amount_cents: v })} />
           <div>
             <label className="block text-xs font-medium text-graphite mb-1 lg:sr-only" htmlFor={`kind-${line.id}`}>{t('confirm.kind')}</label>
             <select id={`kind-${line.id}`} className="field" value={line.kind} onChange={(e) => set({ kind: e.target.value as LineKind })}>

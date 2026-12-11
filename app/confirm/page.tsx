@@ -8,6 +8,8 @@ import { SAMPLE_META } from '@/lib/samples';
 import { Choice, DateInput, MoneyInput } from '@/components/fields';
 import { LineEditor, LineHeader } from '@/components/line-editor';
 import { EmptyState } from '@/components/empty';
+import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
+import { SummaryMark } from '@/components/marks';
 
 export default function ConfirmPage() {
   const t = useT();
@@ -30,12 +32,12 @@ export default function ConfirmPage() {
   ) : null;
 
   return (
-    <div>
-      <h1 className="font-serif text-display font-semibold">{t('confirm.title')}</h1>
+    <div className="sheet px-5 py-8 sm:px-10 sm:py-10">
+      <h1 className="display text-title">{t('confirm.title')}</h1>
       <p className="mt-3 max-w-[66ch] text-lg">{t('confirm.lede')}</p>
       <SourceNote />
 
-      <div className={`mt-8 grid gap-10 ${preview ? 'xl:grid-cols-[22rem_minmax(0,1fr)]' : ''}`}>
+      <div className={`mt-8 grid gap-10 ${preview ? 'xl:grid-cols-[20rem_minmax(0,1fr)] xl:gap-14' : ''}`}>
         {preview && (
           <aside aria-label={t('confirm.document')} className="hidden xl:block">
             <div className="sticky top-4">{preview}</div>
@@ -43,14 +45,14 @@ export default function ConfirmPage() {
         )}
         <div className="min-w-0">
           {preview && (
-            <details className="xl:hidden mb-6 border border-rule bg-white p-3">
-              <summary className="cursor-pointer font-semibold">{t('confirm.show_document')}</summary>
+            <details className="xl:hidden mb-6 border-2 border-ink p-3 rounded-[3px]">
+              <summary className="cursor-pointer font-bold"><SummaryMark />{t('confirm.show_document')}</summary>
               <div className="mt-3 max-w-md">{preview}</div>
             </details>
           )}
 
           <section aria-labelledby="ctx-h" className="grid gap-6 max-w-[72ch]">
-            <h2 id="ctx-h" className="font-serif text-2xl font-semibold">{t('confirm.context_title')}</h2>
+            <h2 id="ctx-h" className="display text-[1.6rem] leading-tight">{t('confirm.context_title')}</h2>
             <Choice legend={t('ctx.hospital')} name="facility" hint={fromDoc}
               value={context.reference_facility_id ?? 'none'} onChange={(v) => setCtx({ reference_facility_id: v === 'none' ? null : v })}
               options={[{ value: 'wthd-fremont', label: t('ctx.hospital_wthd') }, { value: 'none', label: t('ctx.hospital_other') }]} />
@@ -63,10 +65,9 @@ export default function ConfirmPage() {
                 onChange={(v) => setCtx({ payer: v, self_pay_confirmed: v === 'self_pay' ? context.self_pay_confirmed : false })}
                 options={[{ value: 'self_pay', label: t('ctx.self_pay') }, { value: 'insured', label: t('ctx.insured') }, { value: 'unknown', label: t('ctx.not_sure') }]} />
               {context.payer === 'self_pay' && (
-                <label className="flex items-start gap-3 bg-white border border-rule-strong rounded p-3">
-                  <input type="checkbox" className="accent-pen size-5 mt-0.5" checked={context.self_pay_confirmed} onChange={(e) => setCtx({ self_pay_confirmed: e.target.checked })} />
-                  <span>{t('ctx.self_pay_confirm')}</span>
-                </label>
+                <div className={`border-2 p-3 rounded-[3px] ${context.self_pay_confirmed ? 'border-ink bg-hl-yellow/45' : 'border-rule-strong bg-white'}`}>
+                  <CheckboxInput label={t('ctx.self_pay_confirm')} value={context.self_pay_confirmed} onChange={(checked) => setCtx({ self_pay_confirmed: checked })} />
+                </div>
               )}
             </div>
             <Choice legend={t('ctx.completeness')} name="completeness" hint={fromDoc} value={context.completeness} onChange={(v) => setCtx({ completeness: v })}
@@ -79,10 +80,12 @@ export default function ConfirmPage() {
               </div>
             </fieldset>
           </section>
+        </div>
+      </div>
 
-          <section aria-labelledby="lines-h" className="mt-12">
+          <section aria-labelledby="lines-h" className="mt-14">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="lines-h" className="font-serif text-2xl font-semibold">{t('confirm.lines_title', { count: bill.lines.length })}</h2>
+              <h2 id="lines-h" className="display text-[1.6rem] leading-tight">{t('confirm.lines_title', { count: bill.lines.length })}</h2>
               <p className="text-sm text-graphite" aria-live="polite">{editedCount > 0 ? t('confirm.edits_count', { count: editedCount }) : t('confirm.no_edits')}</p>
             </div>
             <p className="mt-1 text-sm text-graphite max-w-[70ch]">{t('confirm.lines_note')}</p>
@@ -94,7 +97,7 @@ export default function ConfirmPage() {
           </section>
 
           <section aria-labelledby="totals-h" className="mt-10 max-w-xl">
-            <h2 id="totals-h" className="font-serif text-2xl font-semibold">{t('confirm.totals_title')}</h2>
+            <h2 id="totals-h" className="display text-[1.6rem] leading-tight">{t('confirm.totals_title')}</h2>
             <p className="mt-1 text-sm text-graphite">{t('confirm.totals_note')}</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {(['total_charges_cents', 'adjustments_cents', 'payments_cents', 'balance_due_cents'] as const).map((k) => (
@@ -116,8 +119,6 @@ export default function ConfirmPage() {
             )}
             <Link href="/upload" className="btn btn-quiet ml-auto">{t('confirm.start_over')}</Link>
           </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -130,7 +131,7 @@ function SourceNote() {
     : s.kind === 'upload' ? t(s.method === 'ocr' ? 'source.upload_ocr' : 'source.upload_text', { name: s.fileName, pages: s.pages, count: s.warnings })
     : t('source.manual');
   return (
-    <div className="mt-5 max-w-[72ch] border-l-4 border-ink bg-white px-4 py-3">
+    <div className="mt-5 max-w-[72ch] border-2 border-ink px-4 py-3">
       <p>{body}</p>
       {s.kind === 'sample' && <p className="mt-1 text-sm text-graphite">{t('source.sample_hospital')}</p>}
     </div>

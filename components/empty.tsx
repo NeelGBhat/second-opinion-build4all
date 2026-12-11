@@ -6,13 +6,13 @@ import { useT } from '@/lib/ui/store';
 export function EmptyState() {
   const t = useT();
   return (
-    <div className="max-w-[60ch] pt-6">
-      <h1 className="font-serif text-display font-semibold">{t('empty.title')}</h1>
+    <div className="sheet px-5 py-8 sm:px-10 sm:py-10"><div className="max-w-[60ch]">
+      <h1 className="display text-title">{t('empty.title')}</h1>
       <p className="mt-3 text-lg">{t('empty.body')}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/upload#samples" className="btn btn-primary">{t('home.cta_sample')}</Link>
         <Link href="/upload#document" className="btn btn-secondary">{t('home.cta_document')}</Link>
       </div>
-    </div>
+    </div></div>
   );
 }

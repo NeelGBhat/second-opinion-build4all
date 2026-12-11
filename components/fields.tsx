@@ -4,14 +4,14 @@ import { parseMoneyToCents, parseQuantity } from '@/lib/schema/money';
 
 export const centsToInput = (c: number | null) => (c === null ? '' : `${c < 0 ? '-' : ''}${(Math.abs(c) / 100).toFixed(2)}`);
 
-type Common = { label: string; hideLabelFrom?: 'lg'; invalidText: string; className?: string; describedBy?: string; testId?: string };
+type Common = { label: string; hideLabelFrom?: 'lg'; invalidText: string; className?: string; describedBy?: string; testId?: string; edited?: boolean };
 
 function Label({ htmlFor, label, hideLabelFrom }: { htmlFor: string; label: string; hideLabelFrom?: 'lg' }) {
   return <label htmlFor={htmlFor} className={`block text-xs font-medium text-graphite mb-1 ${hideLabelFrom === 'lg' ? 'lg:sr-only' : ''}`}>{label}</label>;
 }
 
 /** Text that must parse before it is committed; keeps what the person typed while it is invalid. */
-function ParsedInput<T>({ value, toText, parse, onCommit, label, hideLabelFrom, invalidText, className, inputMode, describedBy, testId, align = 'left' }:
+function ParsedInput<T>({ value, toText, parse, onCommit, label, hideLabelFrom, invalidText, className, inputMode, describedBy, testId, edited, align = 'left' }:
   Common & { value: T; toText: (v: T) => string; parse: (s: string) => { ok: true; v: T } | { ok: false }; onCommit: (v: T) => void; inputMode?: 'decimal' | 'text'; align?: 'left' | 'right' }) {
   const id = useId();
   const [text, setText] = useState(toText(value));
@@ -22,10 +22,10 @@ function ParsedInput<T>({ value, toText, parse, onCommit, label, hideLabelFrom, 
   return (
     <div className={className}>
       <Label htmlFor={id} label={label} hideLabelFrom={hideLabelFrom} />
-      <input id={id} data-testid={testId} className={`field num ${align === 'right' ? 'text-right' : ''}`} inputMode={inputMode} value={text} aria-invalid={bad}
+      <input id={id} data-testid={testId} className={`field num ${align === 'right' ? 'text-right' : ''} ${edited ? 'is-edited' : ''}`} inputMode={inputMode} value={text} aria-invalid={bad}
         aria-describedby={[bad ? `${id}-err` : '', describedBy ?? ''].join(' ').trim() || undefined}
         onChange={(e) => { setText(e.target.value); const r = parse(e.target.value); setBad(!r.ok); if (r.ok) { mine.current = toText(r.v); onCommit(r.v); } }} />
-      {bad && <p id={`${id}-err`} className="mt-1 text-xs font-semibold text-[#8a1c1c]">{invalidText}</p>}
+      {bad && <p id={`${id}-err`} className="mt-1 text-xs font-semibold text-alert">{invalidText}</p>}
     </div>
   );
 }
@@ -68,8 +68,8 @@ export function Choice<T extends string>({ legend, name, value, options, onChang
       {hint && <p id={hintId} className="text-sm text-graphite -mt-0.5 mb-1">{hint}</p>}
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <label key={o.value} className={`inline-flex items-center gap-2 min-h-10 px-3 border rounded cursor-pointer ${value === o.value ? 'border-pen bg-pen-soft' : 'border-rule-strong bg-white'}`}>
-            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="accent-pen size-4" />
+          <label key={o.value} className={`inline-flex items-center gap-2 min-h-10 px-3 border rounded cursor-pointer ${value === o.value ? 'border-ink bg-hl-yellow font-bold' : 'border-rule-strong bg-white hover:border-ink'}`}>
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="accent-[#141414] size-4" />
             <span>{o.label}</span>
           </label>
         ))}

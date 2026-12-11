@@ -1,0 +1,118 @@
+{
+  "title": "Pick a look for Second Opinion",
+  "question": "The roll picked the tax-worksheet look. Keep it, take the alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Tax worksheet",
+      "kicker": "THE ROLL",
+      "lineage": "IRS drop-out-ink forms and worksheets (1040, Schedule A worksheets)",
+      "thesis": "Like filling out an official tax worksheet, line by line, where the math checks itself.",
+      "palette": ["#f4f7f2", "#0c3b2e", "#d9412b", "#c9e3d6", "#101411"],
+      "materials": ["drop-out ink grid on white form stock", "numbered form lines and boxed entry fields", "black machine-print figures"],
+      "viewport": "The home page is a live form: 'Line 3' of sample bill A filled in box by box (2 × $102.82 = $205.64, printed $308.46), the difference computed in a red-ink box set at monumental scale, the form title SECOND OPINION set like a form name, and a working 'Start with sample A' action in the form's own button vocabulary.",
+      "risk": "If the grid is timid it reads as bureaucratic paperwork; it has to be bold, big and exact to read as designed.",
+      "raised": [
+        {"from": "challenger-noir", "raise": "Strict two-ink discipline: dark form green and drop-out red do all the work; no gradients, no third accent."},
+        {"from": "challenger-mecha", "raise": "One monumental figure per screen (the amount to ask about) set huge, with a visible counter tick when an edit changes it."},
+        {"from": "challenger-teletext", "raise": "Every element addressable by number: bill lines, findings and letter questions share line numbers, and 'Show the calculation' works as a REVEAL on the form."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Highlighter on the bill",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "how people check a bill at the kitchen table: fluorescent highlighters, pen circles, margin math",
+      "thesis": "Like a bill someone already went over with highlighters and a pen.",
+      "palette": ["#ffffff", "#111111", "#fff25a", "#ff5fa2", "#3ddc84"],
+      "materials": ["black print on white", "fluorescent highlighter swipes", "hand-circled numbers and margin arithmetic"],
+      "viewport": "A huge synthetic bill fills the screen with line 3 swiped in yellow, its numbers circled, and the margin math written beside it; the action sits in a highlighter swipe.",
+      "risk": "Familiar: the marked-up-document idea is where many runs in this category land, and the hand-drawn marks must be crafted, not clip-art."
+    },
+    {
+      "id": "challenger-teletext",
+      "kind": "challenger",
+      "catalogId": "broadcast-programming-teletext-service",
+      "label": "Teletext pages",
+      "verdict": "declined",
+      "lineage": "broadcast teletext magazines",
+      "palette": ["#000000", "#ffff00", "#00ffff", "#ffffff", "#ff0000"],
+      "materials": ["block mosaic", "40 by 24 character grid"],
+      "case": "Fuses poorly: judges and patients don't identify with teletext, and a 40-column grid fights a bill table.",
+      "kept": "Every element addressable by number, and a REVEAL for hidden answers."
+    },
+    {
+      "id": "challenger-noir",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-noir-one-sheet-duotone",
+      "label": "Noir poster",
+      "verdict": "declined",
+      "lineage": "postwar crime film one-sheets",
+      "palette": ["#111111", "#d99a2b", "#efe6d2"],
+      "materials": ["two-ink duotone", "cast shadows"],
+      "case": "Fuses poorly: crime imagery implies accusation, which the product must never make.",
+      "kept": "Strict two-ink discipline."
+    },
+    {
+      "id": "challenger-mecha",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-anime-command-center",
+      "label": "Command center",
+      "verdict": "declined",
+      "lineage": "nineties mecha-anime crisis walls",
+      "palette": ["#000000", "#ff7a00", "#a6ff00", "#ff2020"],
+      "materials": ["phosphor type", "hazard chevrons"],
+      "case": "Fuses poorly: alarm aesthetics turn a question into a crisis.",
+      "kept": "One monumental figure with a counter tick."
+    },
+    {
+      "id": "challenger-silk",
+      "kind": "challenger",
+      "catalogId": "generative-art-computational-color-chord-counterpoint",
+      "label": "Silk canopy",
+      "verdict": "declined",
+      "lineage": "generative colour counterpoint",
+      "palette": ["#2b3a8c", "#a33a2a", "#e8a623", "#fbfaf5"],
+      "materials": ["translucent overlapping bands"],
+      "case": "Fuses poorly: no link to bills, prices or paperwork.",
+      "kept": "Overlap as a computed joint state (considered, not used)."
+    },
+    {
+      "id": "challenger-bbs",
+      "kind": "challenger",
+      "catalogId": "medium-native-ansi-bbs-nightboard",
+      "label": "ANSI bulletin board",
+      "verdict": "declined",
+      "lineage": "dial-up BBS title screens",
+      "palette": ["#000000", "#00ffff", "#ff00ff"],
+      "materials": ["block characters"],
+      "case": "Fuses poorly: niche nostalgia; unreadable for a stressed patient.",
+      "kept": "Strict grid geometry (already carried by the form grid)."
+    },
+    {
+      "id": "challenger-disk",
+      "kind": "challenger",
+      "catalogId": "galaxies-nebulae-deep-time-accretion-disk-threshold",
+      "label": "Black hole",
+      "verdict": "declined",
+      "lineage": "astrophysics imagery",
+      "palette": ["#000000", "#cfe3ff", "#ffb000"],
+      "materials": ["shader light"],
+      "case": "Fuses poorly: spectacle with no relation to a bill; hurts clarity.",
+      "kept": "Nothing material."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A clean health-tech product page: white, soft teal, rounded cards, a shield icon.",
+    "palette": ["#ffffff", "#0f172a", "#14b8a6"],
+    "materials": ["clean grid", "rounded cards", "product screenshots"],
+    "viewport": "Centered headline and subcopy, two buttons, a product screenshot below, three feature cards.",
+    "risk": "Looks like every health startup; this is close to what the owner called AI-generated."
+  }
+}

@@ -56,12 +56,12 @@ export default function UploadPage() {
     : t('extract.stage.validating', {});
 
   return (
-    <div className="max-w-5xl">
-      <h1 className="font-serif text-display font-semibold">{t('upload.title')}</h1>
+    <div className="sheet px-5 py-8 sm:px-10 sm:py-10">
+      <h1 className="display text-title">{t('upload.title')}</h1>
       <p className="mt-3 max-w-[62ch] text-lg">{t('upload.lede')}</p>
 
       <section id="samples" aria-labelledby="samples-h" className="mt-10 scroll-mt-6">
-        <h2 id="samples-h" className="font-serif text-2xl font-semibold">{t('upload.samples_title')}</h2>
+        <h2 id="samples-h" className="display text-[1.6rem] leading-tight">{t('upload.samples_title')}</h2>
         <p className="mt-2 max-w-[68ch] text-graphite">{t('upload.samples_note')}</p>
         <ul className="mt-5 grid gap-6 md:grid-cols-3">
           {SAMPLE_IDS.map((id) => (
@@ -81,7 +81,7 @@ export default function UploadPage() {
       </section>
 
       <section id="document" aria-labelledby="doc-h" className="mt-14 scroll-mt-6 max-w-[68ch]">
-        <h2 id="doc-h" className="font-serif text-2xl font-semibold">{t('upload.doc_title')}</h2>
+        <h2 id="doc-h" className="display text-[1.6rem] leading-tight">{t('upload.doc_title')}</h2>
         <p className="mt-2">{t('upload.doc_note')}</p>
         <ul className="mt-2 text-sm text-graphite list-disc pl-5">
           <li>{t('upload.doc_limits', { mb: 10, pages: 6 })}</li>
@@ -104,7 +104,7 @@ export default function UploadPage() {
           )}
         </div>
         {status.kind === 'error' && (
-          <div role="alert" className="mt-2 border-l-4 border-ink bg-white p-3">
+          <div role="alert" className="mt-2 border-2 border-alert bg-white p-3">
             <p className="font-semibold">{t('extract.failed')}</p>
             <p>{t(`extract.error.${status.code}`, { limit: status.limit ?? null })}</p>
             <p className="mt-2 flex flex-wrap gap-3">
@@ -116,7 +116,7 @@ export default function UploadPage() {
       </section>
 
       <section aria-labelledby="manual-h" className="mt-14 max-w-[68ch]">
-        <h2 id="manual-h" className="font-serif text-2xl font-semibold">{t('upload.manual_title')}</h2>
+        <h2 id="manual-h" className="display text-[1.6rem] leading-tight">{t('upload.manual_title')}</h2>
         <p className="mt-2">{t('upload.manual_note')}</p>
         <button type="button" className="btn btn-secondary mt-4" onClick={startManual}>{t('upload.manual_start')}</button>
       </section>

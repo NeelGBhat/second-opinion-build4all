@@ -37,3 +37,4 @@ data/certs/ca-bundle-plus-gd-r1.pem
 # film kit: regenerable large video (pnpm demo:capture --video)
 /docs/demo/dry-run.webm
 /docs/demo/.video-tmp/
+/.scratch/

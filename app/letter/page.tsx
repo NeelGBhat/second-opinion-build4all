@@ -29,8 +29,8 @@ export default function LetterPage() {
 
   return (
     <>
-      <div className="no-print max-w-5xl">
-        <h1 className="font-serif text-display font-semibold">{t('letter.title')}</h1>
+      <div className="no-print sheet px-5 py-8 sm:px-10 sm:py-10">
+        <h1 className="display text-title">{t('letter.title')}</h1>
         <p className="mt-3 max-w-[66ch] text-lg">{t('letter.lede', { count: questions })}</p>
         <p className="mt-2 max-w-[66ch] text-sm text-graphite">{t('letter.privacy')}</p>
 
@@ -62,16 +62,16 @@ function Editor({ id, label, hint, text, rows, stale, onRebuild, onChange }: { i
   const hintId = useId();
   return (
     <section aria-labelledby={`${id}-h`} className="mt-10">
-      <h2 id={`${id}-h`} className="font-serif text-2xl font-semibold"><label htmlFor={`${id}-text`}>{label}</label></h2>
+      <h2 id={`${id}-h`} className="display text-[1.6rem] leading-tight"><label htmlFor={`${id}-text`}>{label}</label></h2>
       <p id={hintId} className="mt-1 text-sm text-graphite max-w-[70ch]">{hint}</p>
       <ReadAloud text={text} label={label} />
       {stale && (
-        <div role="status" className="mt-3 border-l-4 border-ink bg-white p-3 max-w-[70ch]">
+        <div role="status" className="mt-3 border-2 border-ink bg-hl-yellow/40 p-3 max-w-[70ch]">
           <p>{t('letter.stale')}</p>
           <button type="button" className="btn btn-secondary mt-2" onClick={onRebuild}>{t('letter.rebuild')}</button>
         </div>
       )}
-      <textarea id={`${id}-text`} data-testid={`${id}-text`} aria-describedby={hintId} className="field mt-3 font-serif text-[1.02rem] leading-relaxed max-w-[78ch] block"
+      <textarea id={`${id}-text`} data-testid={`${id}-text`} aria-describedby={hintId} className="field sheet mt-3 !p-5 sm:!p-8 !border-rule text-[1.05rem] leading-relaxed max-w-[76ch] block"
         rows={rows} value={text} onChange={(e) => onChange(e.target.value)} spellCheck />
     </section>
   );
