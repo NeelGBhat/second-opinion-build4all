@@ -96,7 +96,7 @@ export function r9(ctx: Ctx): RuleOutput {
       discrepancy_by_line: { [l.id]: null }, amount_cents: null, counts_toward_headline: false,
       title: msg('r9.title', params), explanation: msg('r9.explain', params), question: msg('r9.question', params),
       notes: [msg('r9.note.national_benchmark'), msg('r9.note.threshold_heuristic', { threshold: ctx.cfg.r9_ratio_threshold })],
-      receipt: { bill: [{ line_id: l.id, values: lineValues(l) }], reference: cit, method: msg('r9.method'), equation: msg('r9.equation', params) },
+      receipt: { bill: [{ line_id: l.id, values: lineValues(l) }], reference: cit, method: msg('r9.method', { threshold: ctx.cfg.r9_ratio_threshold }), equation: msg('r9.equation', params) },
     });
   }
   return { findings, unchecked, summary: summarize('R9', ch.map((l) => l.id), findings, unchecked) };
