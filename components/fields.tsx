@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
+import { CircleAlert } from 'lucide-react';
 import { parseMoneyToCents, parseQuantity } from '@/lib/schema/money';
 
 export const centsToInput = (c: number | null) => (c === null ? '' : `${c < 0 ? '-' : ''}${(Math.abs(c) / 100).toFixed(2)}`);
@@ -7,7 +8,7 @@ export const centsToInput = (c: number | null) => (c === null ? '' : `${c < 0 ? 
 type Common = { label: string; hideLabelFrom?: 'lg'; invalidText: string; className?: string; describedBy?: string; testId?: string; edited?: boolean };
 
 function Label({ htmlFor, label, hideLabelFrom }: { htmlFor: string; label: string; hideLabelFrom?: 'lg' }) {
-  return <label htmlFor={htmlFor} className={`block text-xs font-medium text-graphite mb-1 ${hideLabelFrom === 'lg' ? 'lg:sr-only' : ''}`}>{label}</label>;
+  return <label htmlFor={htmlFor} className={`block text-[0.8rem] font-medium text-slate mb-1.5 ${hideLabelFrom === 'lg' ? 'lg:sr-only' : ''}`}>{label}</label>;
 }
 
 /** Text that must parse before it is committed; keeps what the person typed while it is invalid. */
@@ -25,7 +26,7 @@ function ParsedInput<T>({ value, toText, parse, onCommit, label, hideLabelFrom, 
       <input id={id} data-testid={testId} className={`field num ${align === 'right' ? 'text-right' : ''} ${edited ? 'is-edited' : ''}`} inputMode={inputMode} value={text} aria-invalid={bad}
         aria-describedby={[bad ? `${id}-err` : '', describedBy ?? ''].join(' ').trim() || undefined}
         onChange={(e) => { setText(e.target.value); const r = parse(e.target.value); setBad(!r.ok); if (r.ok) { mine.current = toText(r.v); onCommit(r.v); } }} />
-      {bad && <p id={`${id}-err`} className="mt-1 text-xs font-semibold text-alert">{invalidText}</p>}
+      {bad && <p id={`${id}-err`} className="mt-1.5 flex items-start gap-1 text-[0.8rem] font-medium text-clinical"><CircleAlert aria-hidden="true" className="size-3.5 mt-0.5 flex-none" />{invalidText}</p>}
     </div>
   );
 }
@@ -63,13 +64,13 @@ export function DateInput({ value, onCommit, label, hideLabelFrom, className }: 
 export function Choice<T extends string>({ legend, name, value, options, onChange, hint }: { legend: string; name: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; hint?: string }) {
   const hintId = useId();
   return (
-    <fieldset className="grid gap-1" aria-describedby={hint ? hintId : undefined}>
-      <legend className="font-semibold mb-1">{legend}</legend>
-      {hint && <p id={hintId} className="text-sm text-graphite -mt-0.5 mb-1">{hint}</p>}
-      <div className="flex flex-wrap gap-2">
+    <fieldset className="grid gap-2" aria-describedby={hint ? hintId : undefined}>
+      <legend className="font-semibold text-[0.98rem] mb-1">{legend}</legend>
+      {hint && <p id={hintId} className="text-[0.85rem] text-slate -mt-1">{hint}</p>}
+      <div className="segmented">
         {options.map((o) => (
-          <label key={o.value} className={`inline-flex items-center gap-2 min-h-10 px-3 border rounded cursor-pointer ${value === o.value ? 'border-ink bg-hl-yellow font-bold' : 'border-rule-strong bg-white hover:border-ink'}`}>
-            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="accent-ink size-4" />
+          <label key={o.value}>
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
             <span>{o.label}</span>
           </label>
         ))}

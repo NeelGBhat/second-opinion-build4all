@@ -2,6 +2,8 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
+import { CircleAlert, Download, FileUp, Lock, PencilLine } from 'lucide-react';
+import { PageHeader, SectionTitle, WRAP } from '@/components/ui';
 import { useT, useWorksheet, UNKNOWN_CONTEXT } from '@/lib/ui/store';
 import { SAMPLE_CONTEXT, SAMPLE_IDS, SAMPLE_META, sampleDraft, type SampleId } from '@/lib/samples';
 import { Bill, emptyBill } from '@/lib/schema/bill';
@@ -50,76 +52,94 @@ export default function UploadPage() {
     }
   }
 
+  const [over, setOver] = useState(false);
   const working = status.kind === 'working';
   const stageText = working && status.p
     ? t(`extract.stage.${status.p.stage}`, { page: status.p.page ?? null, pages: status.p.pageCount ?? null })
     : t('extract.stage.validating', {});
 
   return (
-    <div className="sheet px-5 py-8 sm:px-10 sm:py-10">
-      <h1 className="display text-title">{t('upload.title')}</h1>
-      <p className="mt-3 max-w-[62ch] text-lg">{t('upload.lede')}</p>
+    <div className={WRAP}>
+      <PageHeader step={t('app.step', { n: 1 })} title={t('upload.title')} lede={t('upload.lede')} />
 
-      <section id="samples" aria-labelledby="samples-h" className="mt-10 scroll-mt-6">
-        <h2 id="samples-h" className="display text-[1.6rem] leading-tight">{t('upload.samples_title')}</h2>
-        <p className="mt-2 max-w-[68ch] text-graphite">{t('upload.samples_note')}</p>
-        <ul className="mt-5 grid gap-6 md:grid-cols-3">
-          {SAMPLE_IDS.map((id) => (
-            <li key={id} className="grid content-start gap-3 border-t-2 border-ink pt-3">
-              <h3 className="font-semibold text-lg">{t(`sample.${id}.title`)}</h3>
-              <p className="text-sm text-graphite min-h-[3lh]">{t(`sample.${id}.desc`)}</p>
-              <Image src={SAMPLE_META[id].png} alt={t('upload.preview_alt', { id })} width={1020} height={1320}
-                className="w-full h-auto border border-rule bg-white" sizes="(min-width: 768px) 30vw, 90vw" />
-              <button type="button" className="btn btn-primary" onClick={() => chooseSample(id)}>{t('upload.use_sample', { id })}</button>
-              <p className="text-sm flex flex-wrap gap-x-4">
-                <a className="link" href={SAMPLE_META[id].pdf} download={`second-opinion-sample-${id}.pdf`}>{t('upload.download_pdf')}</a>
-                <a className="link" href={SAMPLE_META[id].pdf.replace('bill.pdf', 'bill-scan.pdf')} download={`second-opinion-sample-${id}-scan.pdf`}>{t('upload.download_scan')}</a>
-              </p>
+      <section id="samples" aria-labelledby="samples-h" className="scroll-mt-24">
+        <SectionTitle id="samples-h" note={t('upload.samples_note')}>{t('upload.samples_title')}</SectionTitle>
+        <ul className="mt-6 grid gap-5 md:grid-cols-3">
+          {SAMPLE_IDS.map((id, i) => (
+            <li key={id} className="rise surface-raised overflow-hidden grid grid-rows-[auto_1fr] transition-shadow duration-200 hover:shadow-[var(--shadow-floating)]" style={{ animationDelay: `${i * 30}ms` }}>
+              <div className="relative h-52 overflow-hidden bg-stone/70 border-b border-line">
+                <Image src={SAMPLE_META[id].png} alt={t('upload.preview_alt', { id })} width={1020} height={1320}
+                  className="absolute left-1/2 top-5 w-[78%] -translate-x-1/2 rotate-[-1.5deg] rounded-[4px] shadow-[0_12px_30px_-12px_rgb(23_33_31/0.35)]" sizes="(min-width: 768px) 22vw, 70vw" />
+              </div>
+              <div className="p-5 grid content-between gap-4">
+                <div>
+                  <h3 className="text-card font-semibold">{t(`sample.${id}.title`)}</h3>
+                  <p className="mt-1.5 text-[0.92rem] text-slate">{t(`sample.${id}.desc`)}</p>
+                </div>
+                <div className="grid gap-3">
+                  <button type="button" className="btn btn-primary w-full" onClick={() => chooseSample(id)}>{t('upload.use_sample', { id })}</button>
+                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-[0.85rem]">
+                    <a className="link inline-flex items-center gap-1" href={SAMPLE_META[id].pdf} download={`second-opinion-sample-${id}.pdf`}><Download aria-hidden="true" className="size-3.5" />{t('upload.download_pdf')}</a>
+                    <a className="link inline-flex items-center gap-1" href={SAMPLE_META[id].pdf.replace('bill.pdf', 'bill-scan.pdf')} download={`second-opinion-sample-${id}-scan.pdf`}><Download aria-hidden="true" className="size-3.5" />{t('upload.download_scan')}</a>
+                  </p>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="document" aria-labelledby="doc-h" className="mt-14 scroll-mt-6 max-w-[68ch]">
-        <h2 id="doc-h" className="display text-[1.6rem] leading-tight">{t('upload.doc_title')}</h2>
-        <p className="mt-2">{t('upload.doc_note')}</p>
-        <ul className="mt-2 text-sm text-graphite list-disc pl-5">
-          <li>{t('upload.doc_limits', { mb: 10, pages: 6 })}</li>
-          <li>{t('upload.doc_privacy')}</li>
-        </ul>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <label className={`btn btn-secondary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pen ${working ? 'opacity-50 pointer-events-none' : ''}`}>
-            {t('upload.choose_file')}
+      <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
+        <section id="document" aria-labelledby="doc-h" className="scroll-mt-24">
+          <SectionTitle id="doc-h" note={t('upload.doc_note')}>{t('upload.doc_title')}</SectionTitle>
+          <label
+            onDragOver={(e) => { if (!working) { e.preventDefault(); setOver(true); } }} onDragLeave={() => setOver(false)}
+            onDrop={(e) => { e.preventDefault(); setOver(false); if (!working) onFile(e.dataTransfer.files?.[0]); }}
+            className={`mt-6 grid justify-items-center gap-3 rounded-[16px] border-2 border-dashed px-6 py-10 text-center cursor-pointer transition-colors duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal ${over ? 'border-teal bg-sage' : 'border-line-strong bg-surface hover:border-teal/60'} ${working ? 'pointer-events-none opacity-60' : ''}`}>
+            <span className="grid place-items-center size-12 rounded-full bg-sage text-teal"><FileUp aria-hidden="true" className="size-6" /></span>
+            <span className="font-semibold text-[1.02rem]">{t('upload.drop')}</span>
+            <span className="text-[0.85rem] text-slate">{t('upload.drop_or')}</span>
+            <span className="btn btn-secondary">{t('upload.choose_file')}</span>
             <input ref={fileInput} type="file" className="sr-only" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
               disabled={working} onChange={(e) => onFile(e.target.files?.[0])} />
+            <span className="text-[0.8rem] text-slate">{t('upload.doc_limits', { mb: 10, pages: 6 })}</span>
           </label>
-          {working && <button type="button" className="btn btn-quiet" onClick={() => abort.current?.abort()}>{t('upload.cancel')}</button>}
-        </div>
-        <div aria-live="polite" className="mt-4 min-h-6">
-          {working && (
-            <div>
-              <p>{t('upload.reading', { name: status.name })} {stageText}</p>
-              <progress className="w-full mt-2 accent-pen" max={1} value={status.p?.progress ?? 0} aria-label={t('upload.progress')} />
+
+          <div aria-live="polite" className="mt-4 min-h-6">
+            {working && (
+              <div className="surface p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[0.95rem]">{t('upload.reading', { name: status.name })} <span className="text-slate">{stageText}</span></p>
+                  <button type="button" className="btn btn-tertiary btn-sm" onClick={() => abort.current?.abort()}>{t('upload.cancel')}</button>
+                </div>
+                <progress className="w-full mt-3" max={1} value={status.p?.progress ?? 0} aria-label={t('upload.progress')} />
+              </div>
+            )}
+          </div>
+          {status.kind === 'error' && (
+            <div role="alert" className="mt-2 rounded-[14px] border border-clinical/30 bg-clinical-soft p-5">
+              <p className="flex items-center gap-2 font-semibold text-clinical"><CircleAlert aria-hidden="true" className="size-5" />{t('extract.failed')}</p>
+              <p className="mt-1.5">{t(`extract.error.${status.code}`, { limit: status.limit ?? null })}</p>
+              <p className="mt-4 flex flex-wrap gap-3">
+                <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>{t('upload.try_another')}</button>
+                <button type="button" className="btn btn-tertiary" onClick={startManual}>{t('upload.type_instead')}</button>
+              </p>
             </div>
           )}
-        </div>
-        {status.kind === 'error' && (
-          <div role="alert" className="mt-2 border-2 border-alert bg-white p-3">
-            <p className="font-semibold">{t('extract.failed')}</p>
-            <p>{t(`extract.error.${status.code}`, { limit: status.limit ?? null })}</p>
-            <p className="mt-2 flex flex-wrap gap-3">
-              <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>{t('upload.try_another')}</button>
-              <button type="button" className="btn btn-quiet" onClick={startManual}>{t('upload.type_instead')}</button>
-            </p>
-          </div>
-        )}
-      </section>
+        </section>
 
-      <section aria-labelledby="manual-h" className="mt-14 max-w-[68ch]">
-        <h2 id="manual-h" className="display text-[1.6rem] leading-tight">{t('upload.manual_title')}</h2>
-        <p className="mt-2">{t('upload.manual_note')}</p>
-        <button type="button" className="btn btn-secondary mt-4" onClick={startManual}>{t('upload.manual_start')}</button>
-      </section>
+        <aside className="grid content-start gap-5">
+          <div className="rounded-[14px] bg-sage p-6">
+            <p className="flex items-center gap-2 font-semibold text-teal-ink"><Lock aria-hidden="true" className="size-4.5" />{t('upload.private')}</p>
+            <p className="mt-2 text-[0.95rem] text-teal-ink/85">{t('upload.doc_privacy')}</p>
+          </div>
+          <section aria-labelledby="manual-h" className="surface p-6">
+            <h2 id="manual-h" className="text-card font-semibold flex items-center gap-2"><PencilLine aria-hidden="true" className="size-4.5 text-teal" />{t('upload.manual_title')}</h2>
+            <p className="mt-1.5 text-[0.95rem] text-slate">{t('upload.manual_note')}</p>
+            <button type="button" className="btn btn-secondary mt-4" onClick={startManual}>{t('upload.manual_start')}</button>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

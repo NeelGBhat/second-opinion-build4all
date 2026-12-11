@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Pause, Play, Square, Volume2 } from 'lucide-react';
 import { useT, useWorksheet } from '@/lib/ui/store';
 
 const noop = () => () => {};
@@ -36,12 +37,12 @@ export function ReadAloud({ text, label }: { text: string; label: string }) {
   const stop = () => { current.current = null; synth.cancel(); setMode('idle'); };
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={label}>
-      {mode === 'idle' && <button type="button" className="btn btn-quiet" onClick={start}>{t('read.start')}</button>}
-      {mode === 'speaking' && <button type="button" className="btn btn-quiet" onClick={pause}>{t('read.pause')}</button>}
-      {mode === 'paused' && <button type="button" className="btn btn-quiet" onClick={resume}>{t('read.resume')}</button>}
-      {mode !== 'idle' && <button type="button" className="btn btn-quiet" onClick={stop}>{t('read.stop')}</button>}
-      <span role="status" className="text-sm text-graphite">{mode === 'speaking' ? t('read.speaking') : mode === 'paused' ? t('read.paused') : ''}</span>
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
+      {mode === 'idle' && <button type="button" className="btn btn-secondary btn-sm" onClick={start}><Volume2 aria-hidden="true" />{t('read.start')}</button>}
+      {mode === 'speaking' && <button type="button" className="btn btn-secondary btn-sm" onClick={pause}><Pause aria-hidden="true" />{t('read.pause')}</button>}
+      {mode === 'paused' && <button type="button" className="btn btn-secondary btn-sm" onClick={resume}><Play aria-hidden="true" />{t('read.resume')}</button>}
+      {mode !== 'idle' && <button type="button" className="btn btn-secondary btn-sm" onClick={stop}><Square aria-hidden="true" />{t('read.stop')}</button>}
+      <span role="status" className="text-[0.85rem] text-slate">{mode === 'speaking' ? t('read.speaking') : mode === 'paused' ? t('read.paused') : ''}</span>
     </div>
   );
 }

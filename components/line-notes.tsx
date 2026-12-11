@@ -4,36 +4,33 @@ import type { BillLine } from '@/lib/schema/bill';
 import { formatMoney } from '@/lib/i18n';
 import { lineProduct, type LineMarks } from '@/lib/ui/marks';
 import { useT, useWorksheet } from '@/lib/ui/store';
-import { Circled, Highlight, Tick } from './marks';
+import { Status, StatusIcon } from './ui';
 
 /**
- * The margin notes beside one bill line, in the patient's pen. Every colour comes with its word.
- * `redraw` changes when the line changes so the marks draw again (the signature moment).
+ * What the engine concluded about one line, as status labels (word + icon, never colour alone).
+ * `redraw` changes with the line's numbers so the labels re-enter when an edit changes the outcome.
  */
-export function LineNotes({ line, marks, redraw, children, okOnWide = false }: { line: BillLine; marks: LineMarks; redraw: string; children?: ReactNode; okOnWide?: boolean }) {
+export function LineNotes({ line, marks, redraw, children }: { line: BillLine; marks: LineMarks; redraw: string; children?: ReactNode }) {
   const t = useT();
   const { state } = useWorksheet();
   const m = (c: number | null) => (c === null ? '—' : formatMoney(c, state.locale));
   const ask = marks.arithmetic === 'ask';
   return (
-    <div className="pen text-[1.05rem] grid gap-0.5 justify-items-start">
+    <div key={redraw} className="grid gap-1.5 justify-items-start value-change">
       {ask && (
         <>
-          <span className="text-[1.15rem]">{line.quantity} × {m(line.unit_price_cents)} = {m(lineProduct(line))}</span>
-          <span className="text-[1.15rem]">{t('home.note_printed', { amount: line.amount_cents })}</span>
-          {marks.askCents !== null && (
-            <span className="text-[1.15rem] font-bold mt-1">
-              <Highlight key={`h-${redraw}`} delay={350}>{t('home.note_ask_label')}</Highlight>{' '}
-              <Circled key={`c-${redraw}`} delay={600}>{m(marks.askCents)}</Circled>
-            </span>
-          )}
+          <Status kind="ask">{marks.askCents !== null ? t('home.note_ask', { amount: marks.askCents }) : t('home.note_ask_label')}</Status>
+          <p className="num text-[0.85rem] text-slate leading-snug">
+            {line.quantity} × {m(line.unit_price_cents)} = <span className="text-charcoal font-medium">{m(lineProduct(line))}</span>
+            <span className="block">{t('home.note_printed', { amount: line.amount_cents })}</span>
+          </p>
         </>
       )}
-      {marks.arithmetic === 'ok' && (
-        <span className={`items-center gap-1 ${okOnWide ? 'hidden lg:flex' : 'flex'}`}><Tick key={`t-${redraw}`} className="size-5" />{t('home.note_ok')}</span>
+      {marks.arithmetic === 'ok' && <Status kind="ok">{t('home.note_ok')}</Status>}
+      {marks.question && <Status kind="ask" className="!whitespace-normal">{t('home.note_supply')}</Status>}
+      {marks.priceUnchecked && (
+        <span className="inline-flex items-center gap-1.5 text-[0.82rem] text-slate"><StatusIcon kind="unchecked" className="size-3.5" />{t('home.note_no_price')}</span>
       )}
-      {marks.question && <span>{t('home.note_supply')}</span>}
-      {marks.priceUnchecked && <span><Highlight hue="pink" key="pk">{t('home.note_no_price')}</Highlight></span>}
       {children}
     </div>
   );

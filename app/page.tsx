@@ -2,245 +2,221 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
+import { ArrowRight, BadgeCheck, CalendarClock, FileText, Languages, Lock, Printer, ScanSearch, SquarePen, Volume2 } from 'lucide-react';
 import manifest from '@/data/seed/manifest.json';
+import evalReport from '@/reports/eval/latest.json';
 import { analyze } from '@/lib/engine';
-import type { AnalysisResult } from '@/lib/engine/types';
 import { applyConfirmations } from '@/lib/confirm/apply';
 import { formatDate, formatMoney } from '@/lib/i18n';
-import { SAMPLE_CONTEXT, SAMPLE_META, sampleDraft } from '@/lib/samples';
+import { buildLetter } from '@/lib/letter';
+import { SAMPLE_CONTEXT, sampleDraft } from '@/lib/samples';
 import type { Bill } from '@/lib/schema/bill';
-import { lineProduct, marksFor } from '@/lib/ui/marks';
-import { LineNotes } from '@/components/line-notes';
 import { useSnapshot } from '@/lib/ui/analysis';
 import { UNKNOWN_CONTEXT, useT, useWorksheet } from '@/lib/ui/store';
-import { Arrow, Circled, Highlight, Tick } from '@/components/marks';
+import { DEMO_LINE, HeroScene, LineAnatomy, LiveTable, Reveal } from '@/components/landing';
+import { Status, WRAP } from '@/components/ui';
 
 const MRF_DATE = manifest.sources.find((s) => s.family === 'HOSPITAL_MRF')?.effective_start ?? null;
 const CTX = { ...UNKNOWN_CONTEXT, ...SAMPLE_CONTEXT.A };
-const DEMO_LINE = 'L3';
-export default function Home() {
-  const t = useT();
-  return (
-    <div className="grid gap-8 sm:gap-10">
-      <SampleSheet />
-      <section aria-labelledby="home-how" className="sheet px-5 py-8 sm:px-10 sm:py-10">
-        <h2 id="home-how" className="sr-only">{t('home.back_label')}</h2>
-        <div className="grid gap-10 md:grid-cols-2 md:gap-14">
-          <div>
-            <h3 className="display text-2xl sm:text-[1.9rem] leading-tight">{t('home.how_title')}</h3>
-            <ol className="mt-5 grid gap-4">
-              {(['home.how_1', 'home.how_2', 'home.how_3', 'home.how_4'] as const).map((k, i) => (
-                <li key={k} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 max-w-[62ch]">
-                  <span className="pen text-2xl leading-none pt-0.5" aria-hidden="true">{i + 1}</span>
-                  <span>{t(k)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h3 className="display text-2xl sm:text-[1.9rem] leading-tight">{t('home.limits_title')}</h3>
-            <ul className="mt-5 grid gap-4 max-w-[62ch]">
-              {(['home.limit_1', 'home.limit_2', 'home.limit_3', 'home.limit_4'] as const).map((k) => (
-                <li key={k} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
-                  <svg viewBox="0 0 24 24" className="size-5 mt-1" aria-hidden="true"><path className="pen-stroke" d="M5 12.5 C9 12 14 11.6 19 12" /></svg>
-                  <span>{t(k)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6"><Link className="link" href="/about-the-data">{t('home.about_link')}</Link></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
+const CHECK_GROUPS = [
+  { key: 'land.group_bill', rules: ['R4', 'R1', 'R8', 'R10'] },
+  { key: 'land.group_hospital', rules: ['R5', 'R6', 'R7'] },
+  { key: 'land.group_medicare', rules: ['R2', 'R3', 'R9'] },
+] as const;
+/** Checks whose reference file is not in this build (AMA licence gate); shown honestly as unavailable. */
+const NOT_LOADED = new Set(['R3', 'R9']);
 
-/** Sample bill A as a statement sheet, marked up by the real engine running in this tab. */
-function SampleSheet() {
+export default function Home() {
   const t = useT();
   const { state, dispatch } = useWorksheet();
   const router = useRouter();
   const locale = state.locale;
   const snapshot = useSnapshot();
-  const openSample = () => {
-    dispatch({ type: 'load', source: { kind: 'sample', id: 'A' }, bill: sampleDraft('A'), context: CTX });
-    router.push('/confirm');
-  };
   const draft = useMemo(() => sampleDraft('A'), []);
-  const printedQty = draft.lines.find((l) => l.id === DEMO_LINE)?.quantity ?? '1';
-  const [qty, setQty] = useState(Number(printedQty));
-
+  const [qty, setQty] = useState(Number(draft.lines.find((l) => l.id === DEMO_LINE)?.quantity ?? '1'));
   const bill: Bill = useMemo(() => {
     const lines = draft.lines.map((l) => (l.id === DEMO_LINE ? { ...l, quantity: String(qty) } : l));
     return applyConfirmations({ ...draft, lines }, CTX);
   }, [draft, qty]);
   const result = useMemo(() => (snapshot ? analyze(bill, snapshot) : null), [bill, snapshot]);
+  const letter = useMemo(() => (result ? buildLetter(bill, result, locale) : ''), [bill, result, locale]);
   const headline = result?.headline.amount_cents ?? null;
-  const total = bill.totals.total_charges_cents;
+  const openSample = () => {
+    dispatch({ type: 'load', source: { kind: 'sample', id: 'A' }, bill: sampleDraft('A'), context: CTX });
+    router.push('/confirm');
+  };
+
+  const actions = (dark = false) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <button type="button" className={`btn btn-lg ${dark ? 'bg-white text-teal-ink hover:bg-sage' : 'btn-primary'}`} onClick={openSample}>
+        {t('home.open_sample')}<ArrowRight aria-hidden="true" />
+      </button>
+      <Link href="/upload#document" className={`btn btn-lg ${dark ? 'text-white border-white/35 hover:border-white' : 'btn-secondary'}`}>{t('land.cta_own')}</Link>
+    </div>
+  );
 
   return (
-    <section aria-labelledby="home-title" className="sheet overflow-hidden">
-      <div className="px-5 pt-7 sm:px-10 sm:pt-10">
-        <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12 items-start">
-          <div>
-            <h1 id="home-title" className="display text-display max-w-[17ch]">{t('home.title')}</h1>
-            <button type="button" className="btn btn-primary w-full sm:w-auto text-lg mt-6 lg:hidden" onClick={openSample}>{t('home.open_sample')}</button>
-            <p className="mt-5 text-lg max-w-[60ch]">{t('home.lede')}</p>
+    <>
+      {/* 1 · Purpose */}
+      <section aria-labelledby="home-title" className="relative overflow-hidden grain">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_78%_38%,#ffffff_0%,rgb(255_255_255/0)_70%),linear-gradient(180deg,#f8f7f4_0%,#f1efea_100%)]" />
+        <div className={`${WRAP} grid gap-10 lg:gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center pt-10 sm:pt-16 lg:pt-20 pb-16 lg:pb-24 lg:min-h-[calc(100dvh-4.5rem)]`}>
+          <div className="max-w-[40rem]">
+            <h1 id="home-title" className="serif text-hero">{t('land.hero_title')}</h1>
+            <p className="mt-6 text-[1.075rem] sm:text-[1.15rem] leading-relaxed text-slate max-w-[52ch]">{t('land.hero_lede')}</p>
+            <div className="mt-8">{actions()}</div>
+            <ul aria-label={t('land.trust_label')} className="mt-10 grid gap-3 text-[0.92rem] text-slate sm:grid-cols-3 sm:gap-5 max-w-[42rem]">
+              <li className="flex gap-2.5"><Lock aria-hidden="true" className="size-4 mt-1 flex-none text-teal" />{t('land.trust_local')}</li>
+              <li className="flex gap-2.5"><ScanSearch aria-hidden="true" className="size-4 mt-1 flex-none text-teal" />{t('land.trust_source')}</li>
+              <li className="flex gap-2.5"><Languages aria-hidden="true" className="size-4 mt-1 flex-none text-teal" />{t('land.trust_lang')}</li>
+            </ul>
           </div>
-          <div className="grid gap-3">
-          <dl aria-label={t('home.box_label')} className="border-2 border-ink text-[0.95rem]">
-            {([
-              ['home.box_sample', t('home.box_sample_value')],
-              ['home.box_hospital', SAMPLE_META.A.hospital_name],
-              ['home.box_visit', formatDate(CTX.service_from, locale)],
-              ['home.box_prices', t('home.box_prices_value', { date: MRF_DATE })],
-            ] as const).map(([k, v], i) => (
-              <div key={k} className={`grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-3 px-3 py-2 ${i > 0 ? 'border-t border-ink' : ''}`}>
-                <dt className="text-graphite">{t(k)}</dt>
-                <dd className="font-bold [overflow-wrap:anywhere]">{v}</dd>
-              </div>
+          <HeroScene bill={bill} result={result} />
+        </div>
+      </section>
+
+      {/* 2 · The problem */}
+      <section aria-labelledby="problem-h" className={`${WRAP} py-20 sm:py-28 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 items-center`}>
+        <Reveal>
+          <h2 id="problem-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em]">{t('land.problem_title')}</h2>
+          <p className="mt-6 text-[1.075rem] leading-relaxed text-slate max-w-[52ch]">{t('land.problem_body')}</p>
+        </Reveal>
+        <Reveal delay={0.08}><LineAnatomy bill={bill} /></Reveal>
+      </section>
+
+      {/* 3 · How it helps */}
+      <section aria-labelledby="how-h" className="border-y border-line bg-surface">
+        <div className={`${WRAP} py-20 sm:py-24`}>
+          <Reveal><h2 id="how-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em] max-w-[22ch]">{t('land.how_title')}</h2></Reveal>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {([1, 2, 3, 4] as const).map((n, i) => (
+              <li key={n}>
+                <Reveal delay={i * 0.06} className="grid gap-3">
+                  <span className="flex items-center gap-3" aria-hidden="true">
+                    <span className="grid place-items-center size-10 rounded-full bg-sage text-teal num font-semibold">{n}</span>
+                    {n < 4 && <span className="hidden lg:block flex-1 h-px bg-line-strong" />}
+                  </span>
+                  <h3 className="text-card font-semibold">{t(`land.step_${n}`)}</h3>
+                  <p className="text-[0.95rem] text-slate max-w-[34ch]">{t(`home.how_${n}`)}</p>
+                </Reveal>
+              </li>
             ))}
-          </dl>
-          <button type="button" className="btn btn-primary w-full text-lg hidden lg:inline-flex" onClick={openSample}>{t('home.open_sample')}</button>
+          </ol>
+        </div>
+      </section>
+
+      {/* 4 · The product, live */}
+      <section aria-labelledby="demo-h" className={`${WRAP} py-20 sm:py-28`}>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <Reveal className="max-w-[44rem]">
+            <h2 id="demo-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em]">{t('land.demo_title')}</h2>
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate max-w-[60ch]">{t('land.demo_body')}</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="surface-raised px-6 py-5 min-w-[16rem]">
+              <p aria-live="polite" aria-atomic="true">
+                <span className="block text-[0.85rem] font-medium text-slate">{t('home.ask_total')}</span>
+                {headline === null ? <span className="block mt-1 text-slate">{t('home.checking')}</span>
+                  : <span key={headline} className={`value-change block mt-1 num text-metric font-medium ${headline > 0 ? 'text-amber' : 'text-emerald'}`}>{formatMoney(headline, locale)}</span>}
+              </p>
+              <p className="mt-2 text-[0.8rem] text-slate max-w-[30ch]">{t('home.ask_total_note')}</p>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={0.1} className="mt-10"><LiveTable bill={bill} result={result} qty={qty} setQty={setQty} /></Reveal>
+        <p className="mt-3 text-[0.8rem] text-slate">{t('home.lines_caption')}</p>
+      </section>
+
+      {/* 5 · What it checks */}
+      <section aria-labelledby="checks-h" className="bg-stone/55 border-y border-line">
+        <div className={`${WRAP} py-20 sm:py-24 grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
+          <Reveal className="lg:sticky lg:top-28 self-start">
+            <h2 id="checks-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em]">{t('land.checks_title')}</h2>
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate max-w-[48ch]">{t('land.checks_body')}</p>
+          </Reveal>
+          <div className="grid gap-10">
+            {CHECK_GROUPS.map((g, gi) => (
+              <Reveal key={g.key} delay={gi * 0.05}>
+                <h3 className="text-[0.85rem] font-semibold text-teal">{t(g.key)}</h3>
+                <ul className="mt-3 surface divide-y divide-line">
+                  {g.rules.map((r) => (
+                    <li key={r} className="px-5 py-4 grid gap-1.5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+                      <p className="font-semibold">{t(`rule.${r}`)}</p>
+                      <div className="grid gap-2 justify-items-start">
+                        <p className="text-[0.95rem] text-slate">{t(`cap.${r}`)}</p>
+                        {NOT_LOADED.has(r) && <Status kind="unchecked">{t('land.not_loaded')}</Status>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
           </div>
         </div>
+      </section>
 
-        <ul aria-label={t('home.key_label')} className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-bold">
-          <li><span className="hl hl-yellow">{t('home.key_ask')}</span></li>
-          <li><span className="hl hl-green">{t('home.key_ok')}</span></li>
-          <li><span className="hl hl-pink">{t('home.key_unchecked')}</span></li>
-          <li className="sm:ml-auto font-normal text-graphite">{t('home.lines_caption')}</li>
-        </ul>
-
-        <LineTable bill={bill} result={result} qty={qty} setQty={setQty} />
-
-        <div className="mt-6 mb-9 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-          <p className="text-[0.95rem] text-graphite max-w-[52ch] order-2 sm:order-1">{t('home.ask_total_note')}</p>
-          <div className="order-1 sm:order-2 grid justify-items-start sm:justify-items-end gap-1">
-            <p className="print text-[0.95rem]"><span className="text-graphite">{t('totals.total_charges_cents')}</span> <span className="ml-3">{total !== null ? formatMoney(total, locale) : '—'}</span></p>
-            <p aria-live="polite" aria-atomic="true" className="flex flex-wrap items-baseline gap-x-4">
-              <span className="font-bold">{t('home.ask_total')}</span>
-              {headline === null ? (
-                <span className="pen text-2xl">{t('home.checking')}</span>
-              ) : (
-                <Circled key={headline} delay={700} className="pen text-[2.6rem] sm:text-5xl leading-none">{formatMoney(headline, locale)}</Circled>
-              )}
-            </p>
-          </div>
+      {/* 6 · Credibility and transparency */}
+      <section aria-labelledby="trust-h" className={`${WRAP} py-20 sm:py-28`}>
+        <Reveal><h2 id="trust-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em] max-w-[20ch]">{t('land.trust_title')}</h2></Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <Reveal className="surface-raised p-6 sm:p-7 grid content-start gap-4">
+            <CalendarClock aria-hidden="true" className="size-6 text-teal" />
+            <h3 className="text-card font-semibold">{t('land.src_title')}</h3>
+            <ul className="grid gap-3 text-[0.95rem] text-slate">
+              <li>{t('land.src_hospital', { date: MRF_DATE ? formatDate(MRF_DATE, locale) : '—' })}</li>
+              <li>{t('land.src_cms')}</li>
+            </ul>
+            <Link className="link text-[0.95rem] justify-self-start" href="/about-the-data">{t('home.about_link')}</Link>
+          </Reveal>
+          <Reveal delay={0.05} className="surface-raised p-6 sm:p-7 grid content-start gap-4">
+            <BadgeCheck aria-hidden="true" className="size-6 text-teal" />
+            <h3 className="text-card font-semibold">{t('land.eval_title')}</h3>
+            <p><span className="num text-metric font-medium tracking-[-0.03em]">{evalReport.passed}/{evalReport.cases}</span> <span className="text-[0.9rem] text-slate">{t('land.eval_metric')}</span></p>
+            <p className="text-[0.95rem] text-slate">{t('land.eval_body', { passed: evalReport.passed, cases: evalReport.cases, fp: evalReport.totals.fp, abstain: evalReport.totals.abstain_hit, abstain_total: evalReport.totals.abstain_expected })}</p>
+          </Reveal>
+          <Reveal delay={0.1} className="surface-raised p-6 sm:p-7 grid content-start gap-4">
+            <FileText aria-hidden="true" className="size-6 text-teal" />
+            <h3 className="text-card font-semibold">{t('home.limits_title')}</h3>
+            <ul className="grid gap-3 text-[0.95rem] text-slate">
+              {([1, 2, 3, 4] as const).map((n) => <li key={n}>{t(`home.limit_${n}`)}</li>)}
+            </ul>
+          </Reveal>
         </div>
-      </div>
+      </section>
 
-      <Stub onOpen={openSample} />
-    </section>
-  );
-}
-
-function LineTable({ bill, result, qty, setQty }: { bill: Bill; result: AnalysisResult | null; qty: number; setQty: (n: number) => void }) {
-  const t = useT();
-  const { state } = useWorksheet();
-  const m = (c: number | null) => (c === null ? '—' : formatMoney(c, state.locale).replace('$', ''));
-  const cols = 'sm:grid-cols-[2.25rem_5.75rem_minmax(0,1fr)_2.5rem_6rem_6.5rem] lg:grid-cols-[2.5rem_6rem_minmax(0,1fr)_3rem_6.5rem_7rem_17rem]';
-  return (
-    <div className="mt-4">
-      <div aria-hidden="true" className={`hidden sm:grid ${cols} gap-x-3 border-b-2 border-ink pb-1.5 text-[0.8rem] font-bold text-graphite`}>
-        <span>{t('home.col_line')}</span><span>{t('field.code')}</span><span>{t('field.description')}</span>
-        <span className="text-right">{t('field.quantity')}</span><span className="text-right">{t('field.unit_price')}</span><span className="text-right">{t('field.amount')}</span>
-        <span className="hidden lg:block pl-4">{t('home.col_notes')}</span>
-      </div>
-      <ol aria-label={t('home.lines_label')}>
-        {bill.lines.map((l, i) => {
-          const mk = result ? marksFor(result, l) : null;
-          const ask = mk?.arithmetic === 'ask';
-          const n = i + 1;
-          const product = lineProduct(l);
-          return (
-            <li key={l.id} className={`grid grid-cols-[2rem_minmax(0,1fr)_auto] ${cols} gap-x-3 gap-y-1 py-3 border-b border-rule items-baseline print`}>
-              <span className="text-graphite row-span-2 sm:row-span-1">{n}</span>
-              <span className="col-start-2 row-start-2 sm:col-start-auto sm:row-start-auto text-[0.9rem] whitespace-nowrap">
-                {mk?.priceUnchecked
-                  ? <Highlight hue="pink" delay={250 + i * 70} key={`p-${l.id}`}>{l.code ?? t('home.no_code')}</Highlight>
-                  : (l.code ?? '')}
-                <span className="sr-only">{mk?.priceUnchecked ? `, ${t('home.key_unchecked')}` : ''}</span>
-              </span>
-              <span className="col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto font-sans font-bold [overflow-wrap:anywhere]">
-                {mk?.question ? <Highlight delay={500} key="q">{l.description}</Highlight> : l.description}
-                {mk?.question && <span className="sr-only">, {t('home.key_ask')}</span>}
-              </span>
-              <span className="col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto text-right whitespace-nowrap">
-                <span className="sm:hidden text-graphite">{t('field.quantity')} </span>
-                {ask ? <Circled delay={450} key={`c-${qty}`}>{l.quantity}</Circled> : l.quantity}
-              </span>
-              <span className="hidden sm:block text-right">{m(l.unit_price_cents)}</span>
-              <span className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto text-right">
-                {mk?.arithmetic === 'ask' && <Highlight delay={300} key={`a-${qty}`}>{m(l.amount_cents)}</Highlight>}
-                {mk?.arithmetic === 'ok' && <Highlight hue="green" delay={200 + i * 70} key={`o-${l.id}-${qty}`}>{m(l.amount_cents)}</Highlight>}
-                {!mk?.arithmetic && m(l.amount_cents)}
-                <span className="sr-only">{ask ? `, ${t('home.key_ask')}` : mk?.arithmetic === 'ok' ? `, ${t('home.key_ok')}` : ''}</span>
-              </span>
-              <div className="col-span-2 col-start-2 row-start-3 sm:row-start-auto sm:col-span-5 lg:col-span-1 lg:col-start-auto lg:pl-4 font-sans">
-                {l.id === DEMO_LINE && mk && (
-                  <div className="pen text-[1.15rem] grid gap-1 pt-1 sm:pl-[5.25rem] lg:pl-0 lg:pt-0">
-                    <span className="flex items-center gap-1"><Arrow className="hidden lg:block w-8 h-5 -ml-1" delay={900} />{l.quantity} × {m(l.unit_price_cents)} = {m(product)}</span>
-                    {ask ? (
-                      <>
-                        <span>{t('home.note_printed', { amount: l.amount_cents })}</span>
-                        <span className="font-bold"><Highlight key={`n-${qty}`} delay={1100}>{t('home.note_ask', { amount: result!.headline.amount_cents })}</Highlight></span>
-                      </>
-                    ) : (
-                      <span className="flex items-center gap-1"><Tick className="size-5" /> {t('home.note_ok')}</span>
-                    )}
-                    {mk.priceUnchecked && <span className="text-[1.05rem]"><span className="hl hl-pink">{t('home.note_no_price')}</span></span>}
-                    <QtyStepper n={n} qty={qty} setQty={setQty} />
-                  </div>
-                )}
-                {l.id !== DEMO_LINE && mk && (
-                  <div className="pt-1 sm:pl-[5.25rem] lg:pl-0 lg:pt-0"><LineNotes line={l} marks={mk} redraw={l.id} okOnWide /></div>
-                )}
+      {/* 7 · Practical value: the letter */}
+      <section aria-labelledby="letter-h" className="bg-surface border-y border-line overflow-hidden">
+        <div className={`${WRAP} py-20 sm:py-28 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 items-center`}>
+          <Reveal>
+            <h2 id="letter-h" className="serif text-[2.25rem] sm:text-[3rem] leading-[1.04] tracking-[-0.015em]">{t('land.letter_title')}</h2>
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate max-w-[50ch]">{t('land.letter_body')}</p>
+            <ul className="mt-8 grid gap-4">
+              {[{ I: SquarePen, k: 'land.lp_1' }, { I: Printer, k: 'land.lp_2' }, { I: Volume2, k: 'land.lp_3' }].map(({ I, k }) => (
+                <li key={k} className="flex items-center gap-3"><span className="grid place-items-center size-9 rounded-[10px] bg-sage text-teal"><I aria-hidden="true" className="size-4.5" /></span>{t(k)}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <figure className="relative">
+              <div className="surface-editorial !rounded-[16px] px-7 sm:px-10 pt-8 sm:pt-10 h-[30rem] sm:h-[34rem] overflow-hidden rotate-[0.6deg] shadow-[var(--shadow-floating)] [mask-image:linear-gradient(180deg,#000_70%,transparent)]">
+                <p className="whitespace-pre-wrap text-[0.86rem] sm:text-[0.92rem] leading-[1.65] text-charcoal/90">{letter}</p>
               </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  );
-}
-
-function QtyStepper({ n, qty, setQty }: { n: number; qty: number; setQty: (n: number) => void }) {
-  const t = useT();
-  const btn = 'inline-grid place-items-center size-10 rounded-[3px] border-2 border-pen bg-white cursor-pointer hover:bg-pen-soft disabled:opacity-40 disabled:cursor-not-allowed';
-  return (
-    <span role="group" aria-label={t('home.try')} className="mt-2 grid grid-cols-[auto_auto_auto_1fr] items-center gap-2 font-sans text-[0.95rem]">
-      <span className="pen text-[1.05rem] col-span-4" aria-hidden="true">{t('home.try')}</span>
-      <button type="button" className={btn} aria-label={t('home.qty_less', { n })} disabled={qty <= 1} onClick={() => setQty(qty - 1)}>
-        <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true"><path className="pen-stroke" d="M4 10.5 C8 10 12 9.8 16 10" /></svg>
-      </button>
-      <output aria-live="polite" className="print text-xl min-w-6 text-center text-ink">{qty}</output>
-      <button type="button" className={btn} aria-label={t('home.qty_more', { n })} disabled={qty >= 9} onClick={() => setQty(qty + 1)}>
-        <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true"><path className="pen-stroke" d="M4 10.5 C8 10 12 9.8 16 10 M10.2 4 C10 8 9.9 12 10 16" /></svg>
-      </button>
-    </span>
-  );
-}
-
-/** The remittance stub: the tear-off at the foot of a bill, here holding the way in instead of a payment. */
-function Stub({ onOpen }: { onOpen: () => void }) {
-  const t = useT();
-  return (
-    <div className="relative bg-stub stub-notch">
-      <div className="perforation" aria-hidden="true" />
-      <div className="px-5 py-8 sm:px-10 sm:py-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
-        <div>
-          <h2 className="display text-[1.75rem] sm:text-[2.35rem] leading-[1.02] max-w-[24ch]">{t('home.stub_title')}</h2>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" className="btn btn-primary text-lg px-6" onClick={onOpen}>{t('home.open_sample')}</button>
-            <Link href="/upload#document" className="btn btn-secondary text-lg px-6">{t('home.cta_document')}</Link>
-          </div>
+              <figcaption className="mt-4 text-[0.8rem] text-slate">{t('land.letter_caption')}</figcaption>
+            </figure>
+          </Reveal>
         </div>
-        <div className="grid gap-2 text-[0.95rem] max-w-[52ch]">
-          <p>{t('home.stub_note')} <Link className="link" href="/upload#samples">{t('home.more_samples')}</Link></p>
-          <p className="font-bold">{t('home.privacy')}</p>
-        </div>
-      </div>
-    </div>
+      </section>
+
+      {/* 8 · Call to action */}
+      <section aria-labelledby="final-h" className={`${WRAP} py-16 sm:py-24`}>
+        <Reveal className="relative overflow-hidden rounded-[22px] bg-teal-ink text-white px-6 py-14 sm:px-14 sm:py-20 grain">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_85%_10%,rgb(40_103_93/0.9),rgb(18_58_52/0)_70%)]" />
+          <h2 id="final-h" className="serif text-[2.25rem] sm:text-[3.4rem] leading-[1.03] tracking-[-0.015em] max-w-[20ch]">{t('land.final_title')}</h2>
+          <p className="mt-5 text-[1.02rem] text-white/75 max-w-[54ch]">{t('home.privacy')}</p>
+          <div className="mt-9">{actions(true)}</div>
+          <p className="mt-6 text-[0.9rem]"><Link className="text-white/85 underline underline-offset-4 decoration-white/40 hover:decoration-white" href="/upload#samples">{t('home.more_samples')}</Link></p>
+        </Reveal>
+      </section>
+    </>
   );
 }
