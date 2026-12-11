@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "data/samples/**"
+    ],
     "ignoreValues": [
       {
         "rule": "low-contrast",
