@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useMemo } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useMemo, useRef } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import type { AnalysisResult, Unchecked } from '@/lib/engine/types';
 import type { Bill } from '@/lib/schema/bill';
 import { formatMoney, formatValue } from '@/lib/i18n';
@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/empty';
 import { Citation, FindingCard, isBenchmark, lineNumber } from '@/components/finding';
 import { MoneyInput, QtyInput } from '@/components/fields';
 import { LineNotes } from '@/components/line-notes';
+import { Odometer, flow } from '@/components/fx';
 import { DisclosureSummary, SectionTitle, Status, StatusIcon, WRAP } from '@/components/ui';
 
 export default function ResultsPage() {
@@ -41,13 +42,20 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
   const benchList = questions.length ? bench : rest;
   const h = r.headline.amount_cents;
   const okLines = bill.lines.filter((l) => marksFor(r, l).arithmetic === 'ok').length;
+  const amountRef = useRef<HTMLParagraphElement>(null);
+  const prevH = useRef(h);
+  /* When an edit on this page changes the amount, show it travelling from the field you edited. */
+  useEffect(() => {
+    if (prevH.current !== h) flow(document.activeElement, amountRef.current);
+    prevH.current = h;
+  }, [h]);
 
   return (
     <div className={`${WRAP} pb-28 lg:pb-0`}>
       <header className="pt-8 sm:pt-12 pb-8 max-w-[50rem]">
-        <p className="text-sm font-medium text-teal">{t('app.step', { n: 3 })}</p>
+        <p className="sr-only">{t('app.step', { n: 3 })}</p>
         <div aria-live="polite" aria-atomic="true">
-          <h1 id="headline" className="serif text-page mt-2">{h > 0 ? t('results.headline_amount', { amount: h, count: r.headline.line_ids.length })
+          <h1 id="headline" className="serif text-page">{h > 0 ? t('results.headline_amount', { amount: h, count: r.headline.line_ids.length })
             : r.findings.length > 0 ? t('results.headline_questions', { count: r.findings.length }) : t('results.headline_none')}</h1>
         </div>
         <p className="mt-3 text-[1.0625rem] text-slate max-w-[62ch]">{h > 0 ? t('results.headline_note') : t('results.headline_zero_note')}</p>
@@ -90,7 +98,7 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
           <div className="flex items-center justify-between gap-4 lg:block">
             <div>
               <p className="text-[0.78rem] lg:text-[0.85rem] font-medium text-slate">{t('home.ask_total')}</p>
-              <p key={h} className={`value-change num font-medium tracking-[-0.03em] leading-none mt-1 text-[1.6rem] lg:text-metric ${h > 0 ? 'text-amber' : 'text-emerald'}`}>{formatMoney(h, state.locale)}</p>
+              <p ref={amountRef} className={`num font-semibold tracking-[-0.03em] leading-none mt-1 text-[1.6rem] lg:text-metric transition-colors duration-500 ${h > 0 ? 'text-amber' : 'text-emerald'}`}><Odometer value={formatMoney(h, state.locale)} /></p>
               <p className="hidden lg:block mt-2 text-[0.8rem] text-slate">{t('home.ask_total_note')}</p>
             </div>
             <dl className="hidden lg:grid gap-2.5 mt-6 pt-5 border-t border-line text-[0.92rem]">
@@ -99,7 +107,7 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
               ))}
             </dl>
             <div className="lg:mt-6 grid gap-2">
-              <Link className="btn btn-primary lg:w-full" href="/letter">{t('results.to_letter')}<ArrowRight aria-hidden="true" /></Link>
+              <Link data-magnetic className="btn btn-primary lg:w-full" href="/letter">{t('results.to_letter')}</Link>
               <Link className="hidden lg:inline-flex btn btn-secondary w-full" href="/confirm"><ArrowLeft aria-hidden="true" />{t('results.back_confirm')}</Link>
             </div>
           </div>
@@ -209,7 +217,7 @@ function Declined({ bill, r }: { bill: Bill; r: AnalysisResult }) {
                   <details className="mt-2 text-[0.9rem]">
                     <DisclosureSummary className="text-teal font-semibold max-w-max pr-2">{t('results.context_values')}</DisclosureSummary>
                     <div className="mt-2 grid gap-3 rounded-[12px] bg-porcelain border border-line p-4">
-                      <p className="num">{ctx.context.map((v) => `${t(v.label)}: ${formatValue(v, state.locale)}`).join(' · ')}</p>
+                      <p className="num">{ctx.context.map((v) => `${t(v.label)}: ${formatValue(v, state.locale)}`).join('; ')}</p>
                       {ctx.citation && <Citation c={ctx.citation} />}
                     </div>
                   </details>

@@ -24,14 +24,17 @@ function lineRef(bill: Bill, f: Finding, locale: Locale): string {
     const l = bill.lines.find((x) => x.id === id);
     if (!l) return id;
     const n = bill.lines.indexOf(l) + 1;
-    return t(locale, 'letter.line_ref', { n, date: l.service_date, code: l.code ?? '—', description: l.description, amount: l.amount_cents });
+    const p = { n, date: l.service_date, description: l.description, amount: l.amount_cents };
+    return l.code ? t(locale, 'letter.line_ref', { ...p, code: l.code }) : t(locale, 'letter.line_ref_nocode', p);
   }).join('; ');
 }
 
 function sourceRef(f: Finding, locale: Locale): string | null {
   const c = f.receipt.reference;
   if (!c) return null;
-  return t(locale, 'letter.source', { title: c.title, publisher: c.publisher, version: c.version ?? '—', date: c.effective_start ?? null, url: c.url ?? '' });
+  // Reference titles and versions come from the source files verbatim; tidy their punctuation for a letter.
+  const p = { title: c.title.trim().replace(/[.;,]+$/, ''), publisher: c.publisher, date: c.effective_start ?? null, url: c.url ?? '' };
+  return c.version ? t(locale, 'letter.source', { ...p, version: c.version.replace(/\s*·\s*/g, ', ') }) : t(locale, 'letter.source_nover', p);
 }
 
 export function buildLetter(bill: Bill, r: AnalysisResult, locale: Locale): string {

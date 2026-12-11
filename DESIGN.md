@@ -21,16 +21,16 @@ colors:
   line: "#dedfda"
   line-strong: "#c9cbc4"
 typography:
-  hero: { fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif", fontSize: "clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem)", fontWeight: 400, lineHeight: 0.98, letterSpacing: "-0.02em" }
-  page: { fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif", fontSize: "clamp(2rem, 1.55rem + 1.5vw, 2.75rem)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.012em" }
-  chapter: { fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif", fontSize: "3rem", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.015em" }
-  section: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "1.5rem", fontWeight: 600, lineHeight: 1.25, letterSpacing: "-0.015em" }
-  card: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "1.125rem", fontWeight: 600, lineHeight: 1.35 }
-  metric: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem)", fontWeight: 500, lineHeight: 1, letterSpacing: "-0.03em", fontFeature: "'tnum', 'lnum'" }
-  lede: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "1.0625rem", fontWeight: 400, lineHeight: 1.6 }
-  body: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "1rem", fontWeight: 400, lineHeight: 1.6 }
-  label: { fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: "0.8rem", fontWeight: 500, lineHeight: 1.3 }
-  mono: { fontFamily: "Geist Mono, ui-monospace, SF Mono, monospace", fontSize: "0.92em", fontWeight: 400, letterSpacing: "-0.01em", fontFeature: "'tnum'" }
+  hero: { fontFamily: "Besley, Iowan Old Style, Georgia, serif", fontSize: "clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem)", fontWeight: 400, lineHeight: 0.98, letterSpacing: "-0.02em" }
+  page: { fontFamily: "Besley, Iowan Old Style, Georgia, serif", fontSize: "clamp(2rem, 1.55rem + 1.5vw, 2.75rem)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.012em" }
+  chapter: { fontFamily: "Besley, Iowan Old Style, Georgia, serif", fontSize: "3rem", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.015em" }
+  section: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "1.5rem", fontWeight: 600, lineHeight: 1.25, letterSpacing: "-0.015em" }
+  card: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "1.125rem", fontWeight: 600, lineHeight: 1.35 }
+  metric: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem)", fontWeight: 500, lineHeight: 1, letterSpacing: "-0.03em", fontFeature: "'tnum', 'lnum'" }
+  lede: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "1.0625rem", fontWeight: 400, lineHeight: 1.6 }
+  body: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "1rem", fontWeight: 400, lineHeight: 1.6 }
+  label: { fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif", fontSize: "0.8rem", fontWeight: 500, lineHeight: 1.3 }
+  mono: { fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, SF Mono, monospace", fontSize: "0.92em", fontWeight: 400, letterSpacing: "-0.01em", fontFeature: "'tnum'" }
 rounded:
   control: "10px"
   inset: "12px"
@@ -78,7 +78,7 @@ Status is clinical and constant across every surface: emerald means the arithmet
 **Key Characteristics:**
 - Porcelain ground, white raised surfaces, hairline borders and soft ambient shadows.
 - One action colour (teal); status colours never double as decoration.
-- Serif for titles only; Geist for reading; tabular numerals for every figure.
+- Serif for titles only; Atkinson Hyperlegible for reading; tabular numerals for every figure.
 - Motion is brief, eased out, and disappears under reduced motion.
 - Print shows only the letter.
 
@@ -109,9 +109,9 @@ A warm-neutral clinical palette with a single teal accent and four fixed status 
 **The One Teal Rule.** Teal marks action, place and the person's own edits. It is never used for status, and amber is never used for action.
 
 ## Typography
-**Display Font:** Instrument Serif (fallback Iowan Old Style, Georgia), weight 400 only, for h1s and landing chapter titles.
-**Body Font:** Geist (fallback system sans), 400 to 600, for everything read, entered or compared.
-**Mono Font:** Geist Mono, for billing codes and the anatomy of a bill line.
+**Display Font:** Besley (fallback Iowan Old Style, Georgia), a Clarendon with the weight of an old printed form, at 500 for h1s and landing chapter titles, tracked -0.02 to -0.028em.
+**Body Font:** Atkinson Hyperlegible Next (fallback system sans), 400 to 700, for everything read, entered or compared. The Braille Institute drew it for low-vision readers; its distinct 0, O, 1, l and I matter on a bill.
+**Mono Font:** Atkinson Hyperlegible Mono, for billing codes only (J0780), where 0 and O must differ.
 
 ### Hierarchy
 - **Hero** (400, clamp 2.75 to 6.5rem, 0.98, -0.02em): the landing h1 only.
@@ -156,7 +156,11 @@ Gently rounded and consistent: controls 10px, inset panels and segmented tracks 
 ### Do:
 - **Do** pair every status colour with its word and icon through `Status` / `StatusIcon`.
 - **Do** keep interactive targets at 44px or more (`min-h-11`, `.btn` 48px, steppers `size-11`).
-- **Do** keep motion between 120 and 300ms for interface feedback, eased with cubic-bezier(0.25, 1, 0.5, 1), and gate it behind `prefers-reduced-motion`.
+- **Do** keep motion between 80 and 300ms for interface feedback (press 80ms, hover 180 to 260ms), eased with cubic-bezier(0.25, 1, 0.5, 1) or the small-overshoot spring cubic-bezier(0.2, 0.9, 0.3, 1.25), and gate it behind `prefers-reduced-motion`.
+- **Do** make controls physical: buttons have a lit top edge, a contact shadow, a sheen that follows the pointer (`--mx/--my` from `PointerFX`), a 1px hover lift and a .97 press. `[data-magnetic]` leans a primary action toward the pointer; `[data-tilt]` leans a clickable card.
+- **Do** show change travelling: `flow(from, to)` sends particles from the control you changed to the figure it changed, and `Odometer` rolls the digits. Both are decorative, aria-hidden and off under reduced motion.
+- **Do** keep the one orchestrated entrance on the landing hero (bill lands, reading line passes, highlighter marks line 3, conclusions arrive) and no scroll-reveal fades on sections.
+- **Don't** add fade-and-rise reveals per section, trailing arrows on buttons, eyebrow labels above titles or middle-dot meta strings. See docs/design/ai-tells-visual.md and ai-tells-writing.md.
 - **Do** show comparisons as horizontal bars with the dollar figures written beside them.
 - **Do** ship every string in English and Spanish through `t()`.
 - **Do** mark everything except the letter `no-print`; the letter prints plain at 10.5pt.

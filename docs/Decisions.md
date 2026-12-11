@@ -93,3 +93,11 @@ R3/R9 shown on the landing as "Not available in this version" (AMA licence), nev
 comparison bars for price benchmarks (never colour alone). Astryx runtime removed (theme `bill`, packages); the
 `astryx` CLI notes in CLAUDE.md now describe an unused tool. No e2e selector changed; Spanish "monto para consultar"
 unified to "monto por el que preguntar".
+
+## 2026-12-11 · Redesign 3: anti-slop pass, new type, physical interaction (owner request)
+- Owner asked for a font change, much more interaction, humanized text, and an audit against 200 signs of AI-made text and design.
+- Type: Atkinson Hyperlegible Next (body), Besley (display), Atkinson Hyperlegible Mono (codes only). Reason: Geist and Instrument Serif are now default choices; Atkinson was drawn for low-vision readers, which is this audience.
+- Interaction lives in `components/fx.tsx`: one document pointer listener (button sheen, magnetic primary actions, tilting cards), a dot-matrix canvas field, rolling digits, flow particles from an edit to the amount it changes, and a letter that writes itself on scroll. All decorative, aria-hidden, off under reduced motion, paused off-screen.
+- Removed: per-section fade-up reveals, three-card trust grid (now one square per eval case), icon tiles, heading icons, trailing arrows, step eyebrows, middle-dot meta, the scaffold favicon.
+- Copy: 67 EN and 70 ES strings rewritten; "overcharge" and "fraud" no longer appear even in negated disclaimers. Audits: docs/design/ai-tells-writing.md and ai-tells-visual.md (100 each).
+- Letter: lines without a printed code no longer print "code —"; reference titles lose stray trailing punctuation.

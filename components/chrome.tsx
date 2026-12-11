@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Check } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useT, useWorksheet } from '@/lib/ui/store';
 import type { Locale } from '@/lib/i18n';
 import { LogoMark, WRAP } from './ui';
@@ -47,12 +48,12 @@ export function SiteHeader() {
   const { state } = useWorksheet();
   const current = STEPS.findIndex((s) => s.href === path);
   return (
-    <header className="no-print sticky top-0 z-30 bg-porcelain/92 backdrop-blur-[6px] border-b border-line/70">
+    <header className="site-header no-print sticky top-0 z-30 bg-porcelain/92 backdrop-blur-[6px] border-b border-line/70">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-40 focus:m-2 focus:px-4 focus:py-3 focus:rounded-[10px] focus:bg-surface focus:font-semibold focus:shadow-lg">{t('nav.skip')}</a>
       <div className={`${WRAP} py-2.5 flex flex-wrap items-center gap-x-6 gap-y-1`}>
         <Wordmark />
         <nav aria-label={t('nav.steps')} className="order-3 md:order-none w-full md:w-auto -mx-1 md:mx-0">
-          <ol className="flex flex-wrap items-center">
+          <ol className="relative isolate flex flex-wrap items-center">
             {STEPS.map((s, i) => {
               const here = i === current;
               const done = current > i;
@@ -68,7 +69,10 @@ export function SiteHeader() {
                   {i > 0 && <span aria-hidden="true" className="hidden sm:block w-4 h-px bg-line-strong" />}
                   {enabled ? (
                     <Link href={s.href} aria-current={here ? 'step' : undefined}
-                      className={`${cls} font-medium transition-colors duration-150 ${here ? 'text-charcoal' : 'text-slate hover:text-charcoal hover:bg-stone/60'}`}>{dot}{t(s.key)}</Link>
+                      className={`${cls} relative font-semibold transition-colors duration-150 ${here ? 'text-charcoal' : 'text-slate hover:text-charcoal hover:bg-stone/60'}`}>
+                      {here && <motion.span aria-hidden="true" layoutId="step-pill" transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        className="absolute inset-y-1.5 inset-x-0 -z-10 rounded-[9px] bg-surface shadow-[0_1px_2px_rgb(23_33_31/0.08),0_4px_10px_-4px_rgb(23_33_31/0.14)]" />}
+                      {dot}{t(s.key)}</Link>
                   ) : (
                     <span aria-disabled="true" className={`${cls} text-slate/70`}>{dot}{t(s.key)}</span>
                   )}

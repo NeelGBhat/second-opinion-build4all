@@ -24,8 +24,8 @@ export function PageHeader({ step, title, lede, aside, titleId }: { step?: strin
   return (
     <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end pt-8 sm:pt-12 pb-8">
       <div className="max-w-[46rem]">
-        {step && <p className="text-sm font-medium text-teal">{step}</p>}
-        <h1 id={titleId} className={`serif text-page ${step ? 'mt-2' : ''}`}>{title}</h1>
+        {step && <p className="sr-only">{step}</p>}
+        <h1 id={titleId} className="serif text-page">{title}</h1>
         {lede && <p className="mt-3 text-[1.0625rem] text-slate max-w-[62ch]">{lede}</p>}
       </div>
       {aside}

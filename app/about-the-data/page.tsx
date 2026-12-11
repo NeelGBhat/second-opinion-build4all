@@ -41,7 +41,7 @@ export default function AboutTheData() {
                 <li key={s.id} className="surface p-5 grid gap-1.5 [overflow-wrap:anywhere]">
                   <p className="flex items-center gap-2 font-semibold"><Database aria-hidden="true" className="size-4 text-teal flex-none" />{t(`family.${s.family}`)}</p>
                   <p className="text-[0.95rem]">{t(`family.${s.family}.what`)}</p>
-                  <p className="text-[0.85rem] text-slate num">{t('about.effective', { from: s.effective_start, to: null })} {s.effective_end ? `– ${d(s.effective_end)}` : ''} · {t('about.retrieved', { date: s.retrieved_utc.slice(0, 10) })}</p>
+                  <p className="text-[0.85rem] text-slate num">{t('about.effective', { from: s.effective_start, to: null })} {s.effective_end ? `– ${d(s.effective_end)}` : ''}, {t('about.retrieved', { date: s.retrieved_utc.slice(0, 10) })}</p>
                   <p className="text-[0.85rem] text-slate">{s.version}</p>
                   <p className="text-[0.9rem]"><a className="link inline-flex items-center gap-1" href={s.page_url} target="_blank" rel="noopener noreferrer">{t('about.source_page')}<ArrowUpRight aria-hidden="true" className="size-3.5" /></a></p>
                 </li>

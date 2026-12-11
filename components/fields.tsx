@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { parseMoneyToCents, parseQuantity } from '@/lib/schema/money';
+import { motion } from 'motion/react';
 
 export const centsToInput = (c: number | null) => (c === null ? '' : `${c < 0 ? '-' : ''}${(Math.abs(c) / 100).toFixed(2)}`);
 
@@ -70,8 +71,9 @@ export function Choice<T extends string>({ legend, name, value, options, onChang
       <div className="segmented">
         {options.map((o) => (
           <label key={o.value}>
+            {value === o.value && <motion.span aria-hidden="true" layoutId={`seg-${hintId}`} className="seg-thumb" transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
-            <span>{o.label}</span>
+            <span className="relative">{o.label}</span>
           </label>
         ))}
       </div>

@@ -82,7 +82,7 @@ function Editor({ id, label, hint, text, rows, stale, paper = false, onRebuild, 
         </div>
       )}
       <textarea id={`${id}-text`} data-testid={`${id}-text`} aria-describedby={hintId} rows={rows} value={text} onChange={(e) => onChange(e.target.value)} spellCheck
-        className={`field mt-4 block resize-y ${paper ? '!rounded-[18px] !border-line !px-6 !py-7 sm:!px-12 sm:!py-12 text-[1rem] !leading-[1.8] shadow-[var(--shadow-raised)] focus:!shadow-[var(--shadow-raised),0_0_0_3px_rgb(40_103_93/0.18)]' : '!rounded-[14px] !bg-porcelain !p-5 text-[0.95rem]'}`} />
+        className={`field mt-4 block resize-y ${paper ? '!rounded-[18px] !border-line !px-6 !py-7 sm:!px-12 sm:!py-12 text-[1rem] !leading-[1.8] shadow-[var(--shadow-floating)] focus:!shadow-[var(--shadow-floating),0_0_0_3px_rgb(40_103_93/0.18)]' : '!rounded-[14px] !bg-porcelain !p-5 text-[0.95rem]'}`} />
     </section>
   );
 }

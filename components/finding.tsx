@@ -5,6 +5,7 @@ import type { Bill } from '@/lib/schema/bill';
 import { formatDate, formatMoney, formatValue, tm } from '@/lib/i18n';
 import { useT, useWorksheet } from '@/lib/ui/store';
 import { DisclosureSummary, Status } from './ui';
+import { motion } from 'motion/react';
 
 const BENCHMARK = new Set(['price_benchmark', 'cash_price_question', 'negotiated_context', 'medicare_benchmark']);
 export const isBenchmark = (f: Finding) => BENCHMARK.has(f.classification);
@@ -42,7 +43,7 @@ export function Citation({ c }: { c: ReferenceCitation }) {
   return (
     <div className="grid gap-2.5 min-w-0 [overflow-wrap:anywhere]">
       <p className="font-semibold leading-snug">{c.title}{c.synthetic && <Status kind="unchecked" className="ml-2 align-middle">{t('receipt.synthetic_ref')}</Status>}</p>
-      <p className="text-[0.85rem] text-slate">{c.publisher}{c.version ? ` · ${t('receipt.version')} ${c.version}` : ''} · {c.effective_start ? t('receipt.effective', { from: c.effective_start }) : ''}{c.effective_end ? ` – ${d(c.effective_end)}` : ''}</p>
+      <p className="text-[0.85rem] text-slate">{c.publisher}{c.version ? `, ${t('receipt.version')} ${c.version}` : ''}{c.effective_start ? `, ${t('receipt.effective', { from: c.effective_start })}` : ''}{c.effective_end ? ` – ${d(c.effective_end)}` : ''}</p>
       {c.values.length > 0 && <Values values={c.values} />}
       <p className="text-[0.85rem] text-slate">{t('receipt.locator')}: <span className="num text-charcoal">{c.locator}</span></p>
       {c.url && <p className="text-[0.88rem]"><a className="link inline-flex items-center gap-1 break-all" href={c.url} target="_blank" rel="noopener noreferrer">{t('receipt.source_link')}<ArrowUpRight aria-hidden="true" className="size-3.5" /></a> <span className="text-slate">({d(c.effective_start)})</span></p>}
@@ -69,7 +70,8 @@ function Comparison({ f }: { f: Finding }) {
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 text-[0.88rem]">
           <span className="text-slate truncate">{r.label}</span>
-          <span className="h-2.5 rounded-full bg-stone overflow-hidden"><span className={`block h-full rounded-full ${r.bar} origin-left transition-[width] duration-500`} style={{ width: `${(r.cents / max) * 100}%` }} /></span>
+          <span className="h-2.5 rounded-full bg-stone overflow-hidden"><motion.span className={`block h-full rounded-full ${r.bar} origin-left transition-[width] duration-500`} style={{ width: `${(r.cents / max) * 100}%` }}
+            initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.1 }} /></span>
           <span className="num font-medium">{formatMoney(r.cents, state.locale)}</span>
         </div>
       ))}
@@ -96,10 +98,10 @@ export function FindingCard({ f, bill, lead = false }: { f: Finding; bill: Bill;
         )}
       </div>
       <H id={`f-${f.id}`} className={`mt-3 font-semibold tracking-[-0.01em] leading-snug [overflow-wrap:anywhere] ${lead ? 'text-[1.25rem] sm:text-[1.375rem]' : 'text-[1.125rem] sm:text-[1.2rem]'}`}>{tm(state.locale, f.title)}</H>
-      <p className="mt-1.5 text-[0.85rem] text-slate flex flex-wrap gap-x-2">
-        <span>{t(`rule.${f.rule}`)}</span><span aria-hidden="true">·</span>
-        <span>{t('finding.lines', { lines: f.line_ids.map((id) => lineNumber(bill, id)).join(', ') || '—' })}</span><span aria-hidden="true">·</span>
-        <span>{t(`evidence.${f.evidence}`)}</span>
+      <p className="mt-2 text-[0.85rem] text-slate-deep flex flex-wrap gap-2">
+        <span className="rounded-[6px] bg-stone px-2 py-0.5">{t(`rule.${f.rule}`)}</span>
+        <span className="rounded-[6px] bg-stone px-2 py-0.5">{t('finding.lines', { lines: f.line_ids.map((id) => lineNumber(bill, id)).join(', ') || '—' })}</span>
+        <span className="rounded-[6px] bg-stone px-2 py-0.5">{t(`evidence.${f.evidence}`)}</span>
       </p>
       <p className="mt-4 max-w-[68ch] text-[0.98rem]">{tm(state.locale, f.explanation)}</p>
       {bench && <Comparison f={f} />}
@@ -114,7 +116,7 @@ export function FindingCard({ f, bill, lead = false }: { f: Finding; bill: Bill;
             <p className="text-[0.8rem] font-semibold text-slate">{t('receipt.your_bill')}</p>
             {f.receipt.bill.map((b) => (
               <div key={b.line_id} className="grid gap-2.5">
-                <p className="text-[0.85rem] text-slate">{t('receipt.line', { n: lineNumber(bill, b.line_id) })}{(() => { const l = bill.lines.find((x) => x.id === b.line_id); return l?.provenance.page ? ` · ${t('receipt.page_row', { page: l.provenance.page, row: l.provenance.row ?? null })}` : ''; })()}</p>
+                <p className="text-[0.85rem] text-slate">{t('receipt.line', { n: lineNumber(bill, b.line_id) })}{(() => { const l = bill.lines.find((x) => x.id === b.line_id); return l?.provenance.page ? `, ${t('receipt.page_row', { page: l.provenance.page, row: l.provenance.row ?? null })}` : ''; })()}</p>
                 <Values values={b.values} />
                 {bill.lines.some((l) => l.id === b.line_id) && <button type="button" className="btn btn-tertiary btn-sm justify-self-start -ml-3" onClick={() => focusLine(b.line_id)}><PencilLine aria-hidden="true" />{t('receipt.edit_line', { n: lineNumber(bill, b.line_id) })}</button>}
               </div>

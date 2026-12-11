@@ -65,11 +65,11 @@ export default function UploadPage() {
       <section id="samples" aria-labelledby="samples-h" className="scroll-mt-24">
         <SectionTitle id="samples-h" note={t('upload.samples_note')}>{t('upload.samples_title')}</SectionTitle>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
-          {SAMPLE_IDS.map((id, i) => (
-            <li key={id} className="rise surface-raised overflow-hidden grid grid-rows-[auto_1fr] transition-shadow duration-200 hover:shadow-[var(--shadow-floating)]" style={{ animationDelay: `${i * 30}ms` }}>
-              <div className="relative h-52 overflow-hidden bg-stone/70 border-b border-line">
+          {SAMPLE_IDS.map((id) => (
+            <li key={id} data-light data-tilt className="group rim surface-raised grid grid-rows-[auto_1fr] hover:shadow-[var(--shadow-floating)]">
+              <div className="relative h-52 overflow-hidden rounded-t-[14px] bg-[linear-gradient(180deg,#eeece6,#e6e3dc)] border-b border-line">
                 <Image src={SAMPLE_META[id].png} alt={t('upload.preview_alt', { id })} width={1020} height={1320}
-                  className="absolute left-1/2 top-5 w-[78%] -translate-x-1/2 rotate-[-1.5deg] rounded-[4px] shadow-[0_12px_30px_-12px_rgb(23_33_31/0.35)]" sizes="(min-width: 768px) 22vw, 70vw" />
+                  className="absolute left-1/2 top-5 w-[78%] -translate-x-1/2 rotate-[-1.5deg] rounded-[4px] shadow-[0_12px_30px_-12px_rgb(23_33_31/0.35)] transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:rotate-0 group-hover:-translate-y-2 group-hover:scale-[1.03]" sizes="(min-width: 768px) 22vw, 70vw" />
               </div>
               <div className="p-5 grid content-between gap-4">
                 <div>
@@ -95,8 +95,12 @@ export default function UploadPage() {
           <label
             onDragOver={(e) => { if (!working) { e.preventDefault(); setOver(true); } }} onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); if (!working) onFile(e.dataTransfer.files?.[0]); }}
-            className={`mt-6 grid justify-items-center gap-3 rounded-[16px] border-2 border-dashed px-6 py-10 text-center cursor-pointer transition-colors duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal ${over ? 'border-teal bg-sage' : 'border-line-strong bg-surface hover:border-teal/60'} ${working ? 'pointer-events-none opacity-60' : ''}`}>
-            <span className="grid place-items-center size-12 rounded-full bg-sage text-teal"><FileUp aria-hidden="true" className="size-6" /></span>
+            data-light className={`dropzone group mt-6 grid justify-items-center gap-3 rounded-[16px] px-6 py-10 text-center cursor-pointer transition-[background-color,transform] duration-300 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal ${over ? 'is-over bg-sage scale-[1.01]' : 'bg-surface'} ${working ? 'pointer-events-none opacity-60' : ''}`}>
+            <span aria-hidden="true" className="sheets relative h-16 w-14 mb-1">
+              <span className="sheet absolute inset-0 rounded-[4px] bg-white border border-line-strong" style={{ ['--k' as string]: -1 }} />
+              <span className="sheet absolute inset-0 rounded-[4px] bg-white border border-line-strong" style={{ ['--k' as string]: 1 }} />
+              <span className="sheet absolute inset-0 rounded-[4px] bg-white border border-line-strong grid place-items-center text-teal" style={{ ['--k' as string]: 0 }}><FileUp className="size-6" /></span>
+            </span>
             <span className="font-semibold text-[1.02rem]">{t('upload.drop')}</span>
             <span className="text-[0.85rem] text-slate">{t('upload.drop_or')}</span>
             <span className="btn btn-secondary">{t('upload.choose_file')}</span>
