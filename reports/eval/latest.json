@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/eval/run.ts",
-  "commit": "ef2ea68",
-  "working_tree_dirty": true,
+  "commit": "b94430c",
+  "working_tree_dirty": false,
   "engine_version": "1.0.0",
   "dataset_hash": "d1c7af73f74710e9",
   "generator_seed": 20261210,
