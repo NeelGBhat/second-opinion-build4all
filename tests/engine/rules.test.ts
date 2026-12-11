@@ -74,6 +74,12 @@ describe('R4 arithmetic', () => {
     expect(fired(r, 'R4', 'subtotal')).toHaveLength(0);
     expect(unchecked(r, 'R4').some((u) => u.variant === 'subtotal' && u.reason === 'statement_incomplete')).toBe(true);
   });
+  it('reports an incomplete statement ahead of missing totals (first page of a longer statement)', () => {
+    const r = analyze(bill([line({ id: 'L1', amount_cents: 1000 })], {
+      completeness: 'partial', totals: { total_charges_cents: null, adjustments_cents: null, payments_cents: null, balance_due_cents: null },
+    }), snap);
+    expect(unchecked(r, 'R4').filter((u) => u.variant === 'subtotal').map((u) => u.reason)).toEqual(['statement_incomplete']);
+  });
 
   it('removes a line error from the headline when the printed total already uses the corrected amount', () => {
     // L1 printed 240.66 but 2 × 102.33 = 204.66; the total 214.66 = 204.66 + 10.00 → the error did not reach the total.

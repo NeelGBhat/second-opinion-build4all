@@ -37,8 +37,8 @@ export function r4(ctx: Ctx): RuleOutput[] {
   // Charge reversals ('credit') belong to total charges; adjustments and payments do not.
   const ch = bill.lines.filter((l) => l.kind === 'charge' || l.kind === 'credit');
   const total = bill.totals.total_charges_cents;
-  if (total === null) unchecked.push(uncheck('R4', [], 'totals_missing', 'subtotal'));
-  else if (bill.completeness !== 'complete') unchecked.push(uncheck('R4', [], 'statement_incomplete', 'subtotal'));
+  if (bill.completeness !== 'complete') unchecked.push(uncheck('R4', [], 'statement_incomplete', 'subtotal'));
+  else if (total === null) unchecked.push(uncheck('R4', [], 'totals_missing', 'subtotal'));
   else if (ch.some((l) => l.amount_cents === null)) unchecked.push(uncheck('R4', ch.filter((l) => l.amount_cents === null).map((l) => l.id), 'fields_missing', 'subtotal'));
   else {
     const sum = ch.reduce((s, l) => s + l.amount_cents!, 0);
