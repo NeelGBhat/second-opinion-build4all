@@ -27,9 +27,9 @@ export async function acceptUnits(page: Page) {
 
 export const headline = (page: Page) => page.getByRole('heading', { level: 1 });
 
-/** Open the "Correct a number on the bill" panel without toggling it shut if it is already open. */
+/** Bring the marked, editable bill on the results page into view. */
 export async function openYourLines(page: Page) {
-  const d = page.locator('details#your-lines');
-  if ((await d.getAttribute('open')) === null) await d.locator('summary').click();
-  await expect(d).toHaveAttribute('open', '');
+  const d = page.locator('#your-lines');
+  await d.scrollIntoViewIfNeeded();
+  await expect(d).toBeVisible();
 }

@@ -63,3 +63,20 @@ row whose QTY cell is empty after the first pass is re-read as one line (`quanti
 already read is replaced. Result: 20/21 on both OCR paths; the one miss is sample B's credit line, read as `1` instead
 of `-1` by the first pass (R4 abstains on the sign mismatch; the confirm step shows it). Cost ≈ +250 ms per page.
 Never inferred from amount ÷ price; that would hide the very arithmetic errors R4 looks for.
+
+## 2026-12-10 · Redesign: "Highlighter on the bill" (owner request)
+The owner judged the quiet grey worksheet look "AI generated" and asked for a complete, original overhaul with
+impeccable and Astryx installed. Owner answers: judges first, Astryx selective, keep the name and first-class Spanish.
+Direction picked on impeccable's decision page (pick card; seed dc01d0ee16bb799f): every page is statement stock on a
+desk; fluorescent marks carry status, always with a word (yellow = ask, green = math checks, pink = price not
+compared); blue ballpoint (Shantell Sans) is the patient's own marks and edited values. Type: Archivo expanded
+(headlines), Atkinson Hyperlegible Next (body), Atkinson Hyperlegible Mono (printed figures); all self-hosted by
+next/font, so CSP stays `font-src 'self'`. Home runs the real engine on sample A in the tab; its marks come from the
+findings, not hand-placed, and a stepper on line 3 shows the signature moment before any click-through. Astryx: theme
+`bill` (src/themes/bill, extends neutral) + CheckboxInput for the self-pay confirmation; doctor 0 fail, "purity"
+warning accepted by the selective choice. No e2e selector changed; one e2e added for the home live check.
+Finish review (impeccable reviewer, fresh context): disposition "fix". Applied: component CSS moved into cascade
+layers (an unlayered `.btn` was beating `hidden`, so both hero buttons showed); stub runs the same "Check sample bill
+A" action; results shows the marked, editable bill in place of the collapsed edit panel (`#your-lines`, same
+`rs-*` test ids; the e2e helper now scrolls to it instead of opening a details element); visible "price not
+compared" words on pink rows; finding bylines below headings; requests set in the sans.

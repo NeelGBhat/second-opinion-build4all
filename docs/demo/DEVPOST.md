@@ -5,7 +5,7 @@
 
 **Tagline:** Check a hospital bill line by line, see exactly how each question was found, and send a letter you wrote.
 
-**Try it:** https://second-opinion-build4all.vercel.app (no sign-in; use **Try a sample bill**)
+**Try it:** https://second-opinion-build4all.vercel.app (no sign-in; use **Check sample bill A**)
 **Code:** [owner: add the repository link if you make it public; see HANDOFF.md before you do]
 **Video:** [owner: YouTube/Vimeo link]
 

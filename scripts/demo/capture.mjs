@@ -41,7 +41,7 @@ const top = (page) => page.evaluate(() => window.scrollTo(0, 0));
   await cash.getByText('Show the calculation').click();
   await cash.locator('details').screenshot({ path: `${SHOTS}/07-receipt-source-crop.png` });
   await page.getByRole('region', { name: /Lines we couldn’t fully check/ }).screenshot({ path: `${SHOTS}/08-declined.png` });
-  const d = page.locator('details#your-lines'); if ((await d.getAttribute('open')) === null) await d.locator('summary').click();
+  const d = page.locator('#your-lines'); await d.scrollIntoViewIfNeeded();
   await page.getByTestId('rs-qty-L3').fill('3'); await top(page); await shot('09-after-edit-qty3');
   await page.getByTestId('rs-qty-L3').fill('2');
   await page.getByRole('link', { name: 'Write the letter' }).click(); await page.waitForURL('**/letter'); await page.getByTestId('letter-text').waitFor(); await shot('10-letter-en');
@@ -86,7 +86,7 @@ if (VIDEO) {
   const cash = page.locator('article').filter({ hasText: 'Published discounted cash price is lower: PROCHLORPERAZINE' });
   await glide(cash); await cash.getByText('Show the calculation').click(); await hold(7);
   await glide(page.getByRole('heading', { name: /Lines we couldn’t fully check/ })); await hold(7);
-  const d = page.locator('details#your-lines'); await glide(d); if ((await d.getAttribute('open')) === null) await d.locator('summary').click(); await hold(1);
+  const d = page.locator('#your-lines'); await glide(d); await hold(1);
   await page.getByTestId('rs-qty-L3').fill('3'); await hold(1.5); await top(page); await hold(5);
   await glide(d); await page.getByTestId('rs-qty-L3').fill('2'); await hold(1); await top(page); await hold(1);
   // 1:35–2:00 letter, Spanish, print

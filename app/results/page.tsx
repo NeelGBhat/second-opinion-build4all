@@ -10,6 +10,8 @@ import { EmptyState } from '@/components/empty';
 import { Citation, FindingCard, isBenchmark, lineNumber } from '@/components/finding';
 import { MoneyInput, QtyInput } from '@/components/fields';
 import { Highlight, SummaryMark } from '@/components/marks';
+import { LineNotes } from '@/components/line-notes';
+import { marksFor } from '@/lib/ui/marks';
 
 export default function ResultsPage() {
   const t = useT();
@@ -35,8 +37,7 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
 
   return (
     <div className="sheet px-5 py-8 sm:px-10 sm:py-10">
-      <p className="text-sm text-graphite">{state.source?.kind === 'sample' ? t('results.sample_label', { id: state.source.id }) : t('results.private_label')}</p>
-      <section aria-labelledby="headline" className="mt-2">
+      <section aria-labelledby="headline">
         <div aria-live="polite" aria-atomic="true">
           <h1 id="headline" className="display text-display max-w-[22ch]">
             {h > 0
@@ -45,9 +46,12 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
           </h1>
         </div>
         <p className="mt-3 max-w-[66ch] text-lg">{h > 0 ? t('results.headline_note') : t('results.headline_zero_note')}</p>
+        <p className="mt-2 text-sm text-graphite">{state.source?.kind === 'sample' ? t('results.sample_label', { id: state.source.id }) : t('results.private_label')}</p>
       </section>
 
       <Coverage r={r} />
+
+      <YourLines bill={bill} r={r} />
 
       {lead && (
         <section aria-labelledby="start-h" className="mt-10">
@@ -61,8 +65,6 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
           {others.map((f) => <FindingCard key={f.id} f={f} bill={bill} />)}
         </section>
       )}
-
-      <YourLines bill={bill} />
 
       {benchList.length > 0 && (
         <section aria-labelledby="bench-h" className="mt-10">
@@ -113,28 +115,34 @@ function Coverage({ r }: { r: AnalysisResult }) {
   );
 }
 
-function YourLines({ bill }: { bill: Bill }) {
+/** The bill itself, marked by the engine and editable in place: change a number and the marks redraw. */
+function YourLines({ bill, r }: { bill: Bill; r: AnalysisResult }) {
   const t = useT();
   const { dispatch } = useWorksheet();
   const charges = bill.lines.filter((l) => l.kind === 'charge' || l.kind === 'credit');
   return (
-    <details id="your-lines" className="mt-10 border-2 border-pen bg-pen-soft/40 rounded-[3px]">
-      <summary className="cursor-pointer p-4 font-bold text-lg"><SummaryMark />{t('results.your_lines', { count: charges.length })}</summary>
-      <div className="px-4 pb-4">
-        <p className="text-sm text-graphite max-w-[70ch]">{t('results.your_lines_note')}</p>
-        <ol className="mt-3 grid gap-3">
-          {charges.map((l) => (
-            <li key={l.id} className="grid gap-2 sm:grid-cols-[2rem_minmax(0,1fr)_5.5rem_7rem_7rem] sm:items-end border-b border-rule pb-3">
-              <span className="num text-graphite hidden sm:block pb-2.5">{lineNumber(bill, l.id)}</span>
-              <p className="font-medium sm:pb-2.5"><span className="sm:hidden num text-graphite mr-2">{lineNumber(bill, l.id)}</span>{l.description || '—'} <span className="text-graphite num text-sm">{l.code}</span></p>
-              <QtyInput label={t('field.quantity')} value={l.quantity} invalidText={t('confirm.invalid_qty')} testId={`rs-qty-${l.id}`} edited={l.provenance.edited.includes('quantity')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { quantity: v } })} />
-              <MoneyInput label={t('field.unit_price')} value={l.unit_price_cents} invalidText={t('confirm.invalid_money')} testId={`rs-price-${l.id}`} edited={l.provenance.edited.includes('unit_price_cents')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { unit_price_cents: v } })} />
-              <MoneyInput label={t('field.amount')} value={l.amount_cents} invalidText={t('confirm.invalid_money')} testId={`rs-amount-${l.id}`} edited={l.provenance.edited.includes('amount_cents')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { amount_cents: v } })} />
+    <section id="your-lines" aria-labelledby="your-lines-h" className="mt-10">
+      <h2 id="your-lines-h" className="display text-[1.6rem] leading-tight">{t('results.your_lines', { count: charges.length })}</h2>
+      <p className="mt-1 max-w-[70ch] text-graphite">{t('results.your_lines_note')}</p>
+      <ol className="mt-4 border-t-2 border-ink">
+        {charges.map((l) => {
+          const n = lineNumber(bill, l.id);
+          const redraw = `${l.quantity}|${l.unit_price_cents}|${l.amount_cents}`;
+          return (
+            <li key={l.id} className="grid gap-x-4 gap-y-2 py-3 border-b border-rule sm:grid-cols-[2rem_minmax(0,1fr)_5.5rem_7rem_7rem] xl:grid-cols-[2rem_minmax(0,1fr)_5.5rem_7rem_7rem_16rem] sm:items-end">
+              <span className="print text-graphite hidden sm:block pb-2.5">{n}</span>
+              <p className="font-bold sm:pb-2.5 [overflow-wrap:anywhere]"><span className="sm:hidden print text-graphite mr-2 font-normal">{n}</span>{l.description || '—'} <span className="print text-graphite font-normal text-sm">{l.code}</span></p>
+              <span className="grid grid-cols-3 gap-2 sm:contents">
+                <QtyInput label={t('field.quantity')} value={l.quantity} invalidText={t('confirm.invalid_qty')} testId={`rs-qty-${l.id}`} edited={l.provenance.edited.includes('quantity')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { quantity: v } })} />
+                <MoneyInput label={t('field.unit_price')} value={l.unit_price_cents} invalidText={t('confirm.invalid_money')} testId={`rs-price-${l.id}`} edited={l.provenance.edited.includes('unit_price_cents')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { unit_price_cents: v } })} />
+                <MoneyInput label={t('field.amount')} value={l.amount_cents} invalidText={t('confirm.invalid_money')} testId={`rs-amount-${l.id}`} edited={l.provenance.edited.includes('amount_cents')} onCommit={(v) => dispatch({ type: 'line', id: l.id, patch: { amount_cents: v } })} />
+              </span>
+              <div className="sm:col-start-2 sm:col-span-4 xl:col-start-auto xl:col-span-1 xl:self-center xl:pl-2"><LineNotes line={l} marks={marksFor(r, l)} redraw={redraw} /></div>
             </li>
-          ))}
-        </ol>
-      </div>
-    </details>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 

@@ -8,7 +8,9 @@ import type { AnalysisResult } from '@/lib/engine/types';
 import { applyConfirmations } from '@/lib/confirm/apply';
 import { formatDate, formatMoney } from '@/lib/i18n';
 import { SAMPLE_CONTEXT, SAMPLE_META, sampleDraft } from '@/lib/samples';
-import type { Bill, BillLine } from '@/lib/schema/bill';
+import type { Bill } from '@/lib/schema/bill';
+import { lineProduct, marksFor } from '@/lib/ui/marks';
+import { LineNotes } from '@/components/line-notes';
 import { useSnapshot } from '@/lib/ui/analysis';
 import { UNKNOWN_CONTEXT, useT, useWorksheet } from '@/lib/ui/store';
 import { Arrow, Circled, Highlight, Tick } from '@/components/marks';
@@ -16,23 +18,6 @@ import { Arrow, Circled, Highlight, Tick } from '@/components/marks';
 const MRF_DATE = manifest.sources.find((s) => s.family === 'HOSPITAL_MRF')?.effective_start ?? null;
 const CTX = { ...UNKNOWN_CONTEXT, ...SAMPLE_CONTEXT.A };
 const DEMO_LINE = 'L3';
-const PRICE_RULES = new Set(['R5', 'R6', 'R9']);
-
-type Marks = { arithmetic: 'ask' | 'ok' | null; question: boolean; priceUnchecked: boolean };
-
-/** What the engine found on each line, reduced to the marks a person would make with highlighters. */
-function marksFor(r: AnalysisResult, line: BillLine): Marks {
-  const on = (ids: string[]) => ids.includes(line.id);
-  const r4 = r.findings.some((f) => f.rule === 'R4' && on(f.line_ids));
-  const r4Unchecked = r.unchecked.some((u) => u.rule === 'R4' && on(u.line_ids));
-  const question = r.findings.some((f) => f.classification === 'supply_question' && on(f.line_ids));
-  return {
-    arithmetic: r4 ? 'ask' : r4Unchecked || line.kind !== 'charge' ? null : 'ok',
-    question,
-    priceUnchecked: r.unchecked.some((u) => PRICE_RULES.has(u.rule) && on(u.line_ids)),
-  };
-}
-
 export default function Home() {
   const t = useT();
   return (
@@ -145,7 +130,7 @@ function SampleSheet() {
         </div>
       </div>
 
-      <Stub />
+      <Stub onOpen={openSample} />
     </section>
   );
 }
@@ -167,7 +152,7 @@ function LineTable({ bill, result, qty, setQty }: { bill: Bill; result: Analysis
           const mk = result ? marksFor(result, l) : null;
           const ask = mk?.arithmetic === 'ask';
           const n = i + 1;
-          const product = l.unit_price_cents !== null ? Math.round(Number(l.quantity) * l.unit_price_cents) : null;
+          const product = lineProduct(l);
           return (
             <li key={l.id} className={`grid grid-cols-[2rem_minmax(0,1fr)_auto] ${cols} gap-x-3 gap-y-1 py-3 border-b border-rule items-baseline print`}>
               <span className="text-graphite row-span-2 sm:row-span-1">{n}</span>
@@ -204,12 +189,12 @@ function LineTable({ bill, result, qty, setQty }: { bill: Bill; result: Analysis
                     ) : (
                       <span className="flex items-center gap-1"><Tick className="size-5" /> {t('home.note_ok')}</span>
                     )}
+                    {mk.priceUnchecked && <span className="text-[1.05rem]"><span className="hl hl-pink">{t('home.note_no_price')}</span></span>}
                     <QtyStepper n={n} qty={qty} setQty={setQty} />
                   </div>
                 )}
-                {l.id !== DEMO_LINE && mk?.question && <p className="pen text-[1.05rem] pt-1 sm:pl-[5.25rem] lg:pl-0 lg:pt-0">{t('home.note_supply')}</p>}
-                {l.id !== DEMO_LINE && !mk?.question && mk?.arithmetic === 'ok' && (
-                  <p className="pen text-[1.05rem] hidden lg:flex items-center gap-1"><Tick className="size-5" delay={300 + i * 70} />{t('home.note_ok')}</p>
+                {l.id !== DEMO_LINE && mk && (
+                  <div className="pt-1 sm:pl-[5.25rem] lg:pl-0 lg:pt-0"><LineNotes line={l} marks={mk} redraw={l.id} okOnWide /></div>
                 )}
               </div>
             </li>
@@ -238,21 +223,21 @@ function QtyStepper({ n, qty, setQty }: { n: number; qty: number; setQty: (n: nu
 }
 
 /** The remittance stub: the tear-off at the foot of a bill, here holding the way in instead of a payment. */
-function Stub() {
+function Stub({ onOpen }: { onOpen: () => void }) {
   const t = useT();
   return (
-    <div className="relative bg-stub">
+    <div className="relative bg-stub stub-notch">
       <div className="perforation" aria-hidden="true" />
       <div className="px-5 py-8 sm:px-10 sm:py-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
         <div>
           <h2 className="display text-[1.75rem] sm:text-[2.35rem] leading-[1.02] max-w-[24ch]">{t('home.stub_title')}</h2>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/upload#samples" className="btn btn-primary text-lg px-6">{t('home.cta_sample')}</Link>
+            <button type="button" className="btn btn-primary text-lg px-6" onClick={onOpen}>{t('home.open_sample')}</button>
             <Link href="/upload#document" className="btn btn-secondary text-lg px-6">{t('home.cta_document')}</Link>
           </div>
         </div>
         <div className="grid gap-2 text-[0.95rem] max-w-[52ch]">
-          <p>{t('home.stub_note')}</p>
+          <p>{t('home.stub_note')} <Link className="link" href="/upload#samples">{t('home.more_samples')}</Link></p>
           <p className="font-bold">{t('home.privacy')}</p>
         </div>
       </div>

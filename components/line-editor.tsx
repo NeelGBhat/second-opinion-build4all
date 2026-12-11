@@ -48,7 +48,7 @@ export function LineEditor({ line, index }: { line: BillLine; index: number }) {
           </div>
           <div className="flex items-end lg:items-start lg:pt-0.5">
             <button type="button" className="btn btn-quiet" aria-label={t('confirm.remove_line', { n })} onClick={() => dispatch({ type: 'removeLine', id: line.id })}>
-              <span aria-hidden="true" className="text-lg no-underline">×</span><span className="lg:hidden">{t('confirm.remove')}</span>
+              <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true"><path className="pen-stroke" d="M5 5.5 C8 8.5 12 12 15 15 M15 5 C12 8.3 8.2 12 5.2 15" /></svg><span className="lg:hidden">{t('confirm.remove')}</span>
             </button>
           </div>
         </div>

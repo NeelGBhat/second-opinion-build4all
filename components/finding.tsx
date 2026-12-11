@@ -11,9 +11,9 @@ export const isBenchmark = (f: Finding) => BENCHMARK.has(f.classification);
 export function lineNumber(bill: Bill, id: string) { return bill.lines.findIndex((l) => l.id === id) + 1; }
 
 export function focusLine(id: string) {
-  const panel = document.getElementById('your-lines') as HTMLDetailsElement | null;
-  if (panel) panel.open = true;
-  requestAnimationFrame(() => (document.querySelector(`[data-testid="rs-qty-${id}"]`) as HTMLInputElement | null)?.focus());
+  const input = document.querySelector(`[data-testid="rs-qty-${id}"]`) as HTMLInputElement | null;
+  input?.scrollIntoView({ block: 'center' });
+  input?.focus({ preventScroll: true });
 }
 
 function Values({ values }: { values: ReceiptValue[] }) {
@@ -56,21 +56,19 @@ export function FindingCard({ f, bill, lead = false }: { f: Finding; bill: Bill;
   const kindLabel = f.counts_toward_headline ? t('finding.counts') : bench ? t('finding.benchmark') : t('finding.question');
   const H = lead ? 'h3' : 'h4';
   return (
-    <article aria-labelledby={`f-${f.id}`} className={`${lead ? 'border-2 border-ink p-3 sm:p-6 mt-3' : 'border-t-2 border-ink pt-4 pb-6 mt-6'}`}>
-      <p className="text-sm text-graphite flex flex-wrap gap-x-3">
+    <article aria-labelledby={`f-${f.id}`} className={`border-t-2 border-ink pt-4 pb-6 ${lead ? 'mt-3' : 'mt-6'}`}>
+      <H id={`f-${f.id}`} className={`display leading-tight [overflow-wrap:anywhere] ${lead ? 'text-[1.45rem] sm:text-[1.7rem]' : 'text-[1.25rem] sm:text-[1.35rem]'}`}>{tm(state.locale, f.title)}</H>
+      <p className="mt-2 text-sm text-graphite flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className={`font-bold text-ink ${bench ? 'border border-ink px-1.5 rounded-[2px]' : 'hl hl-yellow'}`}>{kindLabel}</span>
+        {f.amount_cents !== null && (
+          <span><span className="sr-only">{bench ? t('finding.difference') : t('finding.amount')} </span><span className="print font-bold text-base text-ink">{formatValue({ label: '', value: f.amount_cents, kind: 'money' }, state.locale)}</span>{!f.counts_toward_headline && <span> ({t('finding.not_added')})</span>}</span>
+        )}
         <span>{t(`rule.${f.rule}`)}</span>
         <span>{t('finding.lines', { lines: f.line_ids.map((id) => lineNumber(bill, id)).join(', ') || '—' })}</span>
         <span>{t(`evidence.${f.evidence}`)}</span>
       </p>
-      <H id={`f-${f.id}`} className={`mt-2 display leading-tight [overflow-wrap:anywhere] ${lead ? 'text-[1.45rem] sm:text-[1.7rem]' : 'text-[1.25rem] sm:text-[1.35rem]'}`}>{tm(state.locale, f.title)}</H>
-      <p className="mt-2 max-w-[70ch]">{tm(state.locale, f.explanation)}</p>
-      {f.amount_cents !== null && (
-        <p className="mt-2"><span className="text-graphite">{bench ? t('finding.difference') : t('finding.amount')}</span>{' '}
-          <span className="print font-bold text-lg">{formatValue({ label: '', value: f.amount_cents, kind: 'money' }, state.locale)}</span>
-          {!f.counts_toward_headline && <span className="text-graphite"> · {t('finding.not_added')}</span>}</p>
-      )}
-      <blockquote className="mt-4 max-w-[70ch] pen text-[1.2rem] [overflow-wrap:anywhere]">{tm(state.locale, f.question)}</blockquote>
+      <p className="mt-3 max-w-[70ch]">{tm(state.locale, f.explanation)}</p>
+      <blockquote className="mt-4 max-w-[66ch] text-[1.1rem] font-semibold leading-snug [overflow-wrap:anywhere]">{tm(state.locale, f.question)}</blockquote>
       <details className="mt-3 group" open={lead}>
         <summary className="cursor-pointer text-pen font-bold text-lg underline underline-offset-4 decoration-[1.5px] inline-flex items-center min-h-10"><SummaryMark />{t('receipt.show')}</summary>
         <div className="mt-3 grid gap-6 lg:grid-cols-3 lg:divide-x lg:divide-rule border-2 border-pen rounded-[3px] p-3 sm:p-4 [&>section]:min-w-0 [&>section]:lg:pl-6 [&>section:first-child]:lg:pl-0">

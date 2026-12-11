@@ -28,3 +28,10 @@ FORM: Highlighter on the bill, IMPECCABLE'S PICK card; seed:dc01d0ee16bb799f.
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 Signature interaction: the highlighter swipe and pen circle draw once on load; on results, editing a quantity re-swipes the amount and redraws the circle so the change is visible. Motion grammar: swipe (left to right, 450 ms), pen draw (stroke-dashoffset, 600 ms), nothing else moves; reduced motion shows final marks.
+
+## Finish review 2026-12-10 (disposition: fix → applied)
+- FIRST VIEWPORT amended: at 1440x900 the one in-viewport action is "Check sample bill A" under the statement box. The stub repeats the same action at the foot of the sheet and falls below the fold because the sheet shows all seven real lines of sample A; trimming lines would misstate the bill. Phones get the action directly under the headline.
+- Results now carries the marked bill (engine-derived marks beside each editable line); edits redraw the swipe, tick and circle in place.
+- Pen is reserved for marks and margin arithmetic; request paragraphs are set in the sans. Meta rows sit under their headings as bylines.
+- Pink rows carry the visible words "price not compared".
+- Component CSS lives in `@layer components` so Tailwind utilities win over it.

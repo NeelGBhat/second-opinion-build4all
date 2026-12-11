@@ -20,10 +20,10 @@
 3. Tab 3: **Use sample A** → click every **Use … for line N** → tick **I confirm I'm paying this bill without insurance** → **Run the checks**. *(0:37)*
 4. Hold on **Ask about $102.82 on one line**. On the PROCHLORPERAZINE cash-price card: **Show the calculation**. *(0:55)*
 5. Scroll to **Lines we couldn't fully check (4)**. *(1:15)*
-6. Open **Correct a number on the bill**, set line 3 quantity to **3**, scroll up, then set it back to **2**. *(1:22)*
+6. Scroll to **Correct a number on the bill**, set line 3 quantity to **3**, scroll up, then set it back to **2**. *(1:22)*
 7. **Write the letter** → **Español** → **English** → ⌘P, hold, Esc. *(1:35)*
 8. Architecture tab, then terminal: `pnpm eval`. *(2:00)*
-9. Tab 3 → home page with the URL visible. **Stop 2 s after the last word.** *(2:30–2:50)*
+9. Tab 3 → home page with the URL visible (optional: **+** then **−** on line 3). **Stop 2 s after the last word.** *(2:30–2:50)*
 
 **If something fails**
 | Live dependency | Symptom | Do this |

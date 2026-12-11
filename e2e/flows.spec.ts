@@ -9,7 +9,7 @@ test('Spanish: whole flow switches language, including html lang and the letter 
   await page.goto('/');
   await page.getByRole('button', { name: 'Español' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await page.getByRole('link', { name: 'Probar con una factura de ejemplo' }).click();
+  await page.getByRole('link', { name: 'O pruebe el ejemplo B o C.' }).click();
   await page.getByRole('button', { name: 'Usar el ejemplo A' }).click();
   await page.getByLabel(/Confirmo que pago/).check();
   const s = page.getByRole('button', { name: /^Usar .* en la línea \d+$/ });
@@ -143,7 +143,9 @@ test('home: sample A is checked live by the engine, and fixing line 3’s quanti
   await expect(total).toContainText('$0.00');
   await page.getByRole('button', { name: 'Lower the quantity on line 3' }).click();
   await expect(total).toContainText('$102.82');
-  await page.getByRole('button', { name: 'Check sample bill A' }).click();
+  // The hero and the stub run the same action; either one opens sample A.
+  await expect(page.getByRole('button', { name: 'Check sample bill A' })).toHaveCount(2);
+  await page.getByRole('button', { name: 'Check sample bill A' }).first().click();
   await page.waitForURL('**/confirm');
   await expect(page.getByRole('heading', { name: 'Lines on the bill (7)' })).toBeVisible();
   check();
