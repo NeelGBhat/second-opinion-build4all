@@ -1,7 +1,9 @@
 # Status
 
-Updated: 2026-12-11 03:05 PST · branch `redesign/clinical` → merged to `main` and deployed on the owner's go-ahead (Dec 11)
+Updated: 2026-12-11 12:35 PST · `main` at 9d2786f, deployed on the owner's go-ahead
 **Production:** Redesign 3 (clinical palette, Atkinson Hyperlegible + Besley, physical interaction, humanized EN/ES copy).
+https://second-opinion-build4all.vercel.app → deployment dpl_6PkA33QZMVYVhcyZwzEECfmCNFej (CLI, working tree at 9d2786f)
+- Production checks: `E2E_BASE_URL=https://second-opinion-build4all.vercel.app pnpm test:e2e` → 14 passed; `pnpm demo:check --url=…` → 48/48
 
 ## Redesign 3 verified locally (`next start`, 03:00)
 - lint · typecheck · build clean; vitest 174/174; eval 47/47; e2e 14/14; demo:check 39/39
