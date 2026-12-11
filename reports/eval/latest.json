@@ -1,0 +1,859 @@
+{
+  "generated_by": "scripts/eval/run.ts",
+  "commit": "6939a64",
+  "working_tree_dirty": true,
+  "engine_version": "1.0.0",
+  "dataset_hash": "aa8274839cc8561a",
+  "generator_seed": 20261210,
+  "public_snapshot": "public-ccb7b28bf56d",
+  "fixture_snapshot": "test-snap-1",
+  "config": {
+    "r4_tolerance_cents": 1,
+    "price_tolerance_pct": 1,
+    "r9_ratio_threshold": 5,
+    "mrf_lookback_days": 365,
+    "supply_phrases": "24 phrases"
+  },
+  "cases": 40,
+  "holdout_cases": 11,
+  "fixture_cases": 9,
+  "passed": 40,
+  "headline_exact": 40,
+  "clean_cases": 6,
+  "clean_false_findings": 0,
+  "totals": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "abstain_expected": 14,
+    "abstain_hit": 14,
+    "precision": 1,
+    "recall": 1
+  },
+  "per_rule": {
+    "R1": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 1,
+      "abstain_hit": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "R2": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 2,
+      "abstain_hit": 2,
+      "precision": 1,
+      "recall": 1
+    },
+    "R3": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 1,
+      "abstain_hit": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "R4": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 1,
+      "abstain_hit": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "R5": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 2,
+      "abstain_hit": 2,
+      "precision": 1,
+      "recall": 1
+    },
+    "R6": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 2,
+      "abstain_hit": 2,
+      "precision": 1,
+      "recall": 1
+    },
+    "R7": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 3,
+      "abstain_hit": 3,
+      "precision": 1,
+      "recall": 1
+    },
+    "R8": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 1,
+      "abstain_hit": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "R9": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 1,
+      "abstain_hit": 1,
+      "precision": 1,
+      "recall": 1
+    },
+    "R10": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "abstain_expected": 0,
+      "abstain_hit": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "caveat": "Synthetic bills authored by the project with predeclared truth. Measures rule logic against its own specification, not real-world accuracy. Fixture cases use a synthetic reference snapshot because the real PTP/OPPS files are not loaded.",
+  "rows": [
+    {
+      "id": "C01",
+      "title": "Self-pay, lines at published cash price, totals consistent",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "clean",
+        "self_pay"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "C02",
+      "title": "Insured, contractual adjustment and payment, balance consistent",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "clean",
+        "insured",
+        "credits"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "C03",
+      "title": "Duplicate-looking lines in two distinct encounters",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "clean",
+        "duplicate_lookalike"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Charge posted twice and reversed once",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "clean",
+        "credits",
+        "duplicate_lookalike"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "C05",
+      "title": "Unknown payer, page 1 of 2 (partial)",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "clean",
+        "partial",
+        "unknown_coverage"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "C06",
+      "title": "Bilateral imaging lines LT/RT (modifiers visible)",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "clean",
+        "modifiers",
+        "duplicate_lookalike"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A01",
+      "title": "Quantity × price below printed amount",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 6684,
+        "got": 6684
+      }
+    },
+    {
+      "id": "A02",
+      "title": "Understatement is reported, not added",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A03",
+      "title": "Two independent line errors",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 3500,
+        "got": 3500
+      }
+    },
+    {
+      "id": "A04",
+      "title": "Line error not carried into printed total (total uses corrected amount)",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "arithmetic",
+        "overlap"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A05",
+      "title": "Total charges differ from line sum",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic",
+        "subtotal"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A06",
+      "title": "Balance does not equal charges + adjustments + payments",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic",
+        "balance",
+        "insured"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A07",
+      "title": "Unit price missing: arithmetic abstains",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "arithmetic",
+        "missing"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "A08",
+      "title": "Overlap: arithmetic error on a self-pay line also above gross and cash",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "arithmetic",
+        "overlap",
+        "self_pay"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 1500,
+        "got": 1500
+      }
+    },
+    {
+      "id": "D01",
+      "title": "Identical lines, modifiers column visible",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "duplicate"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "D02",
+      "title": "Identical lines, no modifier column",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "duplicate",
+        "unknown_modifiers"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M01",
+      "title": "MAI 3: units summed across two lines exceed MUE",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "mue",
+        "mai3"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M02",
+      "title": "MAI 2: two administrations on the same date",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "mue",
+        "mai2"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M03",
+      "title": "MAI 1: per-line limit exceeded on one line (fixture)",
+      "snapshot": "fixture",
+      "holdout": false,
+      "tags": [
+        "mue",
+        "mai1",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M04",
+      "title": "MAI 1: split across lines within limit (fixture)",
+      "snapshot": "fixture",
+      "holdout": true,
+      "tags": [
+        "mue",
+        "mai1",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M05",
+      "title": "Units unknown: MUE abstains",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "mue",
+        "missing"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "M06",
+      "title": "Service date before the MUE quarter",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "mue",
+        "date",
+        "inactive"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "P01",
+      "title": "Active indicator-0 pair same date (fixture)",
+      "snapshot": "fixture",
+      "holdout": false,
+      "tags": [
+        "ptp",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "P02",
+      "title": "Indicator-1 pair with modifier 59 documented (fixture)",
+      "snapshot": "fixture",
+      "holdout": false,
+      "tags": [
+        "ptp",
+        "modifiers",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "P03",
+      "title": "Deleted edit does not fire (fixture)",
+      "snapshot": "fixture",
+      "holdout": true,
+      "tags": [
+        "ptp",
+        "inactive",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "P04",
+      "title": "Indicator-1 pair, modifiers not shown (fixture)",
+      "snapshot": "fixture",
+      "holdout": true,
+      "tags": [
+        "ptp",
+        "unknown_modifiers",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B01",
+      "title": "Insured line priced 50% above the published gross charge",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "insured"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B02",
+      "title": "Ambiguous code (several items, different prices) abstains",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "ambiguous_mrf"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B03",
+      "title": "Self-pay confirmed, two lines at gross: ask about cash price",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "self_pay"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B04",
+      "title": "Self-pay not confirmed: no cash-price question",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "payer_ambiguous"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B05",
+      "title": "Self-pay with a discount already applied",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "benchmark",
+        "self_pay",
+        "credits"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B06",
+      "title": "Different hospital (not matched to reference facility)",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "benchmark",
+        "facility_mismatch"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B07",
+      "title": "Insured: charge above consistent published negotiated maximum (fixture)",
+      "snapshot": "fixture",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "insured",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B08",
+      "title": "Separately paid Medicare amount, ratio above 5× (fixture)",
+      "snapshot": "fixture",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "medicare",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B11",
+      "title": "Medicare ratio below threshold (3.9×) stays quiet (fixture)",
+      "snapshot": "fixture",
+      "holdout": true,
+      "tags": [
+        "benchmark",
+        "medicare",
+        "fixture"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B09",
+      "title": "Drug with ASP limit but unknown packaging: R9 abstains",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "benchmark",
+        "medicare",
+        "packaged"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "B10",
+      "title": "Professional statement: facility references do not apply",
+      "snapshot": "public",
+      "holdout": true,
+      "tags": [
+        "benchmark",
+        "professional"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "T01",
+      "title": "Line dated after the visit",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "date"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "T02",
+      "title": "Missing line date",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "date",
+        "missing"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "S01",
+      "title": "Routine supply billed separately",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "supply"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    }
+  ]
+}

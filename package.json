@@ -14,7 +14,8 @@
     "data:seed": "node --import tsx scripts/build-seed.ts",
     "data:ingest": "pnpm data:ingest:hospital && node scripts/ingest/ncci/extract-mue-oph.mjs && node scripts/ingest/medicare/extract-asp-2026q4.mjs && pnpm data:seed",
     "data:coverage": "node -e \"const c=require('./data/seed/coverage.json');console.log(JSON.stringify({gate:c.gate,codes:c.codes,per_source:c.per_source},null,1));process.exit(c.gate.passed?0:3)\"",
-    "data:verify": "node --import tsx scripts/data-verify.ts"
+    "data:verify": "node --import tsx scripts/data-verify.ts",
+    "eval": "node --import tsx scripts/eval/run.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
