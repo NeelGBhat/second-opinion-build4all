@@ -1,9 +1,9 @@
 {
   "generated_by": "scripts/eval/run.ts",
-  "commit": "6c11071",
+  "commit": "ef2ea68",
   "working_tree_dirty": true,
   "engine_version": "1.0.0",
-  "dataset_hash": "aa8274839cc8561a",
+  "dataset_hash": "d1c7af73f74710e9",
   "generator_seed": 20261210,
   "public_snapshot": "public-ccb7b28bf56d",
   "fixture_snapshot": "test-snap-1",
@@ -14,19 +14,19 @@
     "mrf_lookback_days": 365,
     "supply_phrases": "24 phrases"
   },
-  "cases": 40,
+  "cases": 47,
   "holdout_cases": 11,
   "fixture_cases": 9,
-  "passed": 40,
-  "headline_exact": 40,
+  "passed": 47,
+  "headline_exact": 47,
   "clean_cases": 6,
   "clean_false_findings": 0,
   "totals": {
-    "tp": 24,
+    "tp": 29,
     "fp": 0,
     "fn": 0,
-    "abstain_expected": 14,
-    "abstain_hit": 14,
+    "abstain_expected": 20,
+    "abstain_hit": 20,
     "precision": 1,
     "recall": 1
   },
@@ -59,11 +59,11 @@
       "recall": 1
     },
     "R4": {
-      "tp": 9,
+      "tp": 14,
       "fp": 0,
       "fn": 0,
-      "abstain_expected": 1,
-      "abstain_hit": 1,
+      "abstain_expected": 6,
+      "abstain_hit": 6,
       "precision": 1,
       "recall": 1
     },
@@ -80,8 +80,8 @@
       "tp": 4,
       "fp": 0,
       "fn": 0,
-      "abstain_expected": 2,
-      "abstain_hit": 2,
+      "abstain_expected": 3,
+      "abstain_hit": 3,
       "precision": 1,
       "recall": 1
     },
@@ -845,6 +845,139 @@
       "holdout": false,
       "tags": [
         "supply"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V01",
+      "title": "Erroneous line reversed and re-billed correctly: nothing reaches the balance",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "arithmetic",
+        "credits"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V02",
+      "title": "Difference within unit-price rounding (100 × 0.12 printed 12.40)",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "arithmetic",
+        "rounding"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V03",
+      "title": "Printed total already corrects one of two line errors: only the other counts",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "arithmetic",
+        "totals"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 2700,
+        "got": 2700
+      }
+    },
+    {
+      "id": "V04",
+      "title": "Balance already leaves the line excess out: not an amount to ask about",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "arithmetic",
+        "totals"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V05",
+      "title": "Self-pay balance well below charges, adjustments not printed: cash-price figure withheld",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "benchmark",
+        "self_pay"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Negative quantity with unsigned amount (misread reversal): no arithmetic claim",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "arithmetic",
+        "ocr"
+      ],
+      "pass": true,
+      "fp": [],
+      "fn": [],
+      "missed_abstentions": [],
+      "headline": {
+        "expected": 0,
+        "got": 0
+      }
+    },
+    {
+      "id": "V07",
+      "title": "Units charged, reversed and re-billed: unit limit counts only standing units",
+      "snapshot": "public",
+      "holdout": false,
+      "tags": [
+        "review",
+        "mue",
+        "credits"
       ],
       "pass": true,
       "fp": [],

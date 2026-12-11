@@ -1,6 +1,6 @@
 {
   "id": "C",
-  "spec_sha256": "adcd43a9bcc25ebf37bc5c4971febeb787209170ff79a9f02e09c95feebcd805",
+  "spec_sha256": "22d2e5362dc610ed8a9ed4dd77478be87c1231d337c45d9889df0dbcd9222402",
   "produced_from": "bill.pdf",
   "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
   "pdfjs_dist": "6.5.438",
@@ -107,7 +107,7 @@
       "kind": "charge",
       "service_date": "2026-12-01",
       "revenue_code": "0320",
-      "code": "73030",
+      "code": null,
       "charge_code": null,
       "modifiers": [
         "LT"
@@ -126,7 +126,6 @@
         "original": {
           "date": "12/01/2026",
           "rev": "0320",
-          "code": "73030",
           "mod": "LT",
           "description": "X-RAY SHOULDER 2+ VIEWS",
           "qty": "1",
@@ -142,7 +141,7 @@
       "kind": "charge",
       "service_date": "2026-12-01",
       "revenue_code": "0320",
-      "code": "73030",
+      "code": null,
       "charge_code": null,
       "modifiers": [
         "RT"
@@ -161,7 +160,6 @@
         "original": {
           "date": "12/01/2026",
           "rev": "0320",
-          "code": "73030",
           "mod": "RT",
           "description": "X-RAY SHOULDER 2+ VIEWS",
           "qty": "1",

@@ -1,24 +1,24 @@
-# Engine evaluation — 40 synthetic bills
+# Engine evaluation — 47 synthetic bills
 
-commit `6c11071` (working tree dirty) · engine 1.0.0 · dataset `aa8274839cc8561a` · public snapshot `public-ccb7b28bf56d`
+commit `ef2ea68` (working tree dirty) · engine 1.0.0 · dataset `d1c7af73f74710e9` · public snapshot `public-ccb7b28bf56d`
 
 > Synthetic bills authored by the project with predeclared truth. Measures rule logic against its own specification, not real-world accuracy. Fixture cases use a synthetic reference snapshot because the real PTP/OPPS files are not loaded.
 
-**40/40 cases pass** · headline exact 40/40 · clean controls 6 with 0 findings · holdout 11 · fixture-based 9
+**47/47 cases pass** · headline exact 47/47 · clean controls 6 with 0 findings · holdout 11 · fixture-based 9
 
 | Rule | TP | FP | FN | Precision | Recall | Expected abstentions hit |
 |---|---|---|---|---|---|---|
 | R1 | 1 | 0 | 0 | 100% | 100% | 1/1 |
 | R2 | 3 | 0 | 0 | 100% | 100% | 2/2 |
 | R3 | 1 | 0 | 0 | 100% | 100% | 1/1 |
-| R4 | 9 | 0 | 0 | 100% | 100% | 1/1 |
+| R4 | 14 | 0 | 0 | 100% | 100% | 6/6 |
 | R5 | 2 | 0 | 0 | 100% | 100% | 2/2 |
-| R6 | 4 | 0 | 0 | 100% | 100% | 2/2 |
+| R6 | 4 | 0 | 0 | 100% | 100% | 3/3 |
 | R7 | 1 | 0 | 0 | 100% | 100% | 3/3 |
 | R8 | 1 | 0 | 0 | 100% | 100% | 1/1 |
 | R9 | 1 | 0 | 0 | 100% | 100% | 1/1 |
 | R10 | 1 | 0 | 0 | 100% | 100% | 0/0 |
-| **All** | 24 | 0 | 0 | 100% | 100% | 14/14 |
+| **All** | 29 | 0 | 0 | 100% | 100% | 20/20 |
 
 | Case | Pass | Notes |
 |---|---|---|
@@ -62,3 +62,10 @@ commit `6c11071` (working tree dirty) · engine 1.0.0 · dataset `aa8274839cc856
 | T01 Line dated after the visit | yes |  |
 | T02 Missing line date | yes |  |
 | S01 Routine supply billed separately | yes |  |
+| V01 Erroneous line reversed and re-billed correctly: nothing reaches the balance | yes |  |
+| V02 Difference within unit-price rounding (100 × 0.12 printed 12.40) | yes |  |
+| V03 Printed total already corrects one of two line errors: only the other counts | yes |  |
+| V04 Balance already leaves the line excess out: not an amount to ask about | yes |  |
+| V05 Self-pay balance well below charges, adjustments not printed: cash-price figure withheld | yes |  |
+| V06 Negative quantity with unsigned amount (misread reversal): no arithmetic claim | yes |  |
+| V07 Units charged, reversed and re-billed: unit limit counts only standing units | yes |  |

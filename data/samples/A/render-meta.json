@@ -1,6 +1,6 @@
 {
   "id": "A",
-  "spec_sha256": "711a37dd792b0a23d1658edb269d6baaa8a25346fa5026019c37c4a59be42520",
+  "spec_sha256": "c4ab975b0e53d3ea799aecfd01e427b21e55623b1b4f29ee6eb1f546340fa318",
   "pages": 1,
   "rows": 7,
   "renderer": "scripts/samples/render.ts",

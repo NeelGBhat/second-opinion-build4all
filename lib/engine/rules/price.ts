@@ -7,7 +7,7 @@ import { multiplyQuantityCents } from '../../schema/money';
 import { parseDosage } from '../../data/units';
 import type { Finding, Unchecked } from '../types';
 import {
-  charges, facilityOutpatientReason, findingId, hospitalCitation, inRange, lineMeasure, lineValues, msg, rateCitation, resolveHospital,
+  liveCharges, reversals, facilityOutpatientReason, findingId, hospitalCitation, inRange, lineMeasure, lineValues, msg, rateCitation, resolveHospital,
   sameMeasure, summarize, uncheck, type Ctx, type RuleOutput,
 } from '../helpers';
 import type { RuleId, Classification, Evidence, UncheckedReason } from '../types';
@@ -18,7 +18,7 @@ function hospitalRule(ctx: Ctx, spec: Spec, na: UncheckedReason | null, lineGate
   if (na) return { findings: [], unchecked: [], summary: summarize(spec.rule, [], [], [], na) };
   const findings: Finding[] = [];
   const unchecked: Unchecked[] = [];
-  const ch = charges(ctx.bill);
+  const ch = liveCharges(ctx.bill);
   const gate = lineGate?.() ?? null;
   for (const l of ch) {
     if (gate) { unchecked.push(uncheck(spec.rule, [l.id], gate)); continue; }
@@ -54,7 +54,14 @@ export function r5(ctx: Ctx): RuleOutput {
 export function r6(ctx: Ctx): RuleOutput {
   const b = ctx.bill;
   const na = hospitalNa(ctx) ?? (b.payer === 'self_pay' && b.self_pay_confirmed ? null : 'not_self_pay');
-  const hasDiscounts = b.lines.some((l) => l.kind === 'adjustment' || l.kind === 'credit') || (b.totals.adjustments_cents ?? 0) !== 0;
+  // Discounts that cannot be allocated to lines make a per-line cash-price figure unreliable: itemized adjustments,
+  // credits that are not same-statement reversals, a printed adjustments total, or a balance below charges with no
+  // adjustments printed at all (an account-level discount may be hiding there).
+  const reversalCredits = new Set(reversals(b).values());
+  const { total_charges_cents: tc, adjustments_cents: adj, payments_cents: pay, balance_due_cents: bal } = b.totals;
+  const hasAdjLines = b.lines.some((l) => l.kind === 'adjustment');
+  const hasDiscounts = hasAdjLines || b.lines.some((l) => l.kind === 'credit' && !reversalCredits.has(l.id)) || (adj ?? 0) !== 0
+    || (adj === null && !hasAdjLines && tc !== null && bal !== null && bal < tc + (pay ?? 0));
   return hospitalRule(ctx, { rule: 'R6', field: 'cash_cents', classification: 'cash_price_question', evidence: 'moderate', base: 'r6', withAmount: true }, na,
     () => (hasDiscounts ? 'discounts_not_allocable' : null));
 }
@@ -69,7 +76,7 @@ export function r9(ctx: Ctx): RuleOutput {
   if (na) return { findings: [], unchecked: [], summary: summarize('R9', [], [], [], na) };
   const findings: Finding[] = [];
   const unchecked: Unchecked[] = [];
-  const ch = charges(ctx.bill);
+  const ch = liveCharges(ctx.bill);
   for (const l of ch) {
     if (!l.code) { unchecked.push(uncheck('R9', [l.id], 'no_code')); continue; }
     const code = l.code.toUpperCase();

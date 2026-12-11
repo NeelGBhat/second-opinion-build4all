@@ -1,7 +1,7 @@
 import type { Bill, BillLine } from '../schema/bill';
 import type { HospitalItem, MedicareRate, ReferenceSnapshot, SourceRef } from '../schema/reference';
 import { classifyCode } from '../data/licensing';
-import { fromHptDrugUnit, parseDosage, type Measure } from '../data/units';
+import { formatMeasure, fromHptDrugUnit, parseDosage, type Measure } from '../data/units';
 import type { CheckSummary, EngineConfig, Finding, MessageRef, Param, ReceiptValue, ReferenceCitation, RuleId, Unchecked, UncheckedReason } from './types';
 
 export type Ctx = { bill: Bill; snap: ReferenceSnapshot; cfg: EngineConfig; order: Map<string, number> };
@@ -56,6 +56,26 @@ export function summarize(rule: RuleId, eligible: string[], findings: Finding[],
 }
 
 export const charges = (b: Bill) => b.lines.filter((l) => l.kind === 'charge');
+
+/**
+ * Charges cancelled on the same statement by an equal-and-opposite reversal credit
+ * (same code, charge code and date). Returns charge id → credit id; each credit cancels at most one charge.
+ */
+export function reversals(b: Bill): Map<string, string> {
+  const ch = charges(b);
+  const out = new Map<string, string>();
+  for (const c of b.lines.filter((l) => l.kind === 'credit' && l.amount_cents !== null)) {
+    const hit = ch.find((l) => !out.has(l.id) && l.code === c.code && l.charge_code === c.charge_code && l.service_date === c.service_date && l.amount_cents === -c.amount_cents!);
+    if (hit) out.set(hit.id, c.id);
+  }
+  return out;
+}
+
+/** Charges still standing after same-statement reversals: what the patient is actually billed for. */
+export function liveCharges(b: Bill) {
+  const rev = reversals(b);
+  return charges(b).filter((l) => !rev.has(l.id));
+}
 
 /** Facility-component, outpatient statement — required for hospital-outpatient references. */
 export function facilityOutpatientReason(b: Bill): UncheckedReason | null {
@@ -115,6 +135,13 @@ export function resolveHospital(ctx: Ctx, l: BillLine, field: 'gross_cents' | 'c
   return { ok: true, items: cands, value, measure };
 }
 
+/** Reference unit for receipts: "50 mg" from the MRF's coded "50 ME"; raw text if the code is not recognised. */
+function unitText(qty: string | null, type: string | null): string | null {
+  if (!qty) return null;
+  const m = fromHptDrugUnit(qty, type);
+  return m ? formatMeasure(m) : `${Number(qty)} ${type ?? ''}`.trim();
+}
+
 export function hospitalCitation(ctx: Ctx, items: HospitalItem[], field: 'gross_cents' | 'cash_cents' | 'max_cents', value: number): ReferenceCitation {
   const it = items[0];
   const lines = items.flatMap((i) => i.source_lines.slice(0, 1));
@@ -124,7 +151,7 @@ export function hospitalCitation(ctx: Ctx, items: HospitalItem[], field: 'gross_
     { label: 'ref.description', value: it.description, kind: 'text' },
     { label: 'ref.code', value: it.hcpcs, kind: 'code' },
     { label: 'ref.chargemaster', value: items.map((i) => i.cdm).join(', '), kind: 'text' },
-    { label: 'ref.unit', value: it.drug_unit ? `${Number(it.drug_unit)} ${it.drug_unit_type}` : null, kind: 'text' },
+    { label: 'ref.unit', value: unitText(it.drug_unit, it.drug_unit_type), kind: 'text' },
     { label: `ref.${field}`, value, kind: 'money' },
     { label: 'ref.file_date', value: fac?.mrf_last_updated ?? null, kind: 'date' },
   ]);

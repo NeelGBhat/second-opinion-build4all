@@ -25,3 +25,22 @@ R3 runs only against synthetic test fixtures (never shown as real references).
 
 ## 2026-12-10 · Medicare amounts stored in mills
 ASP limits are published to $0.001; storing integer mills avoids rounding the reference.
+
+## 2026-12-10 · Independent false-positive review: 9 issues fixed, 7 eval regressions added
+Reviewer (fresh agent, brief's verbatim prompt) reproduced 6 wrong-dollar paths; tests in `tests/review/adversarial.test.ts`
+failed 9/15 before, pass after. Changes (all conservative: fewer claims, never more):
+- Same-statement reversals (credit = −charge, same code/date) are matched once (`reversals()`); R4 abstains on both
+  (`reversed_on_statement`); R1/R2/R3/R5–R10 evaluate only standing charges; R6 no longer treats a reversal as a discount.
+- R4 line abstains when |diff| ≤ |qty| × ½¢ (`unit_price_rounding`) or signs disagree (`sign_mismatch`).
+  Extraction leaves sub-cent unit prices empty with a `sub_cent_price` warning instead of rounding.
+- Headline counts a line only if printed totals do not contradict it: a unique subset of line errors that explains a
+  subtotal or balance gap is "already corrected"; an unexplained gap removes all line errors from the headline (`totals_disagree`).
+- R6 abstains (`discounts_not_allocable`) when the balance is below charges and no adjustments are printed.
+- Receipts format MRF units ("50 mg", not "50 ME"); letter cites the reference date with "price on my date of service may differ".
+- Eval V01–V07 added (47 cases). Headline copy no longer claims the difference "reached your balance".
+
+## 2026-12-10 · Sample bills print no CPT codes
+The three demo bills previously printed 7 CPT code numbers that shipped in the browser bundle and receipts, outside the
+manifest allowlist (HCPCS Level II only). Those cells are now blank (revenue code + description only, as many itemized
+statements print); lines report "No billing code printed". CPT code numbers remain only in local tests/eval fixtures
+(never bundled). If the repo is made public, review `scripts/eval/cases.ts` and `tests/` for CPT code numbers first.

@@ -1,0 +1,14 @@
+# Never upload raw or local-only reference data (licensed CPT rows stay on this machine).
+data/raw
+data/work
+data/certs
+# Local tooling and artifacts
+.next
+node_modules
+test-results
+reports/e2e
+playwright-report
+docs/.obsidian
+.claude
+.env
+.env.*

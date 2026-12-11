@@ -34,6 +34,7 @@ export type WarningCode =
   | 'unparsed_date'
   | 'unparsed_quantity'
   | 'unparsed_money'
+  | 'sub_cent_price'
   | 'missing_description'
   | 'totals_value_missing'
   | 'no_text_layer'

@@ -1,6 +1,6 @@
 {
   "id": "A",
-  "spec_sha256": "711a37dd792b0a23d1658edb269d6baaa8a25346fa5026019c37c4a59be42520",
+  "spec_sha256": "c4ab975b0e53d3ea799aecfd01e427b21e55623b1b4f29ee6eb1f546340fa318",
   "produced_from": "bill.pdf",
   "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
   "pdfjs_dist": "6.5.438",
@@ -12,7 +12,7 @@
       "kind": "charge",
       "service_date": "2026-11-14",
       "revenue_code": "0450",
-      "code": "99284",
+      "code": null,
       "charge_code": null,
       "modifiers": [],
       "modifiers_visible": false,
@@ -29,7 +29,6 @@
         "original": {
           "date": "11/14/2026",
           "rev": "0450",
-          "code": "99284",
           "description": "EMERGENCY DEPT VISIT LEVEL 4",
           "qty": "1",
           "unit_price": "2,850.00",
@@ -140,7 +139,7 @@
       "kind": "charge",
       "service_date": "2026-11-14",
       "revenue_code": "0260",
-      "code": "96374",
+      "code": null,
       "charge_code": null,
       "modifiers": [],
       "modifiers_visible": false,
@@ -157,7 +156,6 @@
         "original": {
           "date": "11/14/2026",
           "rev": "0260",
-          "code": "96374",
           "description": "IV PUSH SINGLE OR INITIAL DRUG",
           "qty": "1",
           "unit_price": "485.00",
@@ -172,7 +170,7 @@
       "kind": "charge",
       "service_date": "2026-11-14",
       "revenue_code": "0301",
-      "code": "80053",
+      "code": null,
       "charge_code": null,
       "modifiers": [],
       "modifiers_visible": false,
@@ -189,7 +187,6 @@
         "original": {
           "date": "11/14/2026",
           "rev": "0301",
-          "code": "80053",
           "description": "COMPREHENSIVE METABOLIC PANEL",
           "qty": "1",
           "unit_price": "212.00",

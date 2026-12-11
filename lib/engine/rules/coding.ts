@@ -6,7 +6,7 @@ import { parseDosage } from '../../data/units';
 import { classifyCode } from '../../data/licensing';
 import type { BillLine } from '../../schema/bill';
 import type { Finding, Unchecked } from '../types';
-import { charges, citation, facilityOutpatientReason, findingId, inRange, lineMeasure, lineValues, msg, sameMeasure, sortIds, summarize, uncheck, type Ctx, type RuleOutput } from '../helpers';
+import { liveCharges, citation, facilityOutpatientReason, findingId, inRange, lineMeasure, lineValues, msg, sameMeasure, sortIds, summarize, uncheck, type Ctx, type RuleOutput } from '../helpers';
 
 const qtyNum = (q: string) => Number(q);
 
@@ -15,7 +15,7 @@ export function r2(ctx: Ctx): RuleOutput {
   if (na) return { findings: [], unchecked: [], summary: summarize('R2', [], [], [], na) };
   const findings: Finding[] = [];
   const unchecked: Unchecked[] = [];
-  const ch = charges(ctx.bill);
+  const ch = liveCharges(ctx.bill);
   const ok: { l: BillLine; code: string }[] = [];
   for (const l of ch) {
     if (!l.code) { unchecked.push(uncheck('R2', [l.id], 'no_code')); continue; }
@@ -73,7 +73,7 @@ export function r3(ctx: Ctx): RuleOutput {
   if (na) return { findings: [], unchecked: [], summary: summarize('R3', [], [], [], na) };
   const findings: Finding[] = [];
   const unchecked: Unchecked[] = [];
-  const ch = charges(ctx.bill).filter((l) => l.code);
+  const ch = liveCharges(ctx.bill).filter((l) => l.code);
   for (let i = 0; i < ch.length; i++) {
     for (let j = i + 1; j < ch.length; j++) {
       const a = ch[i], b = ch[j];

@@ -20,6 +20,8 @@ export const en: Record<string, string> = {
   'r4.balance.equation': '{total} + {adj} + {pay} = {expected} · printed {printed} · difference {diff}',
   'r4.note.not_added': 'Shown separately. Not added to the amount to ask about.',
   'r4.note.total_uses_corrected': 'The printed total already uses the corrected amount, so this may be a printing error rather than an extra charge. Not counted in the amount to ask about.',
+  'r4.note.totals_disagree': 'The printed totals don’t match the lines in a way we can explain, so we can’t tell whether this difference reached your balance. Not counted in the amount to ask about.',
+  'r4.note.balance_uses_corrected': 'The printed balance already leaves this difference out, so it may be a printing error rather than an extra charge. Not counted in the amount to ask about.',
   'r4.note.subtotal_explained_by_lines': 'This difference is explained by the line error(s) above; it is not an additional amount.',
   // ---------- R1
   'r1.title': 'Same line appears {count} times: {description}',
@@ -111,6 +113,9 @@ export const en: Record<string, string> = {
   'reason.unit_mismatch': 'The unit on the bill differs from the reference unit.',
   'reason.modifier_mismatch': 'No published item has the same modifiers.',
   'reason.price_missing': 'Unit price or quantity is missing.',
+  'reason.reversed_on_statement': 'This charge is reversed by a matching credit on the same statement, so it does not reach your balance.',
+  'reason.unit_price_rounding': 'The difference is small enough to come from the unit price being rounded to the cent.',
+  'reason.sign_mismatch': 'The quantity and the amount have opposite signs. Check whether a minus sign or parentheses were misread.',
   'reason.fields_missing': 'Quantity, unit price or amount is missing.',
   'reason.facility_not_matched': 'The bill is not matched to a hospital whose price file we loaded.',
   'reason.setting_not_outpatient': 'These references apply to outpatient hospital care only.',

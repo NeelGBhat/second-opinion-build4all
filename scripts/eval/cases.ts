@@ -178,5 +178,29 @@ export function buildCases(pub: ReferenceSnapshot, fix: ReferenceSnapshot): Eval
   add({ id: 'S01', title: 'Routine supply billed separately', snapshot: 'public', holdout: false, tags: ['supply'],
     bill: B([item(1, J1200, 'cash'), L(2, { revenue_code: '0270', description: 'IV START KIT', unit_price_cents: 3800, amount_cents: 3800 })]), expected: [{ rule: 'R10', lines: ['L2'] }], abstain: [], headline_cents: 0 });
 
+  // ---------------- adversarial regressions from the independent false-positive review (2026-12-10)
+  { const c = J0780.cash_cents!; add({ id: 'V01', title: 'Erroneous line reversed and re-billed correctly: nothing reaches the balance', snapshot: 'public', holdout: false, tags: ['review', 'arithmetic', 'credits'],
+    bill: B([item(1, J0780, 'cash', '2', { amount_cents: c * 3 }), item(2, J0780, 'cash', '-2', { kind: 'credit', amount_cents: -c * 3 }), item(3, J0780, 'cash', '2')]),
+    expected: [], abstain: [{ rule: 'R4', lines: ['L1'], reason: 'reversed_on_statement' }, { rule: 'R4', lines: ['L2'], reason: 'reversed_on_statement' }], headline_cents: 0 }); }
+  add({ id: 'V02', title: 'Difference within unit-price rounding (100 × 0.12 printed 12.40)', snapshot: 'public', holdout: false, tags: ['review', 'arithmetic', 'rounding'],
+    bill: B([L(1, { quantity: '100', unit_price_cents: 12, amount_cents: 1240 })]), expected: [], abstain: [{ rule: 'R4', lines: ['L1'], reason: 'unit_price_rounding' }], headline_cents: 0 });
+  { const c = J0780.cash_cents!; const lines = [item(1, J0780, 'cash', '2', { amount_cents: c * 3 }), item(2, J1200, 'cash', '1', { amount_cents: J1200.cash_cents! + 2700 })];
+    const printed = lines.reduce((s, l) => s + l.amount_cents!, 0);
+    add({ id: 'V03', title: 'Printed total already corrects one of two line errors: only the other counts', snapshot: 'public', holdout: false, tags: ['review', 'arithmetic', 'totals'],
+      bill: B(lines, { totals: { total_charges_cents: printed - c, adjustments_cents: null, payments_cents: null, balance_due_cents: null } }),
+      expected: [{ rule: 'R4', variant: 'line', lines: ['L1'] }, { rule: 'R4', variant: 'line', lines: ['L2'] }, { rule: 'R4', variant: 'subtotal', lines: [] }], abstain: [], headline_cents: 2700 }); }
+  { const c = J0780.cash_cents!; const lines = [item(1, J0780, 'cash', '2', { amount_cents: c * 3 })];
+    add({ id: 'V04', title: 'Balance already leaves the line excess out: not an amount to ask about', snapshot: 'public', holdout: false, tags: ['review', 'arithmetic', 'totals'],
+      bill: B(lines, { totals: { total_charges_cents: c * 3, adjustments_cents: 0, payments_cents: 0, balance_due_cents: c * 2 } }),
+      expected: [{ rule: 'R4', variant: 'line', lines: ['L1'] }, { rule: 'R4', variant: 'balance', lines: [] }], abstain: [], headline_cents: 0 }); }
+  { const g = J1200.gross_cents!; add({ id: 'V05', title: 'Self-pay balance well below charges, adjustments not printed: cash-price figure withheld', snapshot: 'public', holdout: false, tags: ['review', 'benchmark', 'self_pay'],
+    bill: B([item(1, J1200, 'gross')], { totals: { total_charges_cents: g, adjustments_cents: null, payments_cents: null, balance_due_cents: Math.round(g * 0.65) } }),
+    expected: [], abstain: [{ rule: 'R6', lines: ['L1'], reason: 'discounts_not_allocable' }], headline_cents: 0 }); }
+  add({ id: 'V06', title: 'Negative quantity with unsigned amount (misread reversal): no arithmetic claim', snapshot: 'public', holdout: false, tags: ['review', 'arithmetic', 'ocr'],
+    bill: B([L(1, { description: 'REVERSAL SYNTHETIC LINE', quantity: '-1', unit_price_cents: 5000, amount_cents: 5000 })]), expected: [], abstain: [{ rule: 'R4', lines: ['L1'], reason: 'sign_mismatch' }], headline_cents: 0 });
+  { const c = J1200.cash_cents!; add({ id: 'V07', title: 'Units charged, reversed and re-billed: unit limit counts only standing units', snapshot: 'public', holdout: false, tags: ['review', 'mue', 'credits'],
+    bill: B([item(1, J1200, 'cash', '6'), item(2, J1200, 'cash', '-6', { kind: 'credit', amount_cents: -c * 6 }), item(3, J1200, 'cash', '6')]),
+    expected: [], abstain: [{ rule: 'R4', lines: ['L1'], reason: 'reversed_on_statement' }], headline_cents: 0 }); }
+
   return cases;
 }

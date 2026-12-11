@@ -67,7 +67,12 @@ export function tableToBill(table: ExtractedTable, source: ExtractionSource): To
       }
       return v;
     };
-    const unit_price_cents = money('unit_price');
+    let unit_price_cents = money('unit_price');
+    if (c.unit_price !== null && /\.\d{3,}\s*\)?$/.test(c.unit_price.trim())) {
+      // A price like 0.0123 cannot be held in whole cents; rounding it would invent an arithmetic difference.
+      warnings.push({ code: 'sub_cent_price', message: `Unit price "${c.unit_price}" on page ${r.page}, row ${r.row} has fractions of a cent; it was left empty for you to check.`, ...at, column: 'unit_price', text: c.unit_price });
+      unit_price_cents = null;
+    }
     const amount_cents = money('amount');
     const description = c.description ?? '';
     if (c.description === null) {

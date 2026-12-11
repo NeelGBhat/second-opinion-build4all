@@ -1,6 +1,6 @@
 {
   "id": "B",
-  "spec_sha256": "870b4fa80d56b5bcc294613175a96ee97a12a14e3723620dd77d2399065ae2dd",
+  "spec_sha256": "4d3eeb47f0cb088e64787e1f5d1f9ec291b5ae83b34f0b48a8e5a44b78194c11",
   "produced_from": "bill.pdf",
   "produced_by": "pdf_text (scripts/samples/cache-extract.ts)",
   "pdfjs_dist": "6.5.438",
@@ -12,7 +12,7 @@
       "kind": "charge",
       "service_date": "2026-10-21",
       "revenue_code": "0450",
-      "code": "99283",
+      "code": null,
       "charge_code": null,
       "modifiers": [],
       "modifiers_visible": false,
@@ -29,7 +29,6 @@
         "original": {
           "date": "10/21/2026",
           "rev": "0450",
-          "code": "99283",
           "description": "EMERGENCY DEPT VISIT LEVEL 3",
           "qty": "1",
           "unit_price": "1,425.00",
@@ -172,7 +171,7 @@
       "kind": "charge",
       "service_date": "2026-10-21",
       "revenue_code": "0300",
-      "code": "85025",
+      "code": null,
       "charge_code": null,
       "modifiers": [],
       "modifiers_visible": false,
@@ -189,7 +188,6 @@
         "original": {
           "date": "10/21/2026",
           "rev": "0300",
-          "code": "85025",
           "description": "CBC WITH AUTOMATED DIFFERENTIAL",
           "qty": "1",
           "unit_price": "148.00",

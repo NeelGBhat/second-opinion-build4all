@@ -2,36 +2,133 @@
   "id": "A",
   "authored": "By hand from spec.json and the public snapshot values on 2026-12-10, before the engine was run on this sample.",
   "confirm": {
-    "reference_facility_id": "wthd-fremont", "setting": "outpatient", "component": "facility",
-    "payer": "self_pay", "self_pay_confirmed": true, "completeness": "complete",
-    "service_from": "2026-11-14", "service_to": "2026-11-14",
-    "line_units": { "L2": "50 MG", "L3": "10 MG", "L4": "4 MG" },
+    "reference_facility_id": "wthd-fremont",
+    "setting": "outpatient",
+    "component": "facility",
+    "payer": "self_pay",
+    "self_pay_confirmed": true,
+    "completeness": "complete",
+    "service_from": "2026-11-14",
+    "service_to": "2026-11-14",
+    "line_units": {
+      "L2": "50 MG",
+      "L3": "10 MG",
+      "L4": "4 MG"
+    },
     "line_kinds": {}
   },
-  "suggested_units": { "L2": "50 MG", "L3": "10 MG", "L4": "4 MG" },
+  "suggested_units": {
+    "L2": "50 MG",
+    "L3": "10 MG",
+    "L4": "4 MG"
+  },
   "findings": [
-    { "rule": "R4", "variant": "line", "lines": ["L3"], "amount_cents": 10282, "counts_toward_headline": true, "why": "2 × $102.82 = $205.64; printed $308.46; total charges printed $4,020.20 = sum of printed lines, so the extra $102.82 is carried into the balance" },
-    { "rule": "R6", "lines": ["L2"], "amount_cents": 3565, "counts_toward_headline": false, "why": "self-pay confirmed; $101.87 billed vs published cash $66.22 per 50 MG" },
-    { "rule": "R6", "lines": ["L3"], "amount_cents": 7196, "counts_toward_headline": false, "why": "($102.82 − $66.84) × 2" },
-    { "rule": "R10", "lines": ["L7"], "amount_cents": null, "counts_toward_headline": false, "why": "IV START KIT is on the routine-supply list" }
+    {
+      "rule": "R4",
+      "variant": "line",
+      "lines": [
+        "L3"
+      ],
+      "amount_cents": 10282,
+      "counts_toward_headline": true,
+      "why": "2 × $102.82 = $205.64; printed $308.46; total charges printed $4,020.20 = sum of printed lines, so the extra $102.82 is carried into the balance"
+    },
+    {
+      "rule": "R6",
+      "lines": [
+        "L2"
+      ],
+      "amount_cents": 3565,
+      "counts_toward_headline": false,
+      "why": "self-pay confirmed; $101.87 billed vs published cash $66.22 per 50 MG"
+    },
+    {
+      "rule": "R6",
+      "lines": [
+        "L3"
+      ],
+      "amount_cents": 7196,
+      "counts_toward_headline": false,
+      "why": "($102.82 − $66.84) × 2"
+    },
+    {
+      "rule": "R10",
+      "lines": [
+        "L7"
+      ],
+      "amount_cents": null,
+      "counts_toward_headline": false,
+      "why": "IV START KIT is on the routine-supply list"
+    }
   ],
   "headline_cents": 10282,
   "abstain": [
-    { "rule": "R5", "lines": ["L1"], "reason": "reference_not_in_public_build" },
-    { "rule": "R5", "lines": ["L4"], "reason": "ambiguous_reference" },
-    { "rule": "R6", "lines": ["L4"], "reason": "ambiguous_reference" },
-    { "rule": "R5", "lines": ["L7"], "reason": "no_code" },
-    { "rule": "R9", "lines": ["L2"], "reason": "packaging_unknown" }
+    {
+      "rule": "R5",
+      "lines": [
+        "L1"
+      ],
+      "reason": "no_code"
+    },
+    {
+      "rule": "R5",
+      "lines": [
+        "L4"
+      ],
+      "reason": "ambiguous_reference"
+    },
+    {
+      "rule": "R6",
+      "lines": [
+        "L4"
+      ],
+      "reason": "ambiguous_reference"
+    },
+    {
+      "rule": "R5",
+      "lines": [
+        "L7"
+      ],
+      "reason": "no_code"
+    },
+    {
+      "rule": "R9",
+      "lines": [
+        "L2"
+      ],
+      "reason": "packaging_unknown"
+    }
   ],
   "demo_edit": {
     "note": "Signature moment: if the paper actually says 3 for line L3, correcting the transcription removes the arithmetic question and the cash-price question grows.",
-    "line": "L3", "field": "quantity", "from": "2", "to": "3",
+    "line": "L3",
+    "field": "quantity",
+    "from": "2",
+    "to": "3",
     "after": {
       "headline_cents": 0,
       "findings": [
-        { "rule": "R6", "lines": ["L2"], "amount_cents": 3565 },
-        { "rule": "R6", "lines": ["L3"], "amount_cents": 10794 },
-        { "rule": "R10", "lines": ["L7"], "amount_cents": null }
+        {
+          "rule": "R6",
+          "lines": [
+            "L2"
+          ],
+          "amount_cents": 3565
+        },
+        {
+          "rule": "R6",
+          "lines": [
+            "L3"
+          ],
+          "amount_cents": 10794
+        },
+        {
+          "rule": "R10",
+          "lines": [
+            "L7"
+          ],
+          "amount_cents": null
+        }
       ]
     }
   }

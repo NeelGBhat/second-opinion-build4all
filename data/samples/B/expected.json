@@ -2,19 +2,73 @@
   "id": "B",
   "authored": "By hand from spec.json and the public snapshot values on 2026-12-10, before the engine was run on this sample.",
   "confirm": {
-    "reference_facility_id": "wthd-fremont", "setting": "outpatient", "component": "facility",
-    "payer": "insured", "self_pay_confirmed": false, "completeness": "complete",
-    "service_from": "2026-10-21", "service_to": "2026-10-21",
-    "line_units": { "L2": "2 MG", "L3": "50 MG", "L4": "50 MG", "L5": "50 MG" },
-    "line_kinds": { "L5": "credit", "L7": "adjustment", "L8": "payment" }
+    "reference_facility_id": "wthd-fremont",
+    "setting": "outpatient",
+    "component": "facility",
+    "payer": "insured",
+    "self_pay_confirmed": false,
+    "completeness": "complete",
+    "service_from": "2026-10-21",
+    "service_to": "2026-10-21",
+    "line_units": {
+      "L2": "2 MG",
+      "L3": "50 MG",
+      "L4": "50 MG",
+      "L5": "50 MG"
+    },
+    "line_kinds": {
+      "L5": "credit",
+      "L7": "adjustment",
+      "L8": "payment"
+    }
   },
-  "suggested_units": { "L2": "2 MG", "L3": "50 MG", "L4": "50 MG", "L5": "50 MG" },
+  "suggested_units": {
+    "L2": "2 MG",
+    "L3": "50 MG",
+    "L4": "50 MG",
+    "L5": "50 MG"
+  },
   "findings": [],
   "headline_cents": 0,
   "why_clean": "Every line: qty × price = amount. Lines incl. the reversal sum to $1,799.75 = printed total. $1,799.75 − $980.00 − $520.00 = $299.75 = printed balance. The repeated J1200 is cancelled by its reversal. Prices equal the published gross charge, so R5 passes; R6 does not apply (insured).",
   "abstain": [
-    { "rule": "R5", "lines": ["L1"], "reason": "reference_not_in_public_build" },
-    { "rule": "R7", "lines": ["L2"], "reason": "ambiguous_reference" },
-    { "rule": "R9", "lines": ["L3"], "reason": "packaging_unknown" }
+    {
+      "rule": "R5",
+      "lines": [
+        "L1"
+      ],
+      "reason": "no_code"
+    },
+    {
+      "rule": "R7",
+      "lines": [
+        "L2"
+      ],
+      "reason": "ambiguous_reference"
+    },
+    {
+      "rule": "R9",
+      "lines": [
+        "L4"
+      ],
+      "reason": "packaging_unknown"
+    },
+    {
+      "rule": "R4",
+      "lines": [
+        "L3"
+      ],
+      "reason": "reversed_on_statement"
+    },
+    {
+      "rule": "R4",
+      "lines": [
+        "L5"
+      ],
+      "reason": "reversed_on_statement"
+    }
+  ],
+  "notes": [
+    "2026-12-10 review: L5 reverses L3 (first matching posting); L4 is the standing charge, so price/packaging checks apply to L4 and R4 abstains on the reversed pair."
   ]
 }

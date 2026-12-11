@@ -34,7 +34,7 @@ Each finding: rule ID, stable affected line IDs, classification, evidence streng
 - R1 exact duplicate line (same provider/date/code/amount/units, no distinct modifier/encounter) → "verify duplicate"; no recovery amount; missing modifier info → unchecked.
 - R2 MUE (Medicare outpatient hospital): MAI1 per line, MAI2/3 per date of service; MAI3 clinical w/ exceptions; units unknown → abstain; never binding on commercial bills.
 - R3 PTP (hospital outpatient): both codes, same date/provider/setting; indicator 0 no modifier exception, 1 needs context; ignore 9/deleted/inactive.
-- R4 arithmetic: units × unit price vs printed line amount; complete like-for-like subtotal vs lines incl. credits. Tolerance 1¢ per line. Never total charges vs balance; never incomplete pages.
+- R4 arithmetic: units × unit price vs printed line amount; complete like-for-like subtotal vs lines incl. credits. Tolerance 1¢ per line; abstain within |qty|×½¢ (unit-price rounding), on sign mismatch, and on same-statement reversals. Never total charges vs balance; never incomplete pages. A line counts only if printed subtotal/balance don't contradict it (see Decisions 2026-12-10 review).
 - R5 hospital gross charge: exact comparable item, line > 101% after unit normalization; multiple divergent rates/packaged/location mismatch → unchecked.
 - R6 self-pay cash price: explicitly confirmed self-pay + comparable cash price → question only, compute difference.
 - R7 published negotiated max: informational context only, no entitlement.

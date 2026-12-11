@@ -79,7 +79,8 @@ export type UncheckedReason =
   | 'setting_not_outpatient' | 'component_not_facility' | 'date_unknown' | 'interval_unknown' | 'reference_not_effective'
   | 'reference_date_distant' | 'not_self_pay' | 'discounts_not_allocable' | 'not_insured' | 'reference_not_loaded'
   | 'packaging_unknown' | 'no_medicare_rate' | 'units_unknown' | 'modifiers_not_shown' | 'details_missing'
-  | 'modifier_context_unknown' | 'statement_incomplete' | 'totals_missing' | 'no_mue' | 'credit_line' | 'packaged';
+  | 'modifier_context_unknown' | 'statement_incomplete' | 'totals_missing' | 'no_mue' | 'credit_line' | 'packaged'
+  | 'reversed_on_statement' | 'unit_price_rounding' | 'sign_mismatch';
 
 export type Unchecked = {
   rule: RuleId;

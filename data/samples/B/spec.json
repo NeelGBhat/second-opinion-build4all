@@ -2,19 +2,91 @@
   "id": "B",
   "title_en": "Insured emergency visit with a reversed charge (synthetic, no findings expected)",
   "facility_label": "Washington Hospital, Fremont CA",
-  "statement_period": { "from": "10/21/2026", "to": "10/21/2026" },
+  "statement_period": {
+    "from": "10/21/2026",
+    "to": "10/21/2026"
+  },
   "payer_label": "Commercial insurance",
   "show_modifiers": false,
   "rows": [
-    { "date": "10/21/2026", "rev": "0450", "code": "99283", "description": "EMERGENCY DEPT VISIT LEVEL 3", "qty": "1", "unit_price": "1,425.00", "amount": "1,425.00" },
-    { "date": "10/21/2026", "rev": "0636", "code": "J2060", "description": "LORAZEPAM INJ 2 MG", "qty": "1", "unit_price": "124.88", "amount": "124.88" },
-    { "date": "10/21/2026", "rev": "0636", "code": "J1200", "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG", "qty": "1", "unit_price": "101.87", "amount": "101.87" },
-    { "date": "10/21/2026", "rev": "0636", "code": "J1200", "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG", "qty": "1", "unit_price": "101.87", "amount": "101.87" },
-    { "date": "10/21/2026", "rev": "0636", "code": "J1200", "description": "REVERSAL DIPHENHYDRAMINE HCL INJ UP TO 50 MG", "qty": "-1", "unit_price": "101.87", "amount": "-101.87" },
-    { "date": "10/21/2026", "rev": "0300", "code": "85025", "description": "CBC WITH AUTOMATED DIFFERENTIAL", "qty": "1", "unit_price": "148.00", "amount": "148.00" },
-    { "date": "11/18/2026", "rev": "", "code": "", "description": "CONTRACTUAL ADJUSTMENT", "qty": "", "unit_price": "", "amount": "-980.00" },
-    { "date": "11/18/2026", "rev": "", "code": "", "description": "INSURANCE PAYMENT", "qty": "", "unit_price": "", "amount": "-520.00" }
+    {
+      "date": "10/21/2026",
+      "rev": "0450",
+      "code": "",
+      "description": "EMERGENCY DEPT VISIT LEVEL 3",
+      "qty": "1",
+      "unit_price": "1,425.00",
+      "amount": "1,425.00"
+    },
+    {
+      "date": "10/21/2026",
+      "rev": "0636",
+      "code": "J2060",
+      "description": "LORAZEPAM INJ 2 MG",
+      "qty": "1",
+      "unit_price": "124.88",
+      "amount": "124.88"
+    },
+    {
+      "date": "10/21/2026",
+      "rev": "0636",
+      "code": "J1200",
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "qty": "1",
+      "unit_price": "101.87",
+      "amount": "101.87"
+    },
+    {
+      "date": "10/21/2026",
+      "rev": "0636",
+      "code": "J1200",
+      "description": "DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "qty": "1",
+      "unit_price": "101.87",
+      "amount": "101.87"
+    },
+    {
+      "date": "10/21/2026",
+      "rev": "0636",
+      "code": "J1200",
+      "description": "REVERSAL DIPHENHYDRAMINE HCL INJ UP TO 50 MG",
+      "qty": "-1",
+      "unit_price": "101.87",
+      "amount": "-101.87"
+    },
+    {
+      "date": "10/21/2026",
+      "rev": "0300",
+      "code": "",
+      "description": "CBC WITH AUTOMATED DIFFERENTIAL",
+      "qty": "1",
+      "unit_price": "148.00",
+      "amount": "148.00"
+    },
+    {
+      "date": "11/18/2026",
+      "rev": "",
+      "code": "",
+      "description": "CONTRACTUAL ADJUSTMENT",
+      "qty": "",
+      "unit_price": "",
+      "amount": "-980.00"
+    },
+    {
+      "date": "11/18/2026",
+      "rev": "",
+      "code": "",
+      "description": "INSURANCE PAYMENT",
+      "qty": "",
+      "unit_price": "",
+      "amount": "-520.00"
+    }
   ],
-  "totals": { "total_charges": "1,799.75", "adjustments": "-980.00", "payments": "-520.00", "balance_due": "299.75" },
+  "totals": {
+    "total_charges": "1,799.75",
+    "adjustments": "-980.00",
+    "payments": "-520.00",
+    "balance_due": "299.75"
+  },
   "rows_per_page": 18
 }
