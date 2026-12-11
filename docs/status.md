@@ -1,18 +1,25 @@
 # Status
 
-Updated: 2026-12-10 22:05 PST · branch `main`
-**Release:** `55e2198` (implementation `afe0c56` + eval report), deployed to production and verified.
-Phase: 7 (film and handoff) ready, ~44 h before the Sat 18:30 internal target. Remaining work is the owner's (below).
+Updated: 2026-12-10 22:46 PST · branch `redesign/highlighter` (head c6c5551; not merged, not deployed)
+**Production:** still release `55e2198` (old worksheet look). **Redesign** "Highlighter on the bill" is done on the
+branch and verified locally; merging to `main` and redeploying waits for the owner's go-ahead.
 
-## Last verified at the release (22:00)
+## Redesign verified locally (`next start`, 22:40)
+- lint · typecheck · build clean; vitest 174/174; eval 47/47 (unchanged); e2e 14/14 (one new: home live check)
+- demo:check 39/39 · astryx doctor 0 fail (purity warning accepted: Astryx is selective) · impeccable detect: 0
+- impeccable finish review: "fix" → all 8 fixes applied (see Decisions 2026-12-10 · Redesign)
+- EN/ES, print (letter only), 320/390 px no sideways scroll, no console errors
+- Film stills and letters recaptured from 741ab7c; RUN-OF-SHOW/FILMING-CARD/DEVPOST labels updated
+- After merge + deploy: rerun `E2E_BASE_URL=… pnpm test:e2e` and `pnpm demo:check --url=…`
+
+## Last verified at release 55e2198 (22:00)
 - `pnpm lint` · `pnpm typecheck` · `pnpm build` → clean
 - `pnpm exec vitest run` → 14 files, 174 passed
 - `pnpm eval` → 47/47; TP 29 FP 0 FN 0; abstentions 20/20; headline 47/47; dataset d1c7af73f74710e9
-- `pnpm eval:extract` → PDF text 21/21 rows, all fields exact; OCR (PNG and scanned PDF) 21/21 rows, codes/dates/prices/amounts 21/21, quantity 20/21 (B's credit `-1` read as `1`; R4 abstains)
+- `pnpm eval:extract` → PDF text 21/21 exact; OCR quantity 20/21 (R4 abstains on the miss)
 - `pnpm test:e2e` → 13 passed on `next start`; 13 passed against production (`E2E_BASE_URL=https://second-opinion-build4all.vercel.app`)
 - `pnpm demo:check --url=https://second-opinion-build4all.vercel.app` → 48/48
 - `pnpm db:verify-local` → 29/29 (postgres:17, Supabase roles emulated)
-- Clean clone + `pnpm install --frozen-lockfile`, no `.env` → typecheck, 174 tests, eval 47/47, build OK
 - Reflow at 320 px: no sideways scroll on any page (e2e). No animations; reduced-motion guard in globals.css.
 
 ## Deployed
