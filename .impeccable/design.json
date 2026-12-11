@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T06:50:53.682913+00:00",
+  "title": "Design System: Second Opinion",
+  "extensions": {
+    "colorMeta": {
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "oklch(92.3% 0.005 134.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Statement Stock",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Statement Ink",
+        "canonical": "oklch(19.1% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(40.8% 0.007 106.7)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(88.1% 0.008 98.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(63.6% 0.009 99.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "pen": {
+        "role": "primary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "oklch(40.3% 0.181 271.0)",
+        "tonalRamp": [
+          "#06003f",
+          "#110d6b",
+          "#242c99",
+          "#3e51b9",
+          "#6279d2",
+          "#8ba0eb",
+          "#b6c8ff",
+          "#dfedff"
+        ]
+      },
+      "pen-soft": {
+        "role": "neutral",
+        "displayName": "Pen Wash",
+        "canonical": "oklch(94.0% 0.019 282.8)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242426",
+          "#3f3f43",
+          "#5d5d62",
+          "#7f7f87",
+          "#a3a4ad",
+          "#c9c9d5",
+          "#ecedfb"
+        ]
+      },
+      "hl-yellow": {
+        "role": "secondary",
+        "displayName": "Ask Yellow",
+        "canonical": "oklch(94.5% 0.168 104.4)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262513",
+          "#44411f",
+          "#64602a",
+          "#8a8337",
+          "#b1a843",
+          "#dacf4f",
+          "#fff45e"
+        ]
+      },
+      "hl-green": {
+        "role": "secondary",
+        "displayName": "Checks Green",
+        "canonical": "oklch(87.6% 0.138 150.4)",
+        "tonalRamp": [
+          "#060d07",
+          "#17291b",
+          "#2a4830",
+          "#3e6948",
+          "#559063",
+          "#6eb87f",
+          "#87e39d",
+          "#afffc2"
+        ]
+      },
+      "hl-pink": {
+        "role": "secondary",
+        "displayName": "Uncompared Pink",
+        "canonical": "oklch(82.0% 0.122 348.7)",
+        "tonalRamp": [
+          "#13070d",
+          "#321c27",
+          "#563345",
+          "#7c4c64",
+          "#a86a89",
+          "#d788b0",
+          "#ffaad7",
+          "#ffd3fa"
+        ]
+      },
+      "stub": {
+        "role": "secondary",
+        "displayName": "Stub Yellow",
+        "canonical": "oklch(92.6% 0.169 101.1)",
+        "tonalRamp": [
+          "#0c0b06",
+          "#272510",
+          "#46411b",
+          "#675f25",
+          "#8e8230",
+          "#b6a63b",
+          "#e0cd45",
+          "#fff15e"
+        ]
+      },
+      "alert": {
+        "role": "neutral",
+        "displayName": "Alert Red",
+        "canonical": "oklch(46.1% 0.173 25.9)",
+        "tonalRamp": [
+          "#2b0000",
+          "#530000",
+          "#7e000a",
+          "#a82325",
+          "#c85851",
+          "#e6867d",
+          "#ffb3ab",
+          "#ffddd6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 on home and results."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The h1 on upload, confirm, letter and about."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s and finding titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes, explanations, letters."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Bill column heads and field labels, graphite."
+      },
+      "print": {
+        "displayName": "Print",
+        "purpose": "Machine-printed figures: bill rows, codes, amounts, totals."
+      },
+      "pen": {
+        "displayName": "Pen",
+        "purpose": "The patient's marks and margin arithmetic only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 1px rgb(20 20 20 / 0.06), 0 10px 28px -12px rgb(20 20 20 / 0.28)",
+        "purpose": "Every statement sheet on the desk; removed in print."
+      },
+      {
+        "name": "button-primary",
+        "value": "0 6px 14px -8px rgb(20 20 20 / 0.55)",
+        "purpose": "Ink button only."
+      },
+      {
+        "name": "button-primary-hover-bar",
+        "value": "inset 0 -0.45rem 0 #fff25a",
+        "purpose": "Highlighter stroke under the primary button label on hover."
+      },
+      {
+        "name": "stub-notch",
+        "value": "inset 0 1px 2px rgb(20 20 20 / 0.18)",
+        "purpose": "Desk-coloured tear notches at the stub edges."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline 3px solid #2a35a8, offset 2px (fields: border #2a35a8 + 0 0 0 3px #2a35a8)",
+        "purpose": "Visible focus everywhere, in pen."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing for marks and button press."
+      },
+      {
+        "name": "hl-swipe",
+        "value": "520ms background-size 0% to 100%",
+        "purpose": "Inline highlighter swipe, left to right; staggered by --delay."
+      },
+      {
+        "name": "hl-grow",
+        "value": "560ms scaleX 0 to 1 from left",
+        "purpose": "Whole-row highlighter swipe."
+      },
+      {
+        "name": "pen-draw",
+        "value": "640ms stroke-dashoffset 1 to 0 (pathLength 1)",
+        "purpose": "Circles, ticks and arrows drawing themselves."
+      },
+      {
+        "name": "redraw",
+        "value": "React key = line values",
+        "purpose": "An edit remounts the mark so it draws again."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition none",
+        "purpose": "Finished marks shown immediately."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "content-max",
+        "value": "84rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink button for the one main action; hover adds a highlighter bar under the label.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Check sample bill A</button>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-primary{background:var(--ink);color:#fff;box-shadow:0 6px 14px -8px rgb(20 20 20/.55)}.ds-btn-primary:hover{background:#000;box-shadow:inset 0 -0.45rem 0 var(--hl-yellow),0 6px 14px -8px rgb(20 20 20/.55)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White button with an ink border; floods yellow on hover.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Check a document</button>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-secondary{background:#fff;color:var(--ink);border-color:var(--ink)}.ds-btn-secondary:hover{background:var(--hl-yellow)}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined pen-blue text action, e.g. Correct line 3.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Correct line 3</button>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:0 1.25rem;border-radius:3px;font:inherit;font-weight:700;border:2px solid transparent;cursor:pointer;line-height:1.15;transition:transform 140ms var(--ease),background-color 140ms ease,box-shadow 140ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-quiet{background:transparent;color:var(--pen);padding:0 .4rem;min-height:2.5rem;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-btn-quiet:hover{background:var(--pen-soft)}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Numeric bill field; pen blue once the patient edits it, alert border when invalid.",
+      "html": "<label class=\"ds-label\">Quantity<input class=\"ds-field\" value=\"1\"></label><label class=\"ds-label\">Quantity (edited)<input class=\"ds-field ds-field-edited\" value=\"2\"></label>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-label{display:grid;gap:4px;font-size:.75rem;font-weight:500;color:#4a4a46;margin-bottom:8px}.ds-field{width:8rem;background:#fff;border:1.5px solid var(--rule-strong);border-radius:3px;padding:.45rem .6rem;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:1.0625rem;color:var(--ink);min-height:2.75rem;text-align:right;transition:border-color 120ms ease,box-shadow 120ms ease}.ds-field:hover{border-color:var(--ink)}.ds-field:focus-visible{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px var(--pen)}.ds-field[aria-invalid=true]{border-color:var(--alert);border-width:2px}.ds-field-edited{color:var(--pen);border-color:var(--pen);background:var(--pen-soft)}"
+    },
+    {
+      "name": "Highlight Key",
+      "kind": "chip",
+      "refersTo": "hl-yellow",
+      "description": "The three highlighter meanings, each a word with its swipe.",
+      "html": "<span class=\"ds-hl\">Ask about this</span> <span class=\"ds-hl ds-green\">The math checks out</span> <span class=\"ds-hl ds-pink\">Price couldn’t be compared</span>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-hl{--hl:var(--hl-yellow);font-weight:700;background-image:linear-gradient(100deg,transparent .15em,var(--hl) .3em,var(--hl) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;margin-inline:.4em;border-radius:.2em .55em .3em .6em;animation:ds-swipe 520ms var(--ease) both}.ds-green{--hl:var(--hl-green)}.ds-pink{--hl:var(--hl-pink)}@keyframes ds-swipe{from{background-size:0% 78%}}@media (prefers-reduced-motion:reduce){.ds-hl{animation:none}}"
+    },
+    {
+      "name": "Margin Note",
+      "kind": "custom",
+      "refersTo": "pen",
+      "description": "Pen arithmetic beside a bill line with the amount to ask about circled.",
+      "html": "<div class=\"ds-note\"><span>2 × 102.82 = 205.64</span><span>bill says $308.46</span><span class=\"ds-b\"><span class=\"ds-hl\">ask about</span> <span class=\"ds-circ\">$102.82<svg viewBox=\"0 0 100 42\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9,24 C5,10 36,3 60,4 C86,5 98,13 95,24 C92,35 63,39 41,38 C17,37 3,30 6,19 C8,12 18,8 30,6\"/></svg></span></span></div>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-note{display:grid;gap:2px;justify-items:start;font-family:'Shantell Sans',ui-rounded,cursive;font-variation-settings:'INFM' 70,'BNCE' 25;font-weight:520;color:var(--pen);font-size:1.15rem;line-height:1.25}.ds-b{font-weight:700;margin-top:4px}.ds-hl{background-image:linear-gradient(100deg,transparent .15em,var(--hl-yellow) .3em,var(--hl-yellow) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;border-radius:.2em .55em .3em .6em}.ds-circ{position:relative;display:inline-block;padding:.05em .35em}.ds-circ svg{position:absolute;inset:-.32em -.4em -.3em -.45em;width:calc(100% + .85em);height:calc(100% + .62em);overflow:visible;pointer-events:none}.ds-circ path{stroke:var(--pen);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-draw 640ms var(--ease) 300ms both}@keyframes ds-draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-circ path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Bill Row",
+      "kind": "custom",
+      "refersTo": "print",
+      "description": "A printed itemized line in the mono, its amount swiped by engine result.",
+      "html": "<div class=\"ds-row\"><span>3</span><span>J0780</span><span class=\"ds-desc\">PROCHLORPERAZINE INJ UP TO 10 MG</span><span class=\"ds-r\">2</span><span class=\"ds-r\">102.82</span><span class=\"ds-r\"><span class=\"ds-hl\">308.46</span></span></div>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-row{display:grid;grid-template-columns:2.5rem 6rem minmax(0,1fr) 3rem 6.5rem 7rem;gap:0 .75rem;padding:.75rem 0;border-bottom:1px solid #d9d8d2;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;background:#fff}.ds-desc{font-family:'Atkinson Hyperlegible Next',ui-sans-serif,sans-serif;font-weight:700}.ds-r{text-align:right}.ds-hl{background-image:linear-gradient(100deg,transparent .15em,var(--hl-yellow) .3em,var(--hl-yellow) calc(100% - .35em),transparent calc(100% - .1em));background-repeat:no-repeat;background-size:100% 78%;background-position:0 62%;mix-blend-mode:multiply;padding-inline:.28em;margin-inline:-.28em;border-radius:.2em .55em .3em .6em}"
+    },
+    {
+      "name": "Remittance Stub",
+      "kind": "card",
+      "refersTo": "stub",
+      "description": "Yellow tear-off at the foot of the home sheet holding the way in.",
+      "html": "<div class=\"ds-stub\"><div class=\"ds-perf\"></div><div class=\"ds-in\"><h2 class=\"ds-display\">Check sample bill A yourself, or bring your own bill.</h2><button class=\"ds-btn\">Check sample bill A</button></div></div>",
+      "css": ":host{--ink:#141414;--sheet:#fff;--pen:#2a35a8;--pen-soft:#e9eaf8;--hl-yellow:#fff25a;--hl-green:#8ff0a6;--hl-pink:#ffa3d1;--rule-strong:#8c8b85;--alert:#a3171d;--desk:#e4e6e3;--stub:#ffe94d;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;color:var(--ink)}.ds-stub{position:relative;background:var(--stub)}.ds-stub::before,.ds-stub::after{content:'';position:absolute;top:-.7rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--desk);box-shadow:inset 0 1px 2px rgb(20 20 20/.18)}.ds-stub::before{left:-.7rem}.ds-stub::after{right:-.7rem}.ds-perf{height:2px;background-image:linear-gradient(90deg,var(--ink) 55%,transparent 0);background-size:.7rem 2px;background-repeat:repeat-x}.ds-in{padding:2.25rem 2.5rem}.ds-display{margin:0 0 1.5rem;font-family:Archivo,ui-sans-serif,sans-serif;font-weight:820;font-stretch:118%;letter-spacing:-.025em;font-size:2.35rem;line-height:1.02;max-width:24ch}.ds-btn{min-height:3rem;padding:0 1.5rem;border-radius:3px;border:2px solid transparent;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:1.125rem;cursor:pointer}.ds-btn:hover{background:#000;box-shadow:inset 0 -.45rem 0 var(--hl-yellow)}.ds-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked-Up Bill",
+    "overview": "Every surface is a sheet of white statement stock lying on a grey desk, printed in black and then worked over by a person with three fluorescent highlighters and a blue ballpoint. The printed layer (letterhead, itemized lines, totals boxes, mono figures) is the hospital's voice; the marks are the reader's. Colour never decorates: a swipe of yellow, green or pink is a finding the engine produced, and a pen stroke is something the patient did or the arithmetic they would write in the margin. The remittance stub at the foot of the home sheet, a full-width yellow field with a perforated edge and torn notches, holds the way in instead of a payment.\n\nThe world refuses the health-tech product page (white, teal, rounded cards, shield icons) and the previous quiet grey worksheet (neutral paper, serif headline, single blue accent, hairline rules). Nothing floats, glows or tilts. Headlines are printed heavy and expanded across the sheet like a statement title; body copy stays plain and hyperlegible because the reader may be stressed, on a phone, or reading Spanish.\n\nMotion is two gestures only: a highlighter swipe left to right and a pen stroke drawing itself. Each mark draws once when it mounts and again when the number under it changes. Nothing else moves.",
+    "keyCharacteristics": [
+      "White sheets on a grey desk; black print; one soft paper shadow.",
+      "Three highlighter hues with fixed meanings, each always beside a visible word.",
+      "Blue ballpoint in a marker hand for circles, ticks, arrows, margin arithmetic and edited values only.",
+      "Machine-printed figures in a mono with tabular numerals.",
+      "Expanded heavy grotesk headlines; hyperlegible sans body.",
+      "Square-ish 3px corners; 2px ink borders for boxes and tables."
+    ],
+    "rules": [
+      {
+        "name": "The Highlighter Means Something Rule",
+        "body": "Yellow is ask about this, green is the math checks, pink is the price was not compared. A highlight is placed only from engine output (`lib/ui/marks.ts`), never by hand for emphasis, and every swipe sits beside or on a visible word that says the same thing (a key, a column head, a margin note, or the highlighted text itself); screen readers get the word in an `sr-only` suffix.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen Belongs to the Patient Rule",
+        "body": "Ballpoint blue and the marker hand are reserved for the patient's marks, margin arithmetic and values the patient edited. Requests, explanations and other body text are set in the sans in ink, never in pen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Multiply Rule",
+        "body": "Highlights blend with `mix-blend-mode: multiply` so the print beneath stays black; never set text colour on a highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Printed figures are mono; the patient's figures are pen. A number never appears in the sans when it is a bill value.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do derive every highlight and pen mark from engine output through `marksFor`; give the mark a new React `key` when the value under it changes so it draws again.",
+      "Do pair every highlight colour with a visible word: yellow with \"ask about\", green with \"math checks\", pink with \"price not compared\".",
+      "Do set printed bill values in the mono with tabular numerals, and the patient's figures in the pen hand.",
+      "Do keep motion to the swipe (520ms, row 560ms) and the pen draw (640ms) on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered with `--delay`; under reduced motion show the finished marks.",
+      "Do self-host every face through `next/font`; the CSP permits `font-src 'self'` and no external scripts or CDNs.",
+      "Do ship every string in English and Spanish and check both at 390px and 1440px.",
+      "Do keep print to the letter: `.no-print` on chrome and the editor, `.print-only .print-letter` for the plain 10.5pt letter, no sheet shadow, 0.75in margins."
+    ],
+    "donts": [
+      "Don't use a highlighter colour for emphasis, decoration or branding where the engine did not produce that finding.",
+      "Don't set body copy, requests or instructions in the pen hand or in ballpoint blue.",
+      "Don't let colour carry meaning alone; no swatch without its word.",
+      "Don't add teal, shields, rounded cards, gradients, glows or a second accent; no serif headlines or hairline-only grey worksheets.",
+      "Don't add a motion beyond the swipe and the pen draw.",
+      "Don't load fonts, icons or scripts from a CDN."
+    ]
+  }
+}
