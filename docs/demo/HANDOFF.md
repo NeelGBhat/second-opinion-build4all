@@ -1,7 +1,7 @@
 # Handoff
 
-**Project:** `/Users/edge/Projects/second-opinion-build4all-AQ94Va` · branch `main` · release commit: see the
-"Release" line in `docs/status.md` (also the commit the public site was deployed from).
+**Project:** `/Users/edge/Projects/second-opinion-build4all-AQ94Va` · branch `main` · release commit `55e2198`
+(the public site was deployed from it; later commits are docs only, see `git log`).
 **Public site:** https://second-opinion-build4all.vercel.app (Vercel project `second-opinion-build4all`; no sign-in;
 works in an incognito window; no API keys anywhere).
 **Obsidian vault:** open `/Users/edge/Projects/second-opinion-build4all-AQ94Va/docs` with "Open folder as vault".

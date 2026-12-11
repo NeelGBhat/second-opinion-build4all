@@ -1,31 +1,33 @@
 # Status
 
-Updated: 2026-12-10 20:45 PST · branch `main` · last verified commit `c6634ae`
-Phase: 4 (Flow) done ~21 h before the Fri 18:00 gate; review fixes landed. Next: Phase 5 inclusion items, demo scripts, Supabase migrations, film kit.
+Updated: 2026-12-10 22:05 PST · branch `main`
+**Release:** `55e2198` (implementation `afe0c56` + eval report), deployed to production and verified.
+Phase: 7 (film and handoff) ready, ~44 h before the Sat 18:30 internal target. Remaining work is the owner's (below).
 
-## Last verified (20:40)
-- `pnpm exec vitest run` → 13 files, 166 passed (includes tests/review adversarial 15)
-- `pnpm eval` → 47/47; TP 29 FP 0 FN 0; abstentions 20/20; headline 47/47 (incl. V01–V07 review regressions)
+## Last verified at the release (22:00)
 - `pnpm lint` · `pnpm typecheck` · `pnpm build` → clean
-- `pnpm test:e2e` → 11 passed on `next start`; same 11 passed against production (`E2E_BASE_URL=…`)
+- `pnpm exec vitest run` → 14 files, 174 passed
+- `pnpm eval` → 47/47; TP 29 FP 0 FN 0; abstentions 20/20; headline 47/47; dataset d1c7af73f74710e9
+- `pnpm eval:extract` → PDF text 21/21 rows, all fields exact; OCR (PNG and scanned PDF) 21/21 rows, codes/dates/prices/amounts 21/21, quantity 20/21 (B's credit `-1` read as `1`; R4 abstains)
+- `pnpm test:e2e` → 13 passed on `next start`; 13 passed against production (`E2E_BASE_URL=https://second-opinion-build4all.vercel.app`)
+- `pnpm demo:check --url=https://second-opinion-build4all.vercel.app` → 48/48
+- `pnpm db:verify-local` → 29/29 (postgres:17, Supabase roles emulated)
+- Clean clone + `pnpm install --frozen-lockfile`, no `.env` → typecheck, 174 tests, eval 47/47, build OK
+- Reflow at 320 px: no sideways scroll on any page (e2e). No animations; reduced-motion guard in globals.css.
 
 ## Deployed
-https://second-opinion-build4all.vercel.app (Vercel project `second-opinion-build4all`, CLI deploy, `vercel.json` pins framework nextjs; `.vercelignore` keeps data/raw, data/work out). Verified public with unauthenticated curl + Playwright.
+https://second-opinion-build4all.vercel.app (Vercel project `second-opinion-build4all`, CLI deploy from the working tree at `55e2198`). Public, no sign-in, no keys.
 
-## Data gate — PASSED with caveat
-43 codes (ASP, not OPPS). R3/R9 abstain in public build; fixture-only eval. See [[sources/coverage]].
+## Data
+Hospital MRF 4,029 HCPCS L2 items · ASP 266 · MUE 419 · PTP/OPPS 0 (AMA gate; R3/R9 abstain). See [[sources/coverage]].
 
-## Samples
-A self-pay ED (headline $102.82; L3 qty 2→3 → $0) · B insured, reversal, clean · C partial page (R2 only). No CPT codes printed (licensing). Truth: `data/samples/*/expected.json`.
+## Film kit
+`docs/demo/` — start at `HANDOFF.md` and `FILMING-CARD.md`. Dry run: `pnpm demo:capture --video` → `docs/demo/dry-run.webm` (ignored).
 
-## Next
-Read-aloud on letter · 200% zoom/reduced-motion pass · `demo:check|reset|local` · Supabase migrations + local Postgres RLS test (no dedicated project; don't link unrelated ones) · docs/demo film kit, screenshots, Playwright dry-run video.
-
-## Owner-only steps
-- Optional AMA license for local-only OPPS/PTP. Not needed for the demo.
-- Supabase: only unrelated projects exist; a dedicated one is the owner's choice (may hit plan limits).
+## Next (owner)
+Record narration + screen (FILMING-CARD) · align `CAPTIONS.srt` · upload video · fill and submit `DEVPOST.md` (deadline Sat Dec 12 20:00 PST). Optional: public repo decision (CPT numbers in tests), dedicated Supabase project, AMA license.
 
 ## Gotchas
-- `node --import tsx` for TS scripts. Chromium, `next dev` (FSEvents) and Vercel CLI run outside the sandbox.
+- `node --import tsx` for TS scripts. Chromium, `next dev`/`next start`, Docker, `say` and Vercel CLI run outside the sandbox.
 - Next 16 keeps prior routes hidden in the DOM (Activity): scope Playwright selectors.
 - Verify every commit with `git show --stat`.
