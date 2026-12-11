@@ -61,8 +61,10 @@ const report = {
   caveat: 'Synthetic bills authored by the project with predeclared truth. Measures rule logic against its own specification, not real-world accuracy. Fixture cases use a synthetic reference snapshot because the real PTP/OPPS files are not loaded.',
   rows,
 };
-mkdirSync('reports/eval', { recursive: true });
-writeFileSync('reports/eval/latest.json', JSON.stringify(report, null, 2) + '\n');
+/** EVAL_OUT lets demo:check re-run the eval without overwriting the committed report. */
+const OUT = process.env.EVAL_OUT ?? 'reports/eval';
+mkdirSync(OUT, { recursive: true });
+writeFileSync(`${OUT}/latest.json`, JSON.stringify(report, null, 2) + '\n');
 const pct = (x: number | null) => (x === null ? '—' : `${(x * 100).toFixed(0)}%`);
 const md = [
   `# Engine evaluation — ${cases.length} synthetic bills`, '',
@@ -75,7 +77,7 @@ const md = [
   '| Case | Pass | Notes |', '|---|---|---|',
   ...rows.map((r) => `| ${r.id}${r.holdout ? ' (holdout)' : ''} ${r.title} | ${r.pass ? 'yes' : '**no**'} | ${[...(r.fp as string[]).map((x) => 'FP ' + x), ...(r.fn as string[]).map((x) => 'FN ' + x), ...(r.missed_abstentions as string[]).map((x) => 'missed abstain ' + x), (r.headline as { expected: number; got: number }).expected !== (r.headline as { expected: number; got: number }).got ? `headline ${JSON.stringify(r.headline)}` : ''].filter(Boolean).join('; ')} |`),
 ].join('\n');
-writeFileSync('reports/eval/latest.md', md + '\n');
+writeFileSync(`${OUT}/latest.md`, md + '\n');
 console.log(`eval: ${report.passed}/${cases.length} pass · TP ${total.tp} FP ${total.fp} FN ${total.fn} · abstentions ${total.abstain_hit}/${total.abstain_expected} · headline ${headlineOk}/${cases.length} · dataset ${datasetHash} · commit ${commit}${dirty ? '+dirty' : ''}`);
 for (const r of rows.filter((x) => !x.pass)) console.log('  FAIL', r.id, JSON.stringify({ fp: r.fp, fn: r.fn, abstain: r.missed_abstentions, headline: r.headline }));
 process.exit(report.passed === cases.length ? 0 : 1);

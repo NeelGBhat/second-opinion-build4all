@@ -20,7 +20,10 @@
     "samples:render": "node --import tsx scripts/samples/render.ts --all",
     "samples:cache": "node --import tsx scripts/samples/cache-extract.ts --all && node scripts/samples/publish.mjs",
     "eval:extract": "node --import tsx scripts/samples/eval-extract.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "demo:check": "node --import tsx scripts/demo/check.ts",
+    "demo:local": "node scripts/demo/local.mjs",
+    "demo:reset": "node scripts/demo/reset.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
