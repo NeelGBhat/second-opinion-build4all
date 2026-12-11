@@ -44,3 +44,12 @@ The three demo bills previously printed 7 CPT code numbers that shipped in the b
 manifest allowlist (HCPCS Level II only). Those cells are now blank (revenue code + description only, as many itemized
 statements print); lines report "No billing code printed". CPT code numbers remain only in local tests/eval fixtures
 (never bundled). If the repo is made public, review `scripts/eval/cases.ts` and `tests/` for CPT code numbers first.
+
+## 2026-12-10 · Supabase: migrations + seed verified locally; app stays on the bundled seed (cut #4)
+`supabase/migrations/20261210120000_public_references.sql` (manifest + 6 reference tables, HCPCS-L2 domain on every
+code column, RLS select-only for anon/authenticated, no write grants) and generated `supabase/seed.sql`
+(`pnpm db:seed-sql`). `pnpm db:verify-local` → 29/29 on postgres:17-alpine with Supabase roles emulated, incl.
+denied writes, CPT rejection and identical findings/receipts from rows read as anon. Not applied to a hosted
+project: the logged-in account has only unrelated projects (brief: never link them) and a new project may hit plan
+limits — owner's choice. The live adapter (cut order #4) is not built; the deployed app reads only the bundled,
+manifest-versioned seed, so "database unavailable or mismatched" cannot change any result.

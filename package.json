@@ -23,7 +23,9 @@
     "test:e2e": "playwright test",
     "demo:check": "node --import tsx scripts/demo/check.ts",
     "demo:local": "node scripts/demo/local.mjs",
-    "demo:reset": "node scripts/demo/reset.mjs"
+    "demo:reset": "node scripts/demo/reset.mjs",
+    "db:seed-sql": "node --import tsx scripts/supabase/seed-sql.ts",
+    "db:verify-local": "node --import tsx scripts/supabase/verify-local.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
