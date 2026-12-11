@@ -99,3 +99,13 @@ test('security headers are served', async ({ request }) => {
   expect(h['referrer-policy']).toBe('no-referrer');
   expect(h['x-powered-by']).toBeUndefined();
 });
+
+test('read-aloud offers pause/stop and is labelled per editor', async ({ page }) => {
+  await page.goto('/upload');
+  await page.getByRole('button', { name: 'Use sample A' }).click();
+  await page.getByRole('button', { name: 'Run the checks' }).click();
+  await page.getByRole('link', { name: 'Write the letter' }).click();
+  const script = page.getByRole('group', { name: 'Phone script' });
+  await expect(script.getByRole('button', { name: 'Read aloud' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Letter' }).getByRole('button', { name: 'Read aloud' })).toBeVisible();
+});

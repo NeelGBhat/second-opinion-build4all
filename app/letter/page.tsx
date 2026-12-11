@@ -5,6 +5,7 @@ import { buildLetter, buildScript, letterBasis, letterFindings } from '@/lib/let
 import { useAnalysis } from '@/lib/ui/analysis';
 import { useT, useWorksheet, type LetterDraft } from '@/lib/ui/store';
 import { EmptyState } from '@/components/empty';
+import { ReadAloud } from '@/components/read-aloud';
 
 export default function LetterPage() {
   const t = useT();
@@ -63,6 +64,7 @@ function Editor({ id, label, hint, text, rows, stale, onRebuild, onChange }: { i
     <section aria-labelledby={`${id}-h`} className="mt-10">
       <h2 id={`${id}-h`} className="font-serif text-2xl font-semibold"><label htmlFor={`${id}-text`}>{label}</label></h2>
       <p id={hintId} className="mt-1 text-sm text-graphite max-w-[70ch]">{hint}</p>
+      <ReadAloud text={text} label={label} />
       {stale && (
         <div role="status" className="mt-3 border-l-4 border-ink bg-white p-3 max-w-[70ch]">
           <p>{t('letter.stale')}</p>
