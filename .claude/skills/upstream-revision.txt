@@ -1,1 +1,5 @@
 c82f95bc9d46711013adb11f692bcd915f559ce0
+impeccable     pbakaus/impeccable@bc91dce (v4.13.8, Apache-2.0) .claude/skills/impeccable
+astryx         facebook/astryx@2fc6328 (MIT) plugins/astryx/skills/astryx
+ui-ux-pro-max  nextlevelbuilder/ui-ux-pro-max-skill@95b29e8 (MIT) .claude/skills/ui-ux-pro-max
+stop-slop      hardikpandya/stop-slop@8da1f03 (MIT)

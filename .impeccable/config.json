@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/samples/_fixture-render/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.232Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "data/samples/_fixture-render/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.434Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "data/samples/_fixture-render/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.465Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/samples/A/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.498Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "data/samples/A/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.532Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "data/samples/A/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.576Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/samples/B/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.606Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "data/samples/B/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.631Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "data/samples/B/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.654Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/samples/C/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.677Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "data/samples/C/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.702Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "data/samples/C/bill.html"
+        ],
+        "createdAt": "2026-12-11T05:43:15.729Z",
+        "reason": "Claude: synthetic printed-statement fixture rendered to PDF/PNG for OCR and extraction tests (BUILD-BRIEF sample bills); small print and light watermark imitate a paper bill, are not app UI, and changing them changes cached extractions and expected results"
+      }
+    ]
+  }
+}
