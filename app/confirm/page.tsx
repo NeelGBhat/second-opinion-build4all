@@ -107,7 +107,7 @@ export default function ConfirmPage() {
           </section>
 
           <div className="sticky bottom-0 z-10 -mx-5 sm:mx-0 action-bar border-t border-line sm:border sm:rounded-[14px] bg-surface px-5 pt-3 sm:pb-3 shadow-[0_-8px_24px_-18px_rgb(23_33_31/0.3)] flex flex-wrap items-center gap-3">
-            <button type="button" data-magnetic className="btn btn-primary btn-lg flex-1 sm:flex-none" onClick={() => { dispatch({ type: 'checked' }); router.push('/results'); }}>{t('confirm.run')}</button>
+            <button type="button" className="btn btn-primary btn-lg flex-1 sm:flex-none" onClick={() => { dispatch({ type: 'checked' }); router.push('/results'); }}>{t('confirm.run')}</button>
             {source.kind !== 'manual' && !confirmReset && <button type="button" className="btn btn-tertiary" onClick={() => setConfirmReset(true)}><RotateCcw aria-hidden="true" />{t('confirm.reset')}</button>}
             {confirmReset && (
               <span role="group" aria-label={t('confirm.reset')} className="flex flex-wrap items-center gap-2">

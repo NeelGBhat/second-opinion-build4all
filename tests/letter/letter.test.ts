@@ -15,7 +15,7 @@ describe('inquiry letter (sample A)', () => {
   const en = buildLetter(bill, r, 'en');
   it('names the disputed line, the formula, a dated source and the headline; placeholders only for patient details', () => {
     expect(en).toContain('line 3 (Nov 14, 2026, code J0780, PROCHLORPERAZINE INJ UP TO 10 MG, $308.46)');
-    expect(en).toContain('2 × $102.82 = $205.64 · printed $308.46 · difference $102.82');
+    expect(en).toContain('2 × $102.82 = $205.64; the bill prints $308.46, a difference of $102.82');
     expect(en).toMatch(/Reference: .*Washington.*dated Nov 23, 2026/);
     expect(en).toContain('the amount I am asking about is $102.82');
     expect(en).toContain('[Account number]');

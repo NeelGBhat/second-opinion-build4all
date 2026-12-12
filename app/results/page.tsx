@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { AnalysisResult, Unchecked } from '@/lib/engine/types';
 import type { Bill } from '@/lib/schema/bill';
@@ -12,7 +12,6 @@ import { EmptyState } from '@/components/empty';
 import { Citation, FindingCard, isBenchmark, lineNumber } from '@/components/finding';
 import { MoneyInput, QtyInput } from '@/components/fields';
 import { LineNotes } from '@/components/line-notes';
-import { Odometer, flow } from '@/components/fx';
 import { DisclosureSummary, SectionTitle, Status, StatusIcon, WRAP } from '@/components/ui';
 
 export default function ResultsPage() {
@@ -23,7 +22,7 @@ export default function ResultsPage() {
   if (a.status === 'invalid') return (
     <div className={WRAP}>
       <div role="alert" className="mt-12 max-w-[60ch] surface p-6 sm:p-8">
-        <h1 className="serif text-page">{t('results.invalid_title')}</h1>
+        <h1 className="display text-page">{t('results.invalid_title')}</h1>
         <p className="mt-3 text-slate">{t('results.invalid_body')}</p>
         <Link className="btn btn-primary mt-6" href="/confirm">{t('results.back_confirm')}</Link>
       </div>
@@ -42,20 +41,13 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
   const benchList = questions.length ? bench : rest;
   const h = r.headline.amount_cents;
   const okLines = bill.lines.filter((l) => marksFor(r, l).arithmetic === 'ok').length;
-  const amountRef = useRef<HTMLParagraphElement>(null);
-  const prevH = useRef(h);
-  /* When an edit on this page changes the amount, show it travelling from the field you edited. */
-  useEffect(() => {
-    if (prevH.current !== h) flow(document.activeElement, amountRef.current);
-    prevH.current = h;
-  }, [h]);
 
   return (
     <div className={`${WRAP} pb-28 lg:pb-0`}>
       <header className="pt-8 sm:pt-12 pb-8 max-w-[50rem]">
         <p className="sr-only">{t('app.step', { n: 3 })}</p>
         <div aria-live="polite" aria-atomic="true">
-          <h1 id="headline" className="serif text-page">{h > 0 ? t('results.headline_amount', { amount: h, count: r.headline.line_ids.length })
+          <h1 id="headline" className="display text-page">{h > 0 ? t('results.headline_amount', { amount: h, count: r.headline.line_ids.length })
             : r.findings.length > 0 ? t('results.headline_questions', { count: r.findings.length }) : t('results.headline_none')}</h1>
         </div>
         <p className="mt-3 text-[1.0625rem] text-slate max-w-[62ch]">{h > 0 ? t('results.headline_note') : t('results.headline_zero_note')}</p>
@@ -98,7 +90,7 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
           <div className="flex items-center justify-between gap-4 lg:block">
             <div>
               <p className="text-[0.78rem] lg:text-[0.85rem] font-medium text-slate">{t('home.ask_total')}</p>
-              <p ref={amountRef} className={`num font-semibold tracking-[-0.03em] leading-none mt-1 text-[1.6rem] lg:text-metric transition-colors duration-500 ${h > 0 ? 'text-amber' : 'text-emerald'}`}><Odometer value={formatMoney(h, state.locale)} /></p>
+              <p className={`num font-bold tracking-[-0.03em] leading-none mt-1 text-[1.6rem] lg:text-metric transition-colors duration-500 ${h > 0 ? 'text-amber' : 'text-emerald'}`}><span key={h} className="flash inline-block rounded-[8px] px-1 -mx-1">{formatMoney(h, state.locale)}</span></p>
               <p className="hidden lg:block mt-2 text-[0.8rem] text-slate">{t('home.ask_total_note')}</p>
             </div>
             <dl className="hidden lg:grid gap-2.5 mt-6 pt-5 border-t border-line text-[0.92rem]">
@@ -107,7 +99,7 @@ function Results({ bill, r }: { bill: Bill; r: AnalysisResult }) {
               ))}
             </dl>
             <div className="lg:mt-6 grid gap-2">
-              <Link data-magnetic className="btn btn-primary lg:w-full" href="/letter">{t('results.to_letter')}</Link>
+              <Link className="btn btn-primary lg:w-full" href="/letter">{t('results.to_letter')}</Link>
               <Link className="hidden lg:inline-flex btn btn-secondary w-full" href="/confirm"><ArrowLeft aria-hidden="true" />{t('results.back_confirm')}</Link>
             </div>
           </div>

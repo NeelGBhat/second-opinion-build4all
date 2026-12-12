@@ -9,9 +9,9 @@ export function EmptyState() {
   const t = useT();
   return (
     <div className={WRAP}>
-      <div className="mt-12 sm:mt-20 max-w-[40rem] surface-editorial grain p-7 sm:p-10">
+      <div className="mt-12 sm:mt-20 max-w-[40rem] surface-editorial p-7 sm:p-10">
         <span className="grid place-items-center size-12 rounded-full bg-sage text-teal"><FileSearch aria-hidden="true" className="size-6" /></span>
-        <h1 className="serif text-page mt-5">{t('empty.title')}</h1>
+        <h1 className="display text-page mt-5">{t('empty.title')}</h1>
         <p className="mt-3 text-[1.0625rem] text-slate">{t('empty.body')}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/upload#samples" className="btn btn-primary">{t('home.cta_sample')}</Link>

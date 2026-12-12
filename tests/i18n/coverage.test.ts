@@ -66,7 +66,7 @@ describe('i18n catalogs', () => {
     }
   });
   it('formats money, dates and Medicare mills per locale', () => {
-    expect(t('en', 'r4.line.equation', { qty: '2', unit_price: 10282, computed: 20564, printed: 30846, diff: 10282 })).toBe('2 × $102.82 = $205.64 · printed $308.46 · difference $102.82');
+    expect(t('en', 'r4.line.equation', { qty: '2', unit_price: 10282, computed: 20564, printed: 30846, diff: 10282 })).toBe('2 × $102.82 = $205.64; the bill prints $308.46, a difference of $102.82');
     expect(t('es', 'r8.equation', { date: '2026-11-14', from: '2026-11-13', to: '2026-11-13' })).toContain('14 nov 2026');
     expect(t('en', 'r9.equation', { unit_price: 10000, medicare_mills: 569, ratio: 175.75 })).toContain('$0.569');
   });

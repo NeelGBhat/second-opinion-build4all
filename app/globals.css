@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 /*
- * Second Opinion — sophisticated healthcare minimalism.
- * Warm porcelain ground, white elevated surfaces, deep charcoal type, one medical teal for action and place.
+ * Second Opinion: clinical, plain and exact, in the manner of a good lab report.
+ * Cool clinical white ground, white surfaces, deep ink type, one medical teal for action and place.
+ * One typeface (Public Sans) for words and numbers; numbers use its tabular lining figures.
  * Status colours are clinical and constant: emerald = checks out, amber = ask about this, slate = not compared,
  * clinical red = an error you must fix. Every status is a word and an icon too, never colour alone.
  */
 @theme {
-  --color-porcelain: #f8f7f4;
+  --color-porcelain: #f5f7f7;
   --color-surface: #ffffff;
-  --color-stone: #eae8e2;
+  --color-stone: #e9eded;
   --color-charcoal: #17211f;
   --color-slate: #64716e;
   --color-slate-deep: #55615e; /* slate that holds AA (5.1:1) on stone */
@@ -23,17 +24,15 @@
   --color-amber-soft: #f7efe1;
   --color-clinical: #b42318;
   --color-clinical-soft: #fbeceb;
-  --color-line: #dedfda;
-  --color-line-strong: #c9cbc4;
+  --color-line: #dde2e2;
+  --color-line-strong: #c5cdcc;
 
-  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-besley), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-atkinson-mono), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-public), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type ramp from the spec: hero 72–104 (mobile 42–56), page 32–44, section 24–32, card 18–20, body 15–17. */
-  --text-hero: clamp(2.6rem, 1.5rem + 4.4vw, 5.4rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.028em;
+  --text-hero: clamp(2.5rem, 1.5rem + 4vw, 4.9rem);
+  --text-hero--line-height: 1.03;
+  --text-hero--letter-spacing: -0.035em;
   --text-page: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   --text-page--line-height: 1.08;
   --text-page--letter-spacing: -0.02em;
@@ -66,7 +65,7 @@
   p, li, dd { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3 { font-feature-settings: "kern", "liga"; }
-  .num, .code, table { font-feature-settings: "tnum", "lnum"; }
+  .num, .code, table, output { font-variant-numeric: tabular-nums lining-nums; }
   ::selection { background: var(--color-sage); color: var(--color-teal-ink); }
   input, textarea, select { caret-color: var(--color-teal); }
   summary { list-style: none; }
@@ -74,43 +73,30 @@
 }
 
 @layer components {
-  .serif { font-family: var(--font-serif); font-weight: 500; font-optical-sizing: auto; }
+  /* Headlines: the body face at display weight, set tight, the way clinical brands set them. */
+  .display { font-weight: 700; letter-spacing: -0.03em; }
   .num { font-variant-numeric: tabular-nums lining-nums; }
-  .code { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  /* Billing codes: same face, a touch of tracking so J0780 reads character by character. */
+  .code { font-weight: 600; letter-spacing: 0.03em; font-variant-numeric: tabular-nums lining-nums; }
 
   /* Surfaces */
   .surface { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-hairline); }
   .surface-raised { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); }
   .surface-editorial { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-editorial); box-shadow: var(--shadow-raised); }
   /* Paper: the letter and the bill sit on a sheet with a lit top edge and a two-layer contact shadow. */
-  .paper { background: linear-gradient(180deg, #fff 0%, #fdfcfa 100%); border: 1px solid rgb(23 33 31 / 0.08); border-radius: 14px;
+  .paper { background: linear-gradient(180deg, #fff 0%, #fcfdfd 100%); border: 1px solid rgb(23 33 31 / 0.08); border-radius: 14px;
     box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgb(23 33 31 / 0.06), 0 12px 24px -12px rgb(23 33 31 / 0.22), 0 40px 70px -40px rgb(23 33 31 / 0.35); }
-  .grain { position: relative; isolation: isolate; }
-  .grain::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55; border-radius: inherit;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .13 0 0 0 0 .12 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
 
-  /*
-   * Buttons are physical: a lit top edge, a shadow that sits under them, a sheen that follows the pointer
-   * (--mx/--my from PointerFX), a 1px lift on hover and a press that sinks to .97. 48px tall (44px minimum).
-   */
+  /* Buttons: a lit top edge, a shadow that sits under them, a 1px lift on hover and a press. 48px tall (44px minimum). */
   .btn {
-    position: relative; isolation: isolate; overflow: hidden;
+    position: relative;
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     min-height: 3rem; padding: 0.7rem 1.25rem; border-radius: var(--radius-control);
     font-weight: 650; font-size: 1rem; line-height: 1.2; text-align: center; cursor: pointer; user-select: none;
     border: 1px solid transparent; text-decoration: none; -webkit-tap-highlight-color: transparent;
-    translate: var(--tx, 0) var(--ty, 0);
     transition: background-color 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart), color 180ms var(--ease-out-quart),
-      box-shadow 220ms var(--ease-out-quart), transform 160ms var(--ease-spring), translate 420ms var(--ease-spring);
+      box-shadow 220ms var(--ease-out-quart), transform 160ms var(--ease-out-quart);
   }
-  .btn::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
-    background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.28), transparent 65%);
-    transition: opacity 220ms var(--ease-out-quart);
-  }
-  .btn:hover:not(:disabled)::before { opacity: 1; }
   .btn:hover:not(:disabled) { transform: translateY(-1px); }
   .btn:active:not(:disabled) { transform: translateY(0) scale(0.97); transition-duration: 80ms; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
@@ -131,18 +117,15 @@
   .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 4px rgb(10 40 35 / 0.35), 0 1px 1px rgb(18 58 52 / 0.2); }
 
   .btn-secondary {
-    background-color: #fff; background-image: linear-gradient(180deg, #fff 0%, #fbfaf8 100%); color: var(--color-charcoal); border-color: var(--color-line-strong);
+    background-color: #fff; background-image: linear-gradient(180deg, #fff 0%, #f9fbfb 100%); color: var(--color-charcoal); border-color: var(--color-line-strong);
     box-shadow: inset 0 -2px 0 rgb(23 33 31 / 0.05), 0 1px 2px rgb(23 33 31 / 0.06);
   }
-  .btn-secondary::before { background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(40 103 93 / 0.10), transparent 65%); }
   .btn-secondary:hover:not(:disabled) { border-color: var(--color-charcoal); box-shadow: inset 0 -2px 0 rgb(23 33 31 / 0.05), 0 10px 22px -12px rgb(23 33 31 / 0.3); }
   .btn-secondary:active:not(:disabled) { box-shadow: inset 0 2px 3px rgb(23 33 31 / 0.12); }
 
   .btn-tertiary { background: transparent; color: var(--color-teal); padding-inline: 0.75rem; }
-  .btn-tertiary::before { background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(40 103 93 / 0.14), transparent 70%); }
   .btn-tertiary:hover:not(:disabled) { background: rgb(232 241 237 / 0.7); transform: none; }
   .btn-destructive { background: var(--color-surface); color: var(--color-clinical); border-color: rgb(180 35 24 / 0.35); }
-  .btn-destructive::before { background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(180 35 24 / 0.10), transparent 70%); }
   .btn-destructive:hover:not(:disabled) { background: var(--color-clinical-soft); }
   .btn-sm { min-height: 2.75rem; padding: 0.5rem 0.9rem; font-size: 0.94rem; }
   .btn-lg { min-height: 3.5rem; padding: 0.9rem 1.6rem; font-size: 1.06rem; border-radius: 12px; }
@@ -150,27 +133,9 @@
     color: var(--color-teal-ink); background-color: #f4f8f6; background-image: linear-gradient(180deg, #fff 0%, #eef5f2 100%); border-color: rgb(255 255 255 / 0.6);
     box-shadow: inset 0 -2px 0 rgb(18 58 52 / 0.12), 0 10px 30px -10px rgb(0 0 0 / 0.5);
   }
-  .btn-light::before { background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(40 103 93 / 0.16), transparent 65%); }
   .btn-ghost-light { color: #fff; border-color: rgb(255 255 255 / 0.35); }
-  .btn-ghost-light::before { background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.16), transparent 65%); }
   .btn-ghost-light:hover:not(:disabled) { border-color: #fff; }
 
-  /* Cards that answer the pointer: a lit rim that follows it and a gentle 3D lean ([data-tilt]). */
-  [data-light].rim { position: relative; }
-  [data-light].rim::after {
-    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px; opacity: 0;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(40 103 93 / 0.65), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-    transition: opacity 260ms var(--ease-out-quart);
-  }
-  [data-light].rim:hover::after { opacity: 1; }
-  [data-tilt] {
-    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 600ms var(--ease-roll), box-shadow 300ms var(--ease-out-quart);
-    will-change: transform;
-  }
-  [data-tilt][data-tilting] { transition: transform 120ms linear, box-shadow 300ms var(--ease-out-quart); }
-  [data-magnetic] { transition: translate 420ms var(--ease-spring); translate: var(--tx, 0) var(--ty, 0); }
 
   a.link, button.link { color: var(--color-teal); font-weight: 550; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: rgb(40 103 93 / 0.4); transition: text-decoration-color 160ms; cursor: pointer; }
   a.link:hover, button.link:hover { text-decoration-color: currentColor; }
@@ -225,10 +190,6 @@
   .action-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
   @media (max-width: 1023.98px) { body:has(.mobile-bar) footer { padding-bottom: 6rem; } }
 
-  /* Three sample bills fanned like a hand of cards; they spread when the pointer comes near. */
-  .fan-card { transform-origin: 50% 110%; transform: rotate(calc(var(--k) * 7deg)) translateX(calc(var(--k) * 14px));
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 24px 40px -18px rgb(0 0 0 / 0.6); transition: transform 600ms var(--ease-spring); }
-  .fan:hover .fan-card, .fan-host:hover .fan-card { transform: rotate(calc(var(--k) * 13deg)) translateX(calc(var(--k) * 46px)) translateY(calc(var(--k) * var(--k) * 10px)); }
   /* Drop zone: a dashed edge that runs when a file is over it; the sheets inside fan out to receive it. */
   .dropzone { background-image: repeating-linear-gradient(90deg, var(--color-line-strong) 0 10px, transparent 10px 18px), repeating-linear-gradient(90deg, var(--color-line-strong) 0 10px, transparent 10px 18px), repeating-linear-gradient(0deg, var(--color-line-strong) 0 10px, transparent 10px 18px), repeating-linear-gradient(0deg, var(--color-line-strong) 0 10px, transparent 10px 18px);
     background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%; background-position: 0 0, 0 100%, 0 0, 100% 0; background-repeat: no-repeat; }
@@ -242,17 +203,6 @@
     .site-header { animation: header-lift linear both; animation-timeline: scroll(); animation-range: 0 120px; }
   }
 
-  /* Rolling digits (Odometer) */
-  .odometer { display: inline-flex; font-variant-numeric: tabular-nums lining-nums; }
-  .odo-col { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
-  .odo-reel { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -1em));
-    transition: transform 900ms var(--ease-roll); transition-delay: calc(var(--i) * 45ms); }
-  .odo-reel > span { height: 1em; display: block; }
-
-  /* The particle layer used by flow(). */
-  .fx-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 70; pointer-events: none; }
-
-  .caret { display: inline-block; width: 2px; height: 1.05em; margin: 0 1px -0.18em; background: var(--color-teal); animation: blink 1s steps(2, start) infinite; }
 
   /* Hero scan: a reading line passes over the bill, then a highlighter lands on the line that matters. */
   .scan-line { position: absolute; left: 4%; right: 4%; height: 2px; top: 21%; opacity: 0; pointer-events: none;
@@ -267,20 +217,19 @@
     .scan-line { animation: scan 1500ms var(--ease-out-quart) 650ms both; }
     .hl { animation: mark 520ms var(--ease-roll) 1900ms both; }
     .pop-late { animation: pop 560ms var(--ease-spring) both; animation-delay: var(--delay, 2.2s); }
-    .tick-in { animation: tick-in 420ms var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
     .page-enter { animation: page-in 300ms var(--ease-out-quart) both; }
     .rise { animation: rise 340ms var(--ease-out-quart) both; animation-delay: calc(var(--i, 0) * 30ms); }
     .value-change { animation: value-change 300ms var(--ease-out-quart); }
+    .flash { animation: flash 1400ms var(--ease-out-quart); }
   }
 }
 
 @keyframes scan { 0% { opacity: 0; top: 21%; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; top: 45%; } }
 @keyframes mark { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes tick-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes ants { to { background-position: 18px 0, -18px 100%, 0 -18px, 100% 18px; } }
-@keyframes header-lift { to { box-shadow: 0 8px 24px -18px rgb(23 33 31 / 0.35); background-color: rgb(248 247 244 / 0.97); } }
-@keyframes blink { to { visibility: hidden; } }
+@keyframes header-lift { to { box-shadow: 0 8px 24px -18px rgb(23 33 31 / 0.35); background-color: rgb(255 255 255 / 0.97); } }
+@keyframes flash { 0% { background-color: rgb(40 103 93 / 0.16); } 100% { background-color: transparent; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes value-change { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: none; } }

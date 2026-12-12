@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { useId, useState } from 'react';
-import { ArrowLeft, CircleAlert, Copy, Lock, Printer, RefreshCw } from 'lucide-react';
+import { ArrowLeft, CircleAlert, Copy, Download, Lock, Printer, RefreshCw } from 'lucide-react';
 import { buildLetter, buildScript, letterBasis, letterFindings } from '@/lib/letter';
 import { useAnalysis } from '@/lib/ui/analysis';
 import { useT, useWorksheet, type LetterDraft } from '@/lib/ui/store';
 import { EmptyState } from '@/components/empty';
+import { BeforeYouCall } from '@/components/next-steps';
 import { ReadAloud } from '@/components/read-aloud';
 import { PageHeader, WRAP } from '@/components/ui';
 
@@ -28,6 +29,13 @@ export default function LetterPage() {
   async function copy(text: string, what: string) {
     try { await navigator.clipboard.writeText(text); setCopied(what); } catch { setCopied('failed'); }
   }
+  /** Saves letter and script as one plain-text file on the person's own device. Nothing is sent anywhere. */
+  function download() {
+    const url = URL.createObjectURL(new Blob([`${letterText}\n\n\n${t('letter.script_label')}\n\n${scriptText}\n`], { type: 'text/plain;charset=utf-8' }));
+    const link = Object.assign(document.createElement('a'), { href: url, download: state.locale === 'es' ? 'carta-facturacion.txt' : 'billing-letter.txt' });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
 
   return (
     <>
@@ -38,6 +46,7 @@ export default function LetterPage() {
           <button type="button" className="btn btn-primary" onClick={() => window.print()}><Printer aria-hidden="true" />{t('letter.print')}</button>
           <button type="button" className="btn btn-secondary" onClick={() => copy(letterText, 'letter')}><Copy aria-hidden="true" />{t('letter.copy')}</button>
           <button type="button" className="btn btn-secondary" onClick={() => copy(scriptText, 'script')}><Copy aria-hidden="true" />{t('letter.copy_script')}</button>
+          <button type="button" className="btn btn-tertiary" onClick={download}><Download aria-hidden="true" />{t('letter.download')}</button>
           <p role="status" className="text-[0.88rem] text-teal font-medium sm:ml-2">{copied === 'failed' ? t('letter.copy_failed') : copied ? t(`letter.copied_${copied}`) : ''}</p>
         </div>
         <p className="mt-4 flex items-center gap-2 text-[0.85rem] text-slate"><Lock aria-hidden="true" className="size-3.5 text-teal" />{t('letter.privacy')}</p>
@@ -52,6 +61,8 @@ export default function LetterPage() {
               onChange={(text) => dispatch({ type: 'script', draft: { text, basis, locale: state.locale } })} />
           </div>
         </div>
+
+        <BeforeYouCall className="mt-16 max-w-[52rem]" />
 
         <div className="mt-12">
           <Link className="btn btn-secondary" href="/results"><ArrowLeft aria-hidden="true" />{t('letter.back')}</Link>

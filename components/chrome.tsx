@@ -37,7 +37,7 @@ export function Wordmark() {
   return (
     <Link href="/" className="inline-flex items-center gap-2 mr-auto rounded-[8px] text-teal">
       <LogoMark className="size-7" />
-      <span className="serif text-[1.5rem] leading-none text-charcoal tracking-[-0.01em]">Second Opinion</span>
+      <span className="text-[1.3rem] font-bold leading-none text-charcoal tracking-[-0.02em]">Second Opinion</span>
     </Link>
   );
 }
@@ -93,7 +93,7 @@ export function SiteFooter() {
     <footer className="no-print border-t border-line mt-20">
       <div className={`${WRAP} py-10 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start text-[0.92rem] text-slate`}>
         <div className="grid gap-3 max-w-[64ch]">
-          <p className="inline-flex items-center gap-2 text-teal"><LogoMark className="size-5" /><span className="serif text-[1.15rem] text-charcoal">Second Opinion</span></p>
+          <p className="inline-flex items-center gap-2 text-teal"><LogoMark className="size-5" /><span className="text-[1.05rem] font-bold text-charcoal">Second Opinion</span></p>
           <p>{t('footer.disclaimer')}</p>
         </div>
         <Link className="link" href="/about-the-data">{t('footer.about')}</Link>

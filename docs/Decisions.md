@@ -101,3 +101,13 @@ unified to "monto por el que preguntar".
 - Removed: per-section fade-up reveals, three-card trust grid (now one square per eval case), icon tiles, heading icons, trailing arrows, step eyebrows, middle-dot meta, the scaffold favicon.
 - Copy: 67 EN and 70 ES strings rewritten; "overcharge" and "fraud" no longer appear even in negated disclaimers. Audits: docs/design/ai-tells-writing.md and ai-tells-visual.md (100 each).
 - Letter: lines without a printed code no longer print "code —"; reference titles lose stray trailing punctuation.
+
+## 2026-12-11 · Redesign 4: clinical clarity, one typeface, effects removed (owner request)
+- Owner: the number font "looks very AI"; make it less gimmicky, take cues from Abbott and leading medical companies, and explain clearly what it does, the impact and who it helps.
+- Type: Public Sans (U.S. Web Design System) for headlines, text, money and codes. No monospace, no display serif. Atkinson Hyperlegible Next has a slashed zero with no plain alternate (checked every ss/cv feature), which made money read like code.
+- Ground cooled from porcelain #F8F7F4 to clinical white #F5F7F7; grain texture removed.
+- Removed `components/fx.tsx` and everything it drove: pointer sheen, magnetic buttons, card tilt, rim light, dot-matrix canvas, flow particles, rolling digits, scroll-written letter, scroll-filled steps, hero tilt and parallax. A changed figure now gets a short teal wash in place.
+- Landing adds: three sourced context figures (KFF 2022 health-care debt; 45 CFR 180 price transparency; Washington Hospital file of 523,835 rows), labelled as describing the problem, not results; "Who it helps"; and "Before you call" (itemized bill, pause collection, 501(r)(4) financial assistance policy, cash price, call notes), also on the letter page.
+- Letter page adds "Download as text" (Blob on the person's device; nothing sent or stored).
+- R4/R3 equations and the run line no longer join with middle dots; the letter reads "…= $205.64; the bill prints $308.46, a difference of $102.82".
+- ECC healthcare-reviewer narrowed five claims (most hospitals; tax-exempt nonprofits; cash price "whether it applies"; HCPCS Level II scope; "pause collection"). ECC react-reviewer: added `'use client'`, `useId`, new-tab labels.

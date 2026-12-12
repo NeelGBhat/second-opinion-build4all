@@ -14,7 +14,7 @@ test('signature moment: one quantity edit updates finding, receipt, amount and l
   await expect(top).toContainText('PROCHLORPERAZINE');
   // The top finding opens with its receipt showing.
   await expect(top.getByText('Show the calculation').first()).toBeVisible();
-  await expect(top.getByText('2 × $102.82 = $205.64 · printed $308.46 · difference $102.82').first()).toBeVisible();
+  await expect(top.getByText('2 × $102.82 = $205.64; the bill prints $308.46, a difference of $102.82').first()).toBeVisible();
   await expect(page.getByText('$71.96', { exact: true })).toBeVisible(); // R6 cash-price difference at qty 2
 
   await top.getByRole('button', { name: 'Correct line 3' }).click();

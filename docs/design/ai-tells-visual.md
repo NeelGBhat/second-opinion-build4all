@@ -10,9 +10,9 @@ Status: **clear** means checked and not present. **fixed** means it was present 
 
 | # | Indicator | Status | Note |
 |---|---|---|---|
-| 1 | Inter, Geist or the system stack as the only face | fixed | Geist replaced by Atkinson Hyperlegible Next, drawn for low-vision readers |
-| 2 | Instrument Serif, Playfair or Fraunces as the display serif | fixed | Instrument Serif replaced by Besley, a Clarendon |
-| 3 | Monospace for small data labels | kept | Atkinson Hyperlegible Mono only for billing codes (J0780), where 0 and O must differ |
+| 1 | Inter, Geist or the system stack as the only face | fixed | Geist replaced by Public Sans (U.S. Web Design System), an institutional face with plain zeros |
+| 2 | Instrument Serif, Playfair or Fraunces as the display serif | fixed | no display serif at all; headlines are Public Sans 700 |
+| 3 | Monospace for small data labels | fixed | no monospace; codes and money use the body face's tabular lining figures (owner flagged the mono figures and slashed zeros) |
 | 4 | One word of the headline in italic or a different colour | clear | |
 | 5 | Tracked ALL-CAPS eyebrow labels | clear | no `uppercase` or wide tracking anywhere in app code |
 | 6 | An eyebrow line above every page title | fixed | "Step N of 4" is now screen-reader text; the header shows the step |
@@ -35,7 +35,7 @@ Status: **clear** means checked and not present. **fixed** means it was present 
 
 | # | Indicator | Status | Note |
 |---|---|---|---|
-| 21 | Cream ground with a terracotta accent | kept | porcelain #F8F7F4 is the owner's pinned palette; the accent is clinical teal, no terracotta |
+| 21 | Cream ground with a terracotta accent | fixed | ground cooled to clinical white #F5F7F7; accent is clinical teal |
 | 22 | Purple or indigo gradients | clear | |
 | 23 | Neon accent on near-black | clear | |
 | 24 | Gradient washes as decoration | fixed | radial glows behind the hero and closing panel removed; one soft light remains under the hero bill as its lighting |
@@ -49,7 +49,7 @@ Status: **clear** means checked and not present. **fixed** means it was present 
 | 32 | Glassmorphism | kept | the sticky header is 92% opaque with a 6px blur so text scrolls under it legibly; no frosted cards |
 | 33 | A dark-mode toggle with no purpose | clear | |
 | 34 | Pastel blob backgrounds | clear | |
-| 35 | Grain overlay on every surface | kept | grain only on the paper-like surfaces (hero ground, line anatomy, empty state) |
+| 35 | Grain overlay on every surface | fixed | grain texture removed everywhere |
 
 ## Layout and composition
 
@@ -103,22 +103,22 @@ Status: **clear** means checked and not present. **fixed** means it was present 
 | # | Indicator | Status | Note |
 |---|---|---|---|
 | 73 | Fade and slide up on every section as it scrolls in | fixed | `Reveal` removed from all eight chapters |
-| 74 | Hover lift on every card | clear | only the clickable sample cards lean toward the pointer |
-| 75 | Infinite bobbing or floating | kept | the dot field's reading band passes slowly; it pauses off-screen and is still under reduced motion |
-| 76 | Typewriter headline | clear | headlines never type; the sample letter writes itself only as you scroll to it, with the full text always in the DOM |
-| 77 | Parallax for its own sake | kept | the hero layers sit at three depths and drift a few pixels; nothing else uses parallax |
-| 78 | Animated gradient borders | clear | a rim light follows the pointer on hover only |
+| 74 | Hover lift on every card | clear | only the clickable sample cards lift 4px on hover; nothing leans |
+| 75 | Infinite bobbing or floating | fixed | dot field removed; nothing moves after the hero's one entrance |
+| 76 | Typewriter headline | fixed | nothing types; the sample letter is shown whole |
+| 77 | Parallax for its own sake | fixed | no parallax; the hero holds still after its entrance |
+| 78 | Animated gradient borders | clear | none |
 | 79 | Confetti | clear | |
 | 80 | Exaggerated bounce on everything | clear | springs settle in one small overshoot |
 | 81 | Slow UI feedback (over 500ms) | clear | presses 80ms, hovers 180 to 260ms; the hero's 2.4s entrance plays once |
 | 82 | Animation that ignores reduced motion | clear | global CSS rule, `MotionConfig reducedMotion="user"`, canvases drawn once and left still |
-| 83 | Layout shift from animation | clear | rolling digits use tabular figures; unwritten letter text keeps its space |
+| 83 | Layout shift from animation | clear | changed figures use tabular figures and a background wash, so nothing moves |
 | 84 | Custom cursors or cursor trails | clear | |
 | 85 | Scroll-jacking | clear | native scrolling only |
 | 86 | Spinners for instant operations | clear | |
 | 87 | Marquee tickers | clear | |
-| 88 | Vanity numbers counting up on load | clear | digits roll only when an edit changes the value |
-| 89 | Particle backgrounds unrelated to the content | kept | the dot field is the dot-matrix paper bills were printed on; flow particles show a change travelling to the amount it changes |
+| 88 | Vanity numbers counting up on load | clear | no counting or rolling; a changed figure gets a short teal wash |
+| 89 | Particle backgrounds unrelated to the content | fixed | dot field, particle flow, rolling digits, magnetic buttons and tilt removed (owner: less gimmicky) |
 | 90 | Hover effects on things you cannot use | kept | on the line anatomy, pointing at a label lights the matching part of the printed line, which is the explanation |
 
 ## Interaction and UI copy patterns
