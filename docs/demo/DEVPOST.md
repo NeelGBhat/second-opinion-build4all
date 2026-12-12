@@ -32,7 +32,15 @@ something (no code, an ambiguous price, a different unit, a license-restricted f
 
 Change one number (say the quantity was read wrong) and every finding, receipt, amount and the letter update together.
 The letter is an editable inquiry in English or Spanish, with a short phone script, print layout and read-aloud using
-the device's own voices.
+the device's own voices. It can also be copied or downloaded as a text file. Beside it is a short checklist for the
+call: ask for an itemized bill if you only have a summary, ask whether collection can pause while they review, ask
+about the hospital's financial assistance policy (tax-exempt hospitals must have a written one, IRC 501(r)(4)), ask
+whether a discounted cash price applies, and write down who you spoke with.
+
+Why it matters: in KFF's 2022 survey, 41% of U.S. adults had debt from medical or dental bills. Since 2021, federal
+rules have required most hospitals to publish their prices, but in files like Washington Hospital's, which has more than
+500,000 rows. Second Opinion does that lookup and shows its work. (These figures describe the problem; they are not
+results from the app.)
 
 It does **not** say you were overcharged, that you're owed anything, or that a bill is fraudulent. It helps you ask a
 specific, sourced question.
@@ -74,7 +82,7 @@ specific, sourced question.
   field exactly. OCR (PNG and scanned PDF) found all 21 rows with every code, date, unit price and amount right, and
   20/21 quantities; it read one credit's −1 as 1. Getting there took a second, digits-only OCR pass over empty quantity
   cells (it had been 13/21). That's why the confirm step comes before any check.
-- [owner: test/e2e counts from HANDOFF.md]
+- 174 unit tests (engine rules, letter, i18n parity, extraction) and 14 Playwright browser tests on desktop and mobile, including the full Spanish flow, 320 px reflow and the one-edit signature moment.
 
 ## What we learned
 [Owner]
