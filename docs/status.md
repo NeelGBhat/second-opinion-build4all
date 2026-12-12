@@ -1,14 +1,15 @@
 # Status
 
-Updated: 2026-12-11 · `main` at d7a1ab0, deployed on the owner's go-ahead
-**Production:** Redesign 4, clinical clarity: Public Sans for everything (no monospace, no serif), cool clinical white,
-pointer effects removed, sourced impact figures, who it helps, before-you-call checklist, letter download as text.
-https://second-opinion-build4all.vercel.app (CLI deploy from the working tree at d7a1ab0)
-- Production: `E2E_BASE_URL=… pnpm test:e2e` → 14 passed; `pnpm demo:check --url=…` → 48/48; no console errors
-- Local (`next start`): lint, typecheck, build clean; vitest 174/174; eval 47/47 (TP 29, FP 0, FN 0; abstentions 20/20);
-  e2e 14/14; demo:check 48/48; rendered contrast scan clean on 6 routes
-- Reviews: ECC healthcare-reviewer (5 claims narrowed) and ECC react-reviewer (minor fixes applied)
-- Film stills and example letters recaptured in this design (`pnpm demo:capture`); Devpost draft updated
+Updated: 2026-12-12 12:15 PST · `main` at 1adf501 plus docs, deployed on the owner's request (after feature freeze, owner's call)
+**Production:** https://second-opinion-build4all.vercel.app (CLI deploy from the working tree)
+- Added Dec 12: `/prices` (search the hospital's published HCPCS Level II rows), `/request` (EN/ES letter asking for an
+  itemized statement), a plain-language column guide on `/confirm`, links from home, upload and footer.
+- Production: `E2E_BASE_URL=… pnpm test:e2e` → 16 passed; `pnpm demo:check --url=…` → 48/48
+- Local (`next start`): lint, typecheck, build clean; vitest 180/180; eval 47/47 (TP 29, FP 0, FN 0; abstentions 20/20);
+  e2e 16/16; demo:check 48/48; `pnpm data:verify` passed
+- Redesign 4 (Dec 11): Public Sans everywhere, pointer effects removed, sourced impact figures, before-you-call list
+- Film stills and example letters recaptured from production; screenshots 15 and 16 added; Devpost draft updated
+- Not done: film-kit narration was not re-timed for the optional `/prices` beat
 
 ## Redesign 3 verified locally (`next start`, 03:00)
 - lint · typecheck · build clean; vitest 174/174; eval 47/47; e2e 14/14; demo:check 39/39

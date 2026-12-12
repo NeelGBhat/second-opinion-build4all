@@ -56,6 +56,7 @@ All evaluation bills are synthetic; none of these numbers is real-world accuracy
 | `DEVPOST.md` | Submission draft; bracketed owner fields |
 | `CREDITS.md` | Libraries with versions and licenses, data, AI tools and roles |
 | `screenshots/01–14*.png` | Real captures of this release (1920×1080; 14 is 390 px mobile); `07-receipt-source-crop.png` is the source receipt |
+| `screenshots/15-price-lookup.png`, `16-itemized-request.png` | The two tools added Dec 12: price lookup and the itemized bill request letter |
 | `architecture.svg` | One-slide architecture |
 | `eval-excerpt.md` | Measured `pnpm eval` excerpt with its caveat |
 | `letter-example-en.pdf`, `letter-example-es.pdf` | Print-ready example letters (sample A) |

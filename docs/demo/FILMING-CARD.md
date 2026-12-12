@@ -23,6 +23,7 @@
 6. Scroll to **Correct a number on the bill**, set line 3 quantity to **3**, scroll up, then set it back to **2**. *(1:22)*
 7. **Write the letter** → **Español** → **English** → ⌘P, hold, Esc. *(1:35)*
 8. Architecture tab, then terminal: `pnpm eval`. *(2:00)*
+8b. *Optional, only if you are under 2:35:* `/prices` → click the **J0780** example; hold 3 s on $102.82 and $66.84. Say nothing new, or "You can also look up any published price." *(adds about 6 s)*
 9. Tab 3 → home page with the URL visible (optional: **+** then **−** on line 3). **Stop 2 s after the last word.** *(2:30–2:50)*
 
 **If something fails**

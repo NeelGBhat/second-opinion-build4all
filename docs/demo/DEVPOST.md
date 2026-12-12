@@ -37,6 +37,11 @@ call: ask for an itemized bill if you only have a summary, ask whether collectio
 about the hospital's financial assistance policy (tax-exempt hospitals must have a written one, IRC 501(r)(4)), ask
 whether a discounted cash price applies, and write down who you spoke with.
 
+Two smaller tools work without a full bill. **Look up a price** searches the 4,029 published rows by billing code or
+by words from the bill and shows the gross charge, the discounted cash price and the row numbers in the hospital's file.
+**Ask for an itemized bill** writes an editable English or Spanish letter for people who only received a summary
+statement, which is the usual first obstacle. The confirm screen also explains each column in plain language.
+
 Why it matters: in KFF's 2022 survey, 41% of U.S. adults had debt from medical or dental bills. Since 2021, federal
 rules have required most hospitals to publish their prices, but in files like Washington Hospital's, which has more than
 500,000 rows. Second Opinion does that lookup and shows its work. (These figures describe the problem; they are not
@@ -82,7 +87,7 @@ specific, sourced question.
   field exactly. OCR (PNG and scanned PDF) found all 21 rows with every code, date, unit price and amount right, and
   20/21 quantities; it read one credit's −1 as 1. Getting there took a second, digits-only OCR pass over empty quantity
   cells (it had been 13/21). That's why the confirm step comes before any check.
-- 174 unit tests (engine rules, letter, i18n parity, extraction) and 14 Playwright browser tests on desktop and mobile, including the full Spanish flow, 320 px reflow and the one-edit signature moment.
+- 180 unit tests (engine rules, letter, price search, i18n parity, extraction) and 16 Playwright browser tests on desktop and mobile, including the full Spanish flow, 320 px reflow and the one-edit signature moment.
 
 ## What we learned
 [Owner]
