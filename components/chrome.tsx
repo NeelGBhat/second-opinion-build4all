@@ -96,7 +96,13 @@ export function SiteFooter() {
           <p className="inline-flex items-center gap-2 text-teal"><LogoMark className="size-5" /><span className="text-[1.05rem] font-bold text-charcoal">Second Opinion</span></p>
           <p>{t('footer.disclaimer')}</p>
         </div>
-        <Link className="link" href="/about-the-data">{t('footer.about')}</Link>
+        <nav aria-label={t('more.title')}>
+          <ul className="grid gap-2.5 list-none">
+            <li><Link className="link" href="/prices">{t('more.prices_t')}</Link></li>
+            <li><Link className="link" href="/request">{t('more.request_t')}</Link></li>
+            <li><Link className="link" href="/about-the-data">{t('footer.about')}</Link></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );

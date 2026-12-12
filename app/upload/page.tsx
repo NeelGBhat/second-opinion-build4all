@@ -1,8 +1,9 @@
 'use client';
+import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { CircleAlert, Download, FileUp, Lock, PencilLine } from 'lucide-react';
+import { CircleAlert, Download, FileQuestion, FileUp, Lock, PencilLine } from 'lucide-react';
 import { PageHeader, SectionTitle, WRAP } from '@/components/ui';
 import { useT, useWorksheet, UNKNOWN_CONTEXT } from '@/lib/ui/store';
 import { SAMPLE_CONTEXT, SAMPLE_IDS, SAMPLE_META, sampleDraft, type SampleId } from '@/lib/samples';
@@ -141,6 +142,11 @@ export default function UploadPage() {
             <h2 id="manual-h" className="text-card font-semibold flex items-center gap-2"><PencilLine aria-hidden="true" className="size-4.5 text-teal" />{t('upload.manual_title')}</h2>
             <p className="mt-1.5 text-[0.95rem] text-slate">{t('upload.manual_note')}</p>
             <button type="button" className="btn btn-secondary mt-4" onClick={startManual}>{t('upload.manual_start')}</button>
+          </section>
+          <section aria-labelledby="summary-h" className="surface p-6">
+            <h2 id="summary-h" className="text-card font-semibold flex items-center gap-2"><FileQuestion aria-hidden="true" className="size-4.5 text-teal" />{t('upload.summary_title')}</h2>
+            <p className="mt-1.5 text-[0.95rem] text-slate">{t('upload.summary_note')}</p>
+            <Link href="/request" className="btn btn-secondary mt-4">{t('upload.summary_cta')}</Link>
           </section>
         </aside>
       </div>

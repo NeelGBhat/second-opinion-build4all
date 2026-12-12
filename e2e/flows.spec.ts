@@ -150,3 +150,39 @@ test('home: sample A is checked live by the engine, and fixing line 3’s quanti
   await expect(page.getByRole('heading', { name: 'Lines on the bill (7)' })).toBeVisible();
   check();
 });
+
+test('price lookup finds a code in the hospital file and says so when nothing matches', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/prices');
+  const box = page.getByRole('searchbox', { name: 'Billing code or words from the description' });
+  await box.fill('j0780');
+  await expect(page.getByText('One code matches.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Code J0780' })).toBeVisible();
+  await expect(page.getByText('$102.82')).toBeVisible();
+  await expect(page.getByText('$66.84')).toBeVisible();
+  await box.fill('Z9999');
+  await expect(page.getByText(/No row in the public part of the file matches/)).toBeVisible();
+  await page.getByRole('button', { name: 'Español' }).click();
+  await page.getByRole('button', { name: 'J1200' }).click();
+  await expect(page.getByText('Un código coincide.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  check();
+});
+
+test('itemized bill request letter is editable, bilingual and prints alone', async ({ page, baseURL }) => {
+  const check = guard(page, baseURL!);
+  await page.goto('/request');
+  const letter = page.getByTestId('request-text');
+  await expect(letter).toHaveValue(/Re: Request for an itemized statement/);
+  await letter.fill('My own words');
+  await page.getByRole('button', { name: 'Español' }).click();
+  await expect(letter).toHaveValue(/Asunto: Solicitud de un estado de cuenta detallado/);
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(letter).toHaveValue('My own words');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.print-letter')).toBeVisible();
+  await expect(page.locator('.print-letter')).toHaveText('My own words');
+  await expect(page.getByRole('banner')).toBeHidden();
+  await expect(letter).toBeHidden();
+  check();
+});

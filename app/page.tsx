@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { Hospital, Lock, Printer, ScanSearch, SquarePen, Volume2 } from 'lucide-react';
+import { ArrowRight, FileQuestion, Hospital, Lock, Printer, ScanSearch, Search, SquarePen, Volume2 } from 'lucide-react';
 import manifest from '@/data/seed/manifest.json';
 import evalReport from '@/reports/eval/latest.json';
 import { analyze } from '@/lib/engine';
@@ -226,6 +226,24 @@ export default function Home() {
             <figcaption className="mt-4 text-[0.82rem] text-slate">{t('land.letter_caption')}</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section aria-labelledby="more-h" className={`${WRAP} pt-20 sm:pt-28`}>
+        <h2 id="more-h" className={`${H2} max-w-[18ch]`}>{t('more.title')}</h2>
+        <ul className="mt-9 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-2 list-none">
+          {[{ href: '/prices', I: Search, k: 'prices' }, { href: '/request', I: FileQuestion, k: 'request' }].map(({ href, I, k }) => (
+            <li key={k} className="bg-surface">
+              <Link href={href} className="group flex h-full items-start gap-4 p-6 sm:p-8 transition-colors duration-150 hover:bg-porcelain">
+                <I aria-hidden="true" className="size-6 mt-0.5 flex-none text-teal" />
+                <span className="flex-1">
+                  <span className="block text-[1.2rem] font-semibold tracking-[-0.01em]">{t(`more.${k}_t`)}</span>
+                  <span className="mt-1.5 block text-slate leading-relaxed">{t(`more.${k}`)}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-5 mt-1 flex-none text-slate transition-transform duration-200 group-hover:translate-x-1 group-hover:text-teal" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <div className={`${WRAP} pt-20 sm:pt-24`}>

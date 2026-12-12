@@ -94,6 +94,14 @@ export default function ConfirmPage() {
               <ol className="list-none divide-y divide-line">{bill.lines.map((l, i) => <LineEditor key={l.id} line={l} index={i} />)}</ol>
             </div>
             <button type="button" className="btn btn-tertiary mt-3" onClick={() => dispatch({ type: 'addLine' })}><Plus aria-hidden="true" />{t('confirm.add_line')}</button>
+            <details className="mt-4 surface px-5 max-w-[50rem]">
+              <DisclosureSummary className="font-semibold">{t('gloss.title')}</DisclosureSummary>
+              <dl className="pb-5 grid gap-3.5 text-[0.95rem]">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div key={n} className="grid gap-0.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4"><dt className="font-semibold">{t(`gloss.${n}_t`)}</dt><dd className="text-slate">{t(`gloss.${n}`)}</dd></div>
+                ))}
+              </dl>
+            </details>
           </section>
 
           <section aria-labelledby="totals-h">
