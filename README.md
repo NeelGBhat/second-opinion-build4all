@@ -4,7 +4,25 @@ Check an itemized outpatient hospital bill line by line before you pay it. Secon
 lets you fix anything read wrong, checks each line's math and the hospital's own published prices, shows the receipt for
 every result, and drafts a letter and phone script for the billing office in English or Spanish.
 
+[![Second Opinion: check your hospital bill before you pay it](docs/gallery/01-hero.png)](https://second-opinion-build4all.vercel.app)
+
 **Try it (no sign-in):** https://second-opinion-build4all.vercel.app. Start with **Check sample bill A**.
+
+## What it looks like
+
+On sample bill A, line 3 lists 2 units at $102.82 but prints $308.46. The result shows the math and where each number came from.
+
+![The finding for line 3, with its calculation](docs/gallery/04-finding.png)
+
+If the quantity was really 3, the math adds up. Change that one number and every result, dollar figure and the letter update together.
+
+![After changing the quantity to 3, the amount to ask about is $0.00](docs/gallery/05-edit.png)
+
+It drafts a letter for the billing office in English or Spanish, and you can look up any drug or supply code in the hospital's published price file.
+
+![The letter in English and Spanish](docs/gallery/06-letter.png)
+
+![Price lookup for code J0780](docs/gallery/07-prices.png)
 
 Built for BUILD 4 ALL, Dec 10 to 12, 2026, by Neel Bhat.
 
